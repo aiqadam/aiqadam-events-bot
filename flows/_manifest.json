@@ -8,14 +8,12 @@
   {
     "flow": "bcast-run",
     "flowId": "By03Fpx1pPqJTdaQlhYsQ",
-    "publishedVersionId": "qDOh2mddSgokhHyXsmrDU",
-    "source": "mcp"
+    "publishedVersionId": "Yw9lr8FCAHcc094hdUemB"
   },
   {
     "flow": "bcast-step",
     "flowId": "uQDds2PUMYH8Kc1mLhN15",
-    "publishedVersionId": "ommBoYe0rc83Xtynp4SxT",
-    "source": "mcp"
+    "publishedVersionId": "MWZxHingtJEfmNalgNYot"
   },
   {
     "flow": "checkin-api",
@@ -206,7 +204,6 @@
   {
     "flow": "tg-router",
     "flowId": "5rpOArwaUifCX6IYF4IEQ",
-    "publishedVersionId": "f3szGKswQCM8tD3Q5lnRO",
-    "source": "mcp"
+    "publishedVersionId": "0f9RiqZ2LjcYwJ27sl6QY"
   }
 ]
