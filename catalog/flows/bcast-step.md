@@ -1,6 +1,9 @@
 # Flow: bcast-step
 
 - **Статус**: ENABLED (published)
+- **Ограничение платформы (с 2026-12-08 на QA)**: `step_44`, `step_45` (→ `bcast-run`) — `callFlow` в очереди без ожидания на
+  `qadam-subflows` 0.4.14; после исправления платформы ([qadam-flow ADR-0007](https://github.com/aiqadam/qadam-flow/blob/main/adr/0007-callable-flows-start-from-a-webhook-only-for-a-verified-parent-run.md)) такие вызовы
+  отклоняются, пока флоу не переиздан на 0.5.0 — [Q73](../../docs/OPEN-QUESTIONS.md#q73).
 - **Триггер**: `@aiqadam/qadam-subflows / callableFlow` — зовёт `tg-router`
   (колбэки `bcast:*`); payload
   `{chatId, telegramId, callbackData, callbackQueryId}`
