@@ -6,9 +6,10 @@
 - **Назначение**: дневное обновление имени и `username` в AI Qadam ID
   ([ADR-0060](../../docs/adr/0060-id-switch-flows-to-id-api.md) §5). `profile-upsert` с
   `update_only: true`; отсутствующие `last_name`, `username` очищаются (ID ADR-0034 §4).
-- **Кто вызывает**: `tg-router` после `put_if_absent` ключа `idr:<telegram_id>` — после переключения
-  (следующий пакет). Режим `inline`: очередь без ожидания с `qadam-subflows` до 0.5.0 платформа
-  отклоняет (хвосты [W146](../../docs/work/W146-fn-id-call.md)). Сейчас не вызывает никто.
+- **Кто вызывает**: `tg-router` фоном (`waitForResponse: false`) после `put_if_absent` ключа
+  `idr:<telegram_id>` — после переключения (следующий пакет). Сейчас не вызывает никто.
+  Ограничение платформы: такой вызов (очередь без ожидания) с `qadam-subflows` до 0.5.0 отклоняется
+  ([qadam-flow ADR-0007](https://github.com/aiqadam/qadam-flow/blob/main/adr/0007-callable-flows-start-from-a-webhook-only-for-a-verified-parent-run.md)) — [Q74](../../docs/OPEN-QUESTIONS.md#q74).
 - **Зовёт**: [`fn-id-call`](fn-id-call.md) — исключение из запрета цепочек,
   [ADR-0061](../../docs/adr/0061-fn-id-refresh-may-call-fn-id-call.md)
 - **Flow ID (MCP)**: `uzlehhnJBmtUCcyQ7k4ML` · **externalId (для `callFlow`)**: `6Zjwm4Et4U0PH5oSoMt8e`
