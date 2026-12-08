@@ -8,8 +8,9 @@
   `update_only: true`; отсутствующие `last_name`, `username` очищаются (ID ADR-0034 §4).
 - **Кто вызывает**: `tg-router` фоном (`waitForResponse: false`) после `put_if_absent` ключа
   `idr:<telegram_id>` — после переключения (следующий пакет). Сейчас не вызывает никто.
-  Ограничение платформы: такой вызов (очередь без ожидания) с `qadam-subflows` до 0.5.0 отклоняется
-  ([qadam-flow ADR-0007](https://github.com/aiqadam/qadam-flow/blob/main/adr/0007-callable-flows-start-from-a-webhook-only-for-a-verified-parent-run.md)) — [Q74](../../docs/OPEN-QUESTIONS.md#q74).
+  Шаг вызова ставить на `qadam-subflows` 0.4.17 или новее: со старыми версиями платформа такой вызов
+  (очередь без ожидания) отклоняет
+  ([qadam-flow ADR-0007](https://github.com/aiqadam/qadam-flow/blob/main/adr/0007-callable-flows-start-from-a-webhook-only-for-a-verified-parent-run.md); [Q74](../../docs/OPEN-QUESTIONS.md#q74), закрыт).
 - **Зовёт**: [`fn-id-call`](fn-id-call.md) — исключение из запрета цепочек,
   [ADR-0061](../../docs/adr/0061-fn-id-refresh-may-call-fn-id-call.md)
 - **Flow ID (MCP)**: `uzlehhnJBmtUCcyQ7k4ML` · **externalId (для `callFlow`)**: `6Zjwm4Et4U0PH5oSoMt8e`

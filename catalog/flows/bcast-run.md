@@ -1,9 +1,10 @@
 # Flow: bcast-run
 
 - **Статус**: ENABLED (published)
-- **Ограничение платформы (с 2026-12-08 на QA)**: `step_23`, `step_48` (сам на себя) — `callFlow` в очереди без ожидания на
-  `qadam-subflows` 0.4.14; после исправления платформы ([qadam-flow ADR-0007](https://github.com/aiqadam/qadam-flow/blob/main/adr/0007-callable-flows-start-from-a-webhook-only-for-a-verified-parent-run.md)) такие вызовы
-  отклоняются, пока флоу не переиздан на 0.5.0 — [Q73](../../docs/OPEN-QUESTIONS.md#q73).
+- **Вызовы в очереди без ожидания**: `step_23`, `step_48` (сам на себя) — `callFlow` на `qadam-subflows` 0.4.17 с
+  2026-12-08 ([W147](../../docs/work/W147-subflows-repin.md)): с неё вызов несёт токен родительского
+  прогона, без него платформа такой вызов отклоняет ([qadam-flow ADR-0007](https://github.com/aiqadam/qadam-flow/blob/main/adr/0007-callable-flows-start-from-a-webhook-only-for-a-verified-parent-run.md)). Новый такой шаг
+  ставить только на 0.4.17 или новее.
 - **Триггер**: `@aiqadam/qadam-subflows / callableFlow` — зовёт `bcast-step`
   (кнопка «Отправить») и сам себя (следующий чанк); payload
   `{broadcastId, phase: 'start'|'send', chatId, telegramId}`

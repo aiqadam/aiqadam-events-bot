@@ -1,9 +1,10 @@
 # Flow: tg-router
 
 - **Статус**: ENABLED (published)
-- **Ограничение платформы (с 2026-12-08 на QA)**: `step_17` (→ `bcast-draft`), `step_18` (→ `bcast-step`) — `callFlow` в очереди без ожидания на
-  `qadam-subflows` 0.4.14; после исправления платформы ([qadam-flow ADR-0007](https://github.com/aiqadam/qadam-flow/blob/main/adr/0007-callable-flows-start-from-a-webhook-only-for-a-verified-parent-run.md)) такие вызовы
-  отклоняются, пока флоу не переиздан на 0.5.0 — [Q73](../../docs/OPEN-QUESTIONS.md#q73).
+- **Вызовы в очереди без ожидания**: `step_17` (→ `bcast-draft`), `step_18` (→ `bcast-step`) — `callFlow` на `qadam-subflows` 0.4.17 с
+  2026-12-08 ([W147](../../docs/work/W147-subflows-repin.md)): с неё вызов несёт токен родительского
+  прогона, без него платформа такой вызов отклоняет ([qadam-flow ADR-0007](https://github.com/aiqadam/qadam-flow/blob/main/adr/0007-callable-flows-start-from-a-webhook-only-for-a-verified-parent-run.md)). Новый такой шаг
+  ставить только на 0.4.17 или новее.
 - **Триггер**: `@aiqadam/qadam-telegram-bot / new_telegram_message` (`update_types: message, callback_query`),
   connection среды ([environments.md](../environments.md))
 - **Назначение**: единственная точка входа бота — дедуп по `update_id` (IDM-4),
