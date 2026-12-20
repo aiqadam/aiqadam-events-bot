@@ -12,6 +12,11 @@ CODE-шагу с входами `consentRecords` / `regRecords` / `usersByIdsRec
 побайтовая копия; правила 1–3 из [README](README.md) на него не действуют, пока
 копии не сведут к байтовому совпадению.
 
+**С W148 (ADR-0060 §4):** база подписчиков — ID API-5 (`profile-batch` `mailing`, эталон
+[`id-mailing-pages`](id-mailing-pages.md)), заблокировавшие — `bot_contacts.blocked_bot`, а сегменты события
+(`registered`, `attended`, `no_show`) тоже пересекаются с подписчиками. Шаги 4–5 ниже (`users`) — история
+дизайна W2.
+
 > Сохранён в W22 при удалении флоу `fn-resolve-segment` (`eJ41KArb4vGQYhWSMzUgh`).
 > Логика была построена в W2, ни разу не вызвана на момент удаления
 > (subflow-функции выведены [ADR-0012](../../docs/adr/0012-end-to-end-flows-instead-of-subflow-functions.md));
