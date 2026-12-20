@@ -203,6 +203,7 @@
                                     }
                                   },
                                   "input": {
+                                    "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                     "executionMode": "inline",
                                     "flow": {
                                       "exampleData": {
@@ -282,7 +283,7 @@
                                   },
                                   "propertySettings": {},
                                   "qadamName": "@aiqadam/qadam-subflows",
-                                  "qadamVersion": "0.4.14"
+                                  "qadamVersion": "0.4.17"
                                 },
                                 "type": "PIECE",
                                 "valid": true
@@ -324,7 +325,7 @@
                                   },
                                   "propertySettings": {},
                                   "qadamName": "@aiqadam/qadam-subflows",
-                                  "qadamVersion": "0.4.14"
+                                  "qadamVersion": "0.4.17"
                                 },
                                 "type": "PIECE",
                                 "valid": true
@@ -499,6 +500,7 @@
                                     }
                                   },
                                   "input": {
+                                    "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                     "callback_query_id": "{{step_1['output'].callbackQueryId}}",
                                     "show_alert": false
                                   },
@@ -565,6 +567,7 @@
                                     }
                                   },
                                   "input": {
+                                    "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                     "callback_query_id": "{{step_1['output'].callbackQueryId}}",
                                     "show_alert": false
                                   },
@@ -656,7 +659,8 @@
                                           "firstName": "{{step_1['output'].firstName}}",
                                           "lastName": "{{step_1['output'].lastName}}",
                                           "messageId": "{{step_1['output'].messageId}}",
-                                          "telegramId": "{{step_1['output'].tgId}}"
+                                          "telegramId": "{{step_1['output'].tgId}}",
+                                          "utm": ""
                                         }
                                       },
                                       "mode": "simple",
@@ -680,6 +684,7 @@
                                     }
                                   },
                                   "input": {
+                                    "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                     "callback_query_id": "{{step_1['output'].callbackQueryId}}",
                                     "show_alert": false
                                   },
@@ -1199,6 +1204,7 @@
     },
     "settings": {
       "input": {
+        "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
         "update_types": [
           "message",
           "callback_query"

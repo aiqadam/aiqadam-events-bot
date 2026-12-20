@@ -66,6 +66,7 @@
                                           }
                                         },
                                         "input": {
+                                          "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                           "chat_id": "{{step_17['output'].authorChat}}",
                                           "disable_notification": false,
                                           "format": "None",
@@ -261,7 +262,7 @@
                                         },
                                         "propertySettings": {},
                                         "qadamName": "@aiqadam/qadam-subflows",
-                                        "qadamVersion": "0.4.14"
+                                        "qadamVersion": "0.4.17"
                                       },
                                       "type": "PIECE",
                                       "valid": true
@@ -277,6 +278,7 @@
                                         }
                                       },
                                       "input": {
+                                        "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                         "chat_id": "{{trigger['output'].data.chatId}}",
                                         "disable_notification": false,
                                         "format": "None",
@@ -872,6 +874,7 @@
                                             }
                                           },
                                           "input": {
+                                            "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                             "body": {
                                               "data": {
                                                 "chat_id": "{{step_26['output'].item.telegramId}}",
@@ -1048,6 +1051,7 @@
                                   }
                                 },
                                 "input": {
+                                  "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                   "body": {
                                     "data": {
                                       "chat_id": "{{step_26['output'].item.telegramId}}",
@@ -1144,7 +1148,7 @@
                                         },
                                         "propertySettings": {},
                                         "qadamName": "@aiqadam/qadam-subflows",
-                                        "qadamVersion": "0.4.14"
+                                        "qadamVersion": "0.4.17"
                                       },
                                       "type": "PIECE",
                                       "valid": true
@@ -1172,6 +1176,7 @@
                                                 }
                                               },
                                               "input": {
+                                                "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                                 "chat_id": "{{step_51['output'].authorChat}}",
                                                 "disable_notification": false,
                                                 "format": "None",
@@ -1560,6 +1565,7 @@
                           }
                         },
                         "input": {
+                          "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                           "chat_id": "{{trigger['output'].data.chatId}}",
                           "disable_notification": false,
                           "format": "None",

@@ -54,6 +54,7 @@
                                   }
                                 },
                                 "input": {
+                                  "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                   "chat_id": "{{trigger['output'].data.chatId}}",
                                   "disable_notification": false,
                                   "format": "None",
@@ -152,6 +153,7 @@
                               }
                             },
                             "input": {
+                              "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                               "chat_id": "{{trigger['output'].data.chatId}}",
                               "disable_notification": false,
                               "format": "None",
@@ -380,6 +382,7 @@
                                           }
                                         },
                                         "input": {
+                                          "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                           "chat_id": "{{trigger['output'].data.chatId}}",
                                           "disable_notification": false,
                                           "format": "None",
@@ -440,6 +443,7 @@
                                         }
                                       },
                                       "input": {
+                                        "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                         "chat_id": "{{trigger['output'].data.chatId}}",
                                         "disable_notification": false,
                                         "format": "None",
@@ -468,6 +472,7 @@
                                         }
                                       },
                                       "input": {
+                                        "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                         "chat_id": "{{trigger['output'].data.chatId}}",
                                         "disable_notification": false,
                                         "format": "None",
@@ -858,6 +863,7 @@
                                           }
                                         },
                                         "input": {
+                                          "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                           "chat_id": "{{trigger['output'].data.chatId}}",
                                           "disable_notification": false,
                                           "format": "None",
@@ -917,6 +923,7 @@
                                         }
                                       },
                                       "input": {
+                                        "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                         "chat_id": "{{trigger['output'].data.chatId}}",
                                         "disable_notification": false,
                                         "format": "None",
@@ -989,6 +996,7 @@
                                 }
                               },
                               "input": {
+                                "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                 "body": {
                                   "data": {
                                     "chat_id": "{{trigger['output'].data.chatId}}",
@@ -1029,6 +1037,7 @@
                                 }
                               },
                               "input": {
+                                "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                 "chat_id": "{{trigger['output'].data.chatId}}",
                                 "disable_notification": false,
                                 "format": "None",
@@ -1285,7 +1294,7 @@
                                   },
                                   "propertySettings": {},
                                   "qadamName": "@aiqadam/qadam-subflows",
-                                  "qadamVersion": "0.4.14"
+                                  "qadamVersion": "0.4.17"
                                 },
                                 "type": "PIECE",
                                 "valid": true
@@ -1301,6 +1310,7 @@
                                   }
                                 },
                                 "input": {
+                                  "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                   "chat_id": "{{trigger['output'].data.chatId}}",
                                   "disable_notification": false,
                                   "format": "None",
@@ -1352,7 +1362,7 @@
                                 },
                                 "propertySettings": {},
                                 "qadamName": "@aiqadam/qadam-subflows",
-                                "qadamVersion": "0.4.14"
+                                "qadamVersion": "0.4.17"
                               },
                               "type": "PIECE",
                               "valid": true
@@ -1398,6 +1408,7 @@
                               }
                             },
                             "input": {
+                              "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                               "chat_id": "{{trigger['output'].data.chatId}}",
                               "disable_notification": false,
                               "format": "None",
@@ -1589,6 +1600,7 @@
                                 }
                               },
                               "input": {
+                                "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                                 "chat_id": "{{trigger['output'].data.chatId}}",
                                 "disable_notification": false,
                                 "format": "None",
@@ -1684,6 +1696,7 @@
                               }
                             },
                             "input": {
+                              "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                               "chat_id": "{{trigger['output'].data.chatId}}",
                               "disable_notification": false,
                               "format": "None",
@@ -1969,6 +1982,7 @@
           }
         },
         "input": {
+          "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
           "callback_query_id": "{{trigger['output'].data.callbackQueryId}}",
           "show_alert": false
         },
@@ -1982,14 +1996,22 @@
     "settings": {
       "input": {
         "exampleData": {
-          "callbackData": "bcast:seg:abc:registered",
-          "callbackQueryId": "sample-cbq-id",
-          "chatId": "322876545",
-          "telegramId": "322876545"
+          "sampleData": {}
         },
         "mode": "simple"
       },
-      "propertySettings": {},
+      "propertySettings": {
+        "exampleData": {
+          "schema": {
+            "sampleData": {
+              "displayName": "Sample Data",
+              "required": true,
+              "type": "OBJECT"
+            }
+          },
+          "type": "MANUAL"
+        }
+      },
       "qadamName": "@aiqadam/qadam-subflows",
       "qadamVersion": "0.4.14",
       "triggerName": "callableFlow"
