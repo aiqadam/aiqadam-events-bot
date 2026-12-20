@@ -42,6 +42,7 @@
                           }
                         },
                         "input": {
+                          "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                           "chat_id": "{{trigger['output'].data.chatId}}",
                           "disable_notification": false,
                           "format": "MarkdownV2",
@@ -67,7 +68,9 @@
                         }
                       },
                       "input": {
+                        "botUsername": "",
                         "eventId": "{{trigger['output'].data.eventId}}",
+                        "events": "",
                         "miniappUrl": "{{variables['MINIAPP_URL']}}",
                         "texts": {
                           "afterword.feedback_btn": "{{$t['afterword.feedback_btn']}}",

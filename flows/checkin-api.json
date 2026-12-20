@@ -34,13 +34,16 @@
                       "displayName": "find participant registration",
                       "name": "step_5",
                       "nextAction": {
-                        "displayName": "read participant name",
+                        "displayName": "call ID profile-get (first_name)",
+                        "logInput": false,
+                        "logOutput": false,
                         "name": "step_6",
                         "nextAction": {
                           "displayName": "read event status",
                           "name": "step_13",
                           "nextAction": {
                             "displayName": "decide result",
+                            "logOutput": false,
                             "name": "step_7",
                             "nextAction": {
                               "displayName": "write checkin (only if not yet checked in)",
@@ -97,7 +100,8 @@
                                           "name": "checked_in_at",
                                           "type": "DATE"
                                         },
-                                        "operator": "not_exists"
+                                        "operator": "not_exists",
+                                        "value": ""
                                       }
                                     ]
                                   },
@@ -127,7 +131,8 @@
                               "input": {
                                 "eventRows": "{{step_13['output']}}",
                                 "hmac": "{{step_1['output'].data}}",
-                                "nameRows": "{{step_6['output']}}",
+                                "idAnswer": "{{step_6['output'].data}}",
+                                "nameRows": "",
                                 "parsed": "{{step_2['output'].data}}",
                                 "qr": "{{step_4['output'].data}}",
                                 "reg": "{{step_5['output'].data}}",
@@ -137,6 +142,7 @@
                                   "checkin.already": "{{$t['checkin.already']}}",
                                   "checkin.event_cancelled": "{{$t['checkin.event_cancelled']}}",
                                   "checkin.forbidden": "{{$t['checkin.forbidden']}}",
+                                  "checkin.id_unavailable": "{{$t['checkin.id_unavailable']}}",
                                   "checkin.invalid": "{{$t['checkin.invalid']}}",
                                   "checkin.name_unknown": "{{$t['checkin.name_unknown']}}",
                                   "checkin.not_registered": "{{$t['checkin.not_registered']}}",
@@ -145,7 +151,7 @@
                                 }
                               },
                               "sourceCode": {
-                                "code": "export const code = async (inputs) => {\n  const TZ = 'Asia/Tashkent';\n  const timeFmt = new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });\n\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  const t = (key, vars) => {\n    let s = String(texts[key] || key);\n    if (vars) Object.keys(vars).forEach((k) => { s = s.split('{' + k + '}').join(String(vars[k])); });\n    return s;\n  };\n\n  const hmac = inputs.hmac || {};\n  const controllerTelegramId = String(hmac.telegramId || '');\n\n  const staffRows = Array.isArray(inputs.staffRows) ? inputs.staffRows : [];\n  const isStaff = staffRows.length > 0;\n\n  const parsed = inputs.parsed || {};\n  const parsedValid = (parsed.valid === true || parsed.valid === 'true') && String(parsed.kind || '') === 'c';\n\n  const qr = inputs.qr || {};\n  const qrValid = qr.valid === true || qr.valid === 'true';\n\n  const requestedEventId = String(inputs.requestedEventId || '');\n  const qrEventId = String(parsed.eventId || '');\n\n  const reg = inputs.reg || {};\n  const found = reg.found === true || reg.found === 'true';\n  const registered = reg.registered === true || reg.registered === 'true';\n  const checkedIn = reg.checkedIn === true || reg.checkedIn === 'true';\n  const checkedInAt = String(reg.checkedInAt || '');\n\n  const nameRows = Array.isArray(inputs.nameRows) ? inputs.nameRows : [];\n  const flat = (rec) => {\n    const out = {};\n    const cells = (rec && rec.cells) || {};\n    Object.keys(cells).forEach((fid) => {\n      const c = cells[fid];\n      if (c && typeof c === 'object' && typeof c.fieldName === 'string') out[c.fieldName] = c.value === undefined || c.value === null ? '' : String(c.value);\n    });\n    return out;\n  };\n  const nameRow = nameRows.length > 0 ? flat(nameRows[0]) : {};\n  const name = nameRow.first_name || t('checkin.name_unknown');\n\n  // Статус события (step_13): чекин отменённого события не проходит.\n  const eventRows = Array.isArray(inputs.eventRows) ? inputs.eventRows : [];\n  const eventRow = eventRows.length > 0 ? flat(eventRows[0]) : {};\n  const eventCancelled = String(eventRow.status || '') === 'cancelled';\n\n  const fmtTime = (iso) => {\n    if (!iso) return '';\n    const s = /[Zz]$/.test(iso) || /[+-][0-9]{2}:?[0-9]{2}$/.test(iso) ? iso : iso + 'Z';\n    const d = new Date(s);\n    return isNaN(d.getTime()) ? '' : timeFmt.format(d);\n  };\n\n  let httpStatus = 200;\n  let status = '';\n  let text = '';\n  let shouldCheckin = false;\n\n  if (!isStaff) {\n    httpStatus = 403; status = 'forbidden'; text = t('checkin.forbidden');\n  } else if (!parsedValid) {\n    status = 'invalid'; text = t('checkin.invalid');\n  } else if (qrEventId !== requestedEventId) {\n    status = 'wrong_event'; text = t('checkin.wrong_event');\n  } else if (!qrValid) {\n    status = 'invalid'; text = t('checkin.invalid');\n  } else if (eventCancelled) {\n    status = 'event_cancelled'; text = t('checkin.event_cancelled');\n  } else if (!found || !registered) {\n    status = 'not_registered'; text = t('checkin.not_registered');\n  } else if (checkedIn) {\n    status = 'already'; text = t('checkin.already', { time: fmtTime(checkedInAt) });\n  } else {\n    status = 'ok'; text = t('checkin.ok', { name: name }); shouldCheckin = true;\n  }\n\n  return {\n    httpStatus: httpStatus, status: status, text: text, name: name,\n    shouldCheckin: shouldCheckin,\n    writeRecordId: shouldCheckin ? String(reg.recordId || '-') : '-',\n    controllerTelegramId: controllerTelegramId,\n    now: new Date().toISOString()\n  };\n};\n",
+                                "code": "export const code = async (inputs) => {\n  const TZ = 'Asia/Tashkent';\n  const timeFmt = new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });\n\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  const t = (key, vars) => {\n    let s = String(texts[key] || key);\n    if (vars) Object.keys(vars).forEach((k) => { s = s.split('{' + k + '}').join(String(vars[k])); });\n    return s;\n  };\n\n  const hmac = inputs.hmac || {};\n  const controllerTelegramId = String(hmac.telegramId || '');\n\n  const staffRows = Array.isArray(inputs.staffRows) ? inputs.staffRows : [];\n  const isStaff = staffRows.length > 0;\n\n  const parsed = inputs.parsed || {};\n  const parsedValid = (parsed.valid === true || parsed.valid === 'true') && String(parsed.kind || '') === 'c';\n\n  const qr = inputs.qr || {};\n  const qrValid = qr.valid === true || qr.valid === 'true';\n\n  const requestedEventId = String(inputs.requestedEventId || '');\n  const qrEventId = String(parsed.eventId || '');\n\n  const reg = inputs.reg || {};\n  const found = reg.found === true || reg.found === 'true';\n  const registered = reg.registered === true || reg.registered === 'true';\n  const checkedIn = reg.checkedIn === true || reg.checkedIn === 'true';\n  const checkedInAt = String(reg.checkedInAt || '');\n\n  // W148 (ADR-0060 §4, §6): имя — из ID (profile-get first_name, step_6), не из\n  // users. Сбой ID — отказ в чекине «ID недоступен, повторите скан»: отметку\n  // без ответа ID не ставим. found:false — имя неизвестно, чекин идёт по\n  // регистрации, как раньше без строки users.\n  const ida = (inputs.idAnswer && typeof inputs.idAnswer === 'object') ? inputs.idAnswer : {};\n  const idBody = (ida.body && typeof ida.body === 'object') ? ida.body : {};\n  const idOk = ida.ok === true && ida.status === 200 && idBody.ok === true && typeof idBody.found === 'boolean';\n  const idProfile = idOk && idBody.found === true && idBody.profile && typeof idBody.profile === 'object' ? idBody.profile : {};\n  const flat = (rec) => {\n    const out = {};\n    const cells = (rec && rec.cells) || {};\n    Object.keys(cells).forEach((fid) => {\n      const c = cells[fid];\n      if (c && typeof c === 'object' && typeof c.fieldName === 'string') out[c.fieldName] = c.value === undefined || c.value === null ? '' : String(c.value);\n    });\n    return out;\n  };\n  const name = String(idProfile.first_name || '').trim() || t('checkin.name_unknown');\n\n  // Статус события (step_13): чекин отменённого события не проходит.\n  const eventRows = Array.isArray(inputs.eventRows) ? inputs.eventRows : [];\n  const eventRow = eventRows.length > 0 ? flat(eventRows[0]) : {};\n  const eventCancelled = String(eventRow.status || '') === 'cancelled';\n\n  const fmtTime = (iso) => {\n    if (!iso) return '';\n    const s = /[Zz]$/.test(iso) || /[+-][0-9]{2}:?[0-9]{2}$/.test(iso) ? iso : iso + 'Z';\n    const d = new Date(s);\n    return isNaN(d.getTime()) ? '' : timeFmt.format(d);\n  };\n\n  let httpStatus = 200;\n  let status = '';\n  let text = '';\n  let shouldCheckin = false;\n\n  if (!isStaff) {\n    httpStatus = 403; status = 'forbidden'; text = t('checkin.forbidden');\n  } else if (!parsedValid) {\n    status = 'invalid'; text = t('checkin.invalid');\n  } else if (qrEventId !== requestedEventId) {\n    status = 'wrong_event'; text = t('checkin.wrong_event');\n  } else if (!qrValid) {\n    status = 'invalid'; text = t('checkin.invalid');\n  } else if (eventCancelled) {\n    status = 'event_cancelled'; text = t('checkin.event_cancelled');\n  } else if (!found || !registered) {\n    status = 'not_registered'; text = t('checkin.not_registered');\n  } else if (checkedIn) {\n    status = 'already'; text = t('checkin.already', { time: fmtTime(checkedInAt) });\n  } else if (!idOk) {\n    status = 'id_unavailable'; text = t('checkin.id_unavailable');\n  } else {\n    status = 'ok'; text = t('checkin.ok', { name: name }); shouldCheckin = true;\n  }\n\n  return {\n    httpStatus: httpStatus, status: status, text: text, name: name,\n    shouldCheckin: shouldCheckin,\n    writeRecordId: shouldCheckin ? String(reg.recordId || '-') : '-',\n    controllerTelegramId: controllerTelegramId,\n    now: new Date().toISOString()\n  };\n};",
                                 "packageJson": "{}"
                               }
                             },
@@ -190,7 +196,7 @@
                           "valid": true
                         },
                         "settings": {
-                          "actionName": "tables-find-records",
+                          "actionName": "callFlow",
                           "errorHandlingOptions": {
                             "continueOnFailure": {
                               "value": false
@@ -200,28 +206,30 @@
                             }
                           },
                           "input": {
-                            "columns": [
-                              "nWPJjEcVpqMUaMwdEpPX5"
-                            ],
-                            "filters": {
-                              "filters": [
-                                {
-                                  "field": {
-                                    "id": "JtylZU291K7TuMn9c9F2t",
-                                    "name": "telegram_id",
-                                    "type": "TEXT"
-                                  },
-                                  "operator": "eq",
-                                  "value": "{{step_15['output'].userIdOrNone}}"
-                                }
-                              ]
+                            "executionMode": "inline",
+                            "flow": {
+                              "exampleData": {
+                                "sampleData": {}
+                              },
+                              "externalId": "4RfJjWReJ5hqBWAZtpOOY"
                             },
-                            "record_ids": [],
-                            "table_id": "xHhYjhwqKdONkrYJGcBsz"
+                            "flowProps": {
+                              "payload": {
+                                "api": "profile-get",
+                                "body": {
+                                  "fields": [
+                                    "first_name"
+                                  ],
+                                  "telegram_id": "{{step_15['output'].userIdOrNone}}"
+                                }
+                              }
+                            },
+                            "mode": "simple",
+                            "waitForResponse": true
                           },
                           "propertySettings": {},
-                          "qadamName": "@aiqadam/qadam-tables",
-                          "qadamVersion": "0.5.1"
+                          "qadamName": "@aiqadam/qadam-subflows",
+                          "qadamVersion": "0.4.17"
                         },
                         "type": "PIECE",
                         "valid": true
@@ -336,7 +344,8 @@
                               "name": "revoked_at",
                               "type": "DATE"
                             },
-                            "operator": "not_exists"
+                            "operator": "not_exists",
+                            "value": ""
                           }
                         ]
                       },

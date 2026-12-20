@@ -19,187 +19,372 @@
         "displayName": "read event registrations",
         "name": "step_2",
         "nextAction": {
-          "displayName": "read user profile",
+          "displayName": "read bot_contacts (lang)",
           "name": "step_12",
           "nextAction": {
-            "displayName": "decide outcome",
-            "name": "step_3",
+            "displayName": "call ID profile-get",
+            "logInput": false,
+            "logOutput": false,
+            "name": "step_23",
             "nextAction": {
-              "children": [
-                {
-                  "displayName": "text by decline reason",
-                  "name": "step_5",
-                  "nextAction": {
-                    "displayName": "send decline",
-                    "name": "step_6",
-                    "settings": {
-                      "actionName": "send_text_message",
-                      "errorHandlingOptions": {
-                        "continueOnFailure": {
-                          "value": false
-                        },
-                        "retryOnFailure": {
-                          "value": false
-                        }
-                      },
-                      "input": {
-                        "chat_id": "{{trigger['output'].data.chatId}}",
-                        "disable_notification": false,
-                        "format": "None",
-                        "message": "{{step_5['output'].text}}",
-                        "protect_content": false,
-                        "web_page_preview": false
-                      },
-                      "propertySettings": {},
-                      "qadamName": "@aiqadam/qadam-telegram-bot",
-                      "qadamVersion": "0.9.0"
-                    },
-                    "type": "PIECE",
-                    "valid": true
-                  },
-                  "settings": {
-                    "errorHandlingOptions": {
-                      "continueOnFailure": {
-                        "value": false
-                      },
-                      "retryOnFailure": {
-                        "value": false
-                      }
-                    },
-                    "input": {
-                      "deadlineAt": "{{step_3['output'].deadlineAt}}",
-                      "reason": "{{step_3['output'].reason}}",
-                      "texts": {
-                        "common.err.generic": "{{$t['common.err.generic']}}",
-                        "event.card.not_found": "{{$t['event.card.not_found']}}",
-                        "reg.deadline_passed": "{{$t['reg.deadline_passed']}}",
-                        "reg.event_cancelled": "{{$t['reg.event_cancelled']}}",
-                        "reg.event_finished": "{{$t['reg.event_finished']}}",
-                        "reg.no_seats": "{{$t['reg.no_seats']}}",
-                        "reg.not_published": "{{$t['reg.not_published']}}"
-                      }
-                    },
-                    "sourceCode": {
-                      "code": "export const code = async (inputs) => {\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  const reason = String(inputs.reason === undefined || inputs.reason === null ? '' : inputs.reason);\n\n  const TZ = 'Asia/Tashkent';\n  const dateFmt = new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });\n  const fmt = (iso) => {\n    if (!iso) return '';\n    const s = /[Zz]$/.test(iso) || /[+-][0-9]{2}:?[0-9]{2}$/.test(iso) ? iso : iso + 'Z';\n    const d = new Date(s);\n    return isNaN(d.getTime()) ? '' : dateFmt.format(d);\n  };\n\n  const keyByReason = {\n    not_found: 'event.card.not_found',\n    event_cancelled: 'reg.event_cancelled',\n    event_finished: 'reg.event_finished',\n    not_published: 'reg.not_published',\n    deadline_passed: 'reg.deadline_passed',\n    no_seats: 'reg.no_seats'\n  };\n  const key = keyByReason[reason] || 'common.err.generic';\n  const raw = String(texts[key] || key);\n  const when = fmt(String(inputs.deadlineAt || ''));\n  const text = raw.split('{when}').join(when);\n\n  return { text: text, reason: reason };\n};",
-                      "packageJson": "{}"
-                    }
-                  },
-                  "type": "CODE",
-                  "valid": true
-                },
-                {
-                  "displayName": "text: already registered",
-                  "name": "step_7",
-                  "nextAction": {
-                    "displayName": "send already + QR button",
-                    "name": "step_8",
-                    "settings": {
-                      "actionName": "send_text_message",
-                      "errorHandlingOptions": {
-                        "continueOnFailure": {
-                          "value": false
-                        },
-                        "retryOnFailure": {
-                          "value": false
-                        }
-                      },
-                      "input": {
-                        "chat_id": "{{trigger['output'].data.chatId}}",
-                        "disable_notification": false,
-                        "format": "None",
-                        "message": "{{step_7['output'].text}}",
-                        "protect_content": false,
-                        "reply_markup": {
-                          "inline_keyboard": [
-                            [
-                              {
-                                "text": "{{step_7['output'].btn}}",
-                                "web_app": {
-                                  "url": "{{variables['MINIAPP_URL']}}#/ticket?event_id={{trigger['output'].data.eventId}}"
-                                }
-                              }
-                            ]
-                          ]
-                        },
-                        "web_page_preview": false
-                      },
-                      "propertySettings": {},
-                      "qadamName": "@aiqadam/qadam-telegram-bot",
-                      "qadamVersion": "0.9.0"
-                    },
-                    "type": "PIECE",
-                    "valid": true
-                  },
-                  "settings": {
-                    "errorHandlingOptions": {
-                      "continueOnFailure": {
-                        "value": false
-                      },
-                      "retryOnFailure": {
-                        "value": false
-                      }
-                    },
-                    "input": {
-                      "format": "{{step_3['output'].format}}",
-                      "texts": {
-                        "reg.already": "{{$t['reg.already']}}",
-                        "reg.already_online": "{{$t['reg.already_online']}}",
-                        "reg.qr.button": "{{$t['reg.qr.button']}}",
-                        "ticket.btn.open": "{{$t['ticket.btn.open']}}"
-                      },
-                      "title": "{{step_3['output'].title}}"
-                    },
-                    "sourceCode": {
-                      "code": "export const code = async (inputs) => {\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  const t = (key) => String(texts[key] === undefined || texts[key] === null ? key : texts[key]);\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const title = str(inputs.title);\n  // W131 (ADR-0053): на онлайне текст и кнопка без QR — зовём билет,\n  // где ссылка на трансляцию (или «появится позже»).\n  const online = str(inputs.format) === 'online';\n  const text = t(online ? 'reg.already_online' : 'reg.already').split('{title}').join(title);\n  return { text: text, btn: t(online ? 'ticket.btn.open' : 'reg.qr.button') };\n};\n",
-                      "packageJson": "{}"
-                    }
-                  },
-                  "type": "CODE",
-                  "valid": true
-                },
-                {
-                  "displayName": "build ob entry card",
-                  "name": "step_9",
-                  "nextAction": {
-                    "displayName": "send card (единственная отправка)",
-                    "name": "step_10",
-                    "nextAction": {
-                      "displayName": "draft JSON + cardMessageId",
-                      "name": "step_15",
+              "displayName": "id profile state",
+              "logInput": false,
+              "logOutput": false,
+              "name": "step_24",
+              "nextAction": {
+                "displayName": "decide outcome",
+                "logOutput": false,
+                "name": "step_3",
+                "nextAction": {
+                  "children": [
+                    {
+                      "displayName": "text by decline reason",
+                      "name": "step_5",
                       "nextAction": {
-                        "continueOnFailureBranches": {
-                          "onFailure": {
-                            "displayName": "текст сбоя: попробуйте ещё раз",
-                            "name": "step_18",
-                            "nextAction": {
-                              "displayName": "send: сбой записи сессии",
-                              "name": "step_19",
-                              "settings": {
-                                "actionName": "send_text_message",
-                                "errorHandlingOptions": {
-                                  "continueOnFailure": {
-                                    "value": false
+                        "displayName": "send decline",
+                        "name": "step_6",
+                        "settings": {
+                          "actionName": "send_text_message",
+                          "errorHandlingOptions": {
+                            "continueOnFailure": {
+                              "value": false
+                            },
+                            "retryOnFailure": {
+                              "value": false
+                            }
+                          },
+                          "input": {
+                            "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
+                            "chat_id": "{{trigger['output'].data.chatId}}",
+                            "disable_notification": false,
+                            "format": "None",
+                            "message": "{{step_5['output'].text}}",
+                            "protect_content": false,
+                            "web_page_preview": false
+                          },
+                          "propertySettings": {},
+                          "qadamName": "@aiqadam/qadam-telegram-bot",
+                          "qadamVersion": "0.9.0"
+                        },
+                        "type": "PIECE",
+                        "valid": true
+                      },
+                      "settings": {
+                        "errorHandlingOptions": {
+                          "continueOnFailure": {
+                            "value": false
+                          },
+                          "retryOnFailure": {
+                            "value": false
+                          }
+                        },
+                        "input": {
+                          "deadlineAt": "{{step_3['output'].deadlineAt}}",
+                          "reason": "{{step_3['output'].reason}}",
+                          "texts": {
+                            "common.err.generic": "{{$t['common.err.generic']}}",
+                            "event.card.not_found": "{{$t['event.card.not_found']}}",
+                            "id.err.unavailable": "{{$t['id.err.unavailable']}}",
+                            "reg.deadline_passed": "{{$t['reg.deadline_passed']}}",
+                            "reg.event_cancelled": "{{$t['reg.event_cancelled']}}",
+                            "reg.event_finished": "{{$t['reg.event_finished']}}",
+                            "reg.no_seats": "{{$t['reg.no_seats']}}",
+                            "reg.not_published": "{{$t['reg.not_published']}}"
+                          }
+                        },
+                        "sourceCode": {
+                          "code": "export const code = async (inputs) => {\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  const reason = String(inputs.reason === undefined || inputs.reason === null ? '' : inputs.reason);\n\n  const TZ = 'Asia/Tashkent';\n  const dateFmt = new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });\n  const fmt = (iso) => {\n    if (!iso) return '';\n    const s = /[Zz]$/.test(iso) || /[+-][0-9]{2}:?[0-9]{2}$/.test(iso) ? iso : iso + 'Z';\n    const d = new Date(s);\n    return isNaN(d.getTime()) ? '' : dateFmt.format(d);\n  };\n\n  const keyByReason = {\n    not_found: 'event.card.not_found',\n    event_cancelled: 'reg.event_cancelled',\n    event_finished: 'reg.event_finished',\n    not_published: 'reg.not_published',\n    deadline_passed: 'reg.deadline_passed',\n    no_seats: 'reg.no_seats',\n    // W148 (ADR-0060 §6): ID не ответил на profile-get — повторить позже.\n    id_unavailable: 'id.err.unavailable'\n  };\n  const key = keyByReason[reason] || 'common.err.generic';\n  const raw = String(texts[key] || key);\n  const when = fmt(String(inputs.deadlineAt || ''));\n  const text = raw.split('{when}').join(when);\n\n  return { text: text, reason: reason };\n};",
+                          "packageJson": "{}"
+                        }
+                      },
+                      "type": "CODE",
+                      "valid": true
+                    },
+                    {
+                      "displayName": "text: already registered",
+                      "name": "step_7",
+                      "nextAction": {
+                        "displayName": "send already + QR button",
+                        "name": "step_8",
+                        "settings": {
+                          "actionName": "send_text_message",
+                          "errorHandlingOptions": {
+                            "continueOnFailure": {
+                              "value": false
+                            },
+                            "retryOnFailure": {
+                              "value": false
+                            }
+                          },
+                          "input": {
+                            "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
+                            "chat_id": "{{trigger['output'].data.chatId}}",
+                            "disable_notification": false,
+                            "format": "None",
+                            "message": "{{step_7['output'].text}}",
+                            "protect_content": false,
+                            "reply_markup": {
+                              "inline_keyboard": [
+                                [
+                                  {
+                                    "text": "{{step_7['output'].btn}}",
+                                    "web_app": {
+                                      "url": "{{variables['MINIAPP_URL']}}#/ticket?event_id={{trigger['output'].data.eventId}}"
+                                    }
+                                  }
+                                ]
+                              ]
+                            },
+                            "web_page_preview": false
+                          },
+                          "propertySettings": {},
+                          "qadamName": "@aiqadam/qadam-telegram-bot",
+                          "qadamVersion": "0.9.0"
+                        },
+                        "type": "PIECE",
+                        "valid": true
+                      },
+                      "settings": {
+                        "errorHandlingOptions": {
+                          "continueOnFailure": {
+                            "value": false
+                          },
+                          "retryOnFailure": {
+                            "value": false
+                          }
+                        },
+                        "input": {
+                          "format": "{{step_3['output'].format}}",
+                          "texts": {
+                            "reg.already": "{{$t['reg.already']}}",
+                            "reg.already_online": "{{$t['reg.already_online']}}",
+                            "reg.qr.button": "{{$t['reg.qr.button']}}",
+                            "ticket.btn.open": "{{$t['ticket.btn.open']}}"
+                          },
+                          "title": "{{step_3['output'].title}}"
+                        },
+                        "sourceCode": {
+                          "code": "export const code = async (inputs) => {\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  const t = (key) => String(texts[key] === undefined || texts[key] === null ? key : texts[key]);\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const title = str(inputs.title);\n  // W131 (ADR-0053): на онлайне текст и кнопка без QR — зовём билет,\n  // где ссылка на трансляцию (или «появится позже»).\n  const online = str(inputs.format) === 'online';\n  const text = t(online ? 'reg.already_online' : 'reg.already').split('{title}').join(title);\n  return { text: text, btn: t(online ? 'ticket.btn.open' : 'reg.qr.button') };\n};\n",
+                          "packageJson": "{}"
+                        }
+                      },
+                      "type": "CODE",
+                      "valid": true
+                    },
+                    {
+                      "displayName": "build ob entry card",
+                      "name": "step_9",
+                      "nextAction": {
+                        "displayName": "send card (единственная отправка)",
+                        "name": "step_10",
+                        "nextAction": {
+                          "displayName": "draft JSON + cardMessageId",
+                          "name": "step_15",
+                          "nextAction": {
+                            "continueOnFailureBranches": {
+                              "onFailure": {
+                                "displayName": "текст сбоя: попробуйте ещё раз",
+                                "name": "step_18",
+                                "nextAction": {
+                                  "displayName": "send: сбой записи сессии",
+                                  "name": "step_19",
+                                  "settings": {
+                                    "actionName": "send_text_message",
+                                    "errorHandlingOptions": {
+                                      "continueOnFailure": {
+                                        "value": false
+                                      },
+                                      "retryOnFailure": {
+                                        "value": false
+                                      }
+                                    },
+                                    "input": {
+                                      "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
+                                      "chat_id": "{{trigger['output'].data.chatId}}",
+                                      "disable_notification": false,
+                                      "format": "None",
+                                      "message": "{{step_18['output'].text}}",
+                                      "protect_content": false,
+                                      "web_page_preview": false
+                                    },
+                                    "propertySettings": {},
+                                    "qadamName": "@aiqadam/qadam-telegram-bot",
+                                    "qadamVersion": "0.9.1"
                                   },
-                                  "retryOnFailure": {
-                                    "value": false
+                                  "type": "PIECE",
+                                  "valid": true
+                                },
+                                "settings": {
+                                  "errorHandlingOptions": {
+                                    "continueOnFailure": {
+                                      "value": false
+                                    },
+                                    "retryOnFailure": {
+                                      "value": false
+                                    }
+                                  },
+                                  "input": {
+                                    "texts": {
+                                      "common.err.generic": "{{$t['common.err.generic']}}"
+                                    }
+                                  },
+                                  "sourceCode": {
+                                    "code": "export const code = async (inputs) => {\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  return { text: String(texts['common.err.generic'] || 'common.err.generic') };\n};",
+                                    "packageJson": "{}"
                                   }
                                 },
-                                "input": {
-                                  "chat_id": "{{trigger['output'].data.chatId}}",
-                                  "disable_notification": false,
-                                  "format": "None",
-                                  "message": "{{step_18['output'].text}}",
-                                  "protect_content": false,
-                                  "web_page_preview": false
-                                },
-                                "propertySettings": {},
-                                "qadamName": "@aiqadam/qadam-telegram-bot",
-                                "qadamVersion": "0.9.1"
-                              },
-                              "type": "PIECE",
-                              "valid": true
+                                "type": "CODE",
+                                "valid": true
+                              }
                             },
+                            "displayName": "start session (ob_lang | ob_age | ob_continue)",
+                            "name": "step_11",
                             "settings": {
+                              "actionName": "tables-upsert-records",
+                              "errorHandlingOptions": {
+                                "continueOnFailure": {
+                                  "value": true
+                                },
+                                "retryOnFailure": {
+                                  "value": false
+                                }
+                              },
+                              "input": {
+                                "key_columns": [
+                                  "N8CdPxcdxLX9vFCINvZbL"
+                                ],
+                                "table_id": "toTKgngMTqDNJWDpQMh4d",
+                                "values": {
+                                  "key_columns": [
+                                    "N8CdPxcdxLX9vFCINvZbL"
+                                  ],
+                                  "table_id": "toTKgngMTqDNJWDpQMh4d",
+                                  "values": [
+                                    {
+                                      "ESthrMwpn29JLvE2BNIj4": "registration",
+                                      "IdGimBh539UlGSz6L0Pyo": "{{step_9['output'].sessionStep}}",
+                                      "N8CdPxcdxLX9vFCINvZbL": "{{trigger['output'].data.telegramId}}",
+                                      "U9P3zTZHcFdAAtzLVVSYn": "{{step_9['output'].now}}",
+                                      "sctBFEsMf10UobeFgzsVt": "{{step_15['output'].draft}}"
+                                    }
+                                  ]
+                                }
+                              },
+                              "propertySettings": {},
+                              "qadamName": "@aiqadam/qadam-tables",
+                              "qadamVersion": "0.5.1"
+                            },
+                            "type": "PIECE",
+                            "valid": true
+                          },
+                          "settings": {
+                            "errorHandlingOptions": {
+                              "continueOnFailure": {
+                                "value": false
+                              },
+                              "retryOnFailure": {
+                                "value": false
+                              }
+                            },
+                            "input": {
+                              "cardMessageId": "{{step_10['output'].body.result.message_id}}",
+                              "consented": "{{step_3['output'].consented}}",
+                              "eventId": "{{trigger['output'].data.eventId}}",
+                              "sessionStep": "{{step_9['output'].sessionStep}}",
+                              "utm": "{{trigger['output'].data.utm}}"
+                            },
+                            "sourceCode": {
+                              "code": "export const code = async (inputs) => {\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  // ADR-0056: карточка не редактируется — cardMessageId больше не нужен.\n  // Шаг сессии живёт в JSON draft (reg-profile и reg-consent-pdn читают\n  // draft.step): ob_lang (язык ещё не выбран, W114), ob_age (W148: новый\n  // человек, вопрос «Мне 18 лет») или ob_continue (профиль в ID есть и\n  // согласия в силе). consented нужен reg-profile после выбора языка: какую\n  // из двух карточек показать.\n  const s = str(inputs.sessionStep);\n  const step = (s === 'ob_lang' || s === 'ob_continue') ? s : 'ob_age';\n  const consented = inputs.consented === true || str(inputs.consented) === 'true';\n  const draft = {\n    eventId: str(inputs.eventId),\n    utm: str(inputs.utm),\n    step: step,\n    consented: consented\n  };\n  return { draft: JSON.stringify(draft) };\n};",
+                              "packageJson": "{}"
+                            }
+                          },
+                          "type": "CODE",
+                          "valid": true
+                        },
+                        "settings": {
+                          "actionName": "send_text_message",
+                          "errorHandlingOptions": {
+                            "continueOnFailure": {
+                              "value": false
+                            },
+                            "retryOnFailure": {
+                              "value": false
+                            }
+                          },
+                          "input": {
+                            "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
+                            "chat_id": "{{trigger['output'].data.chatId}}",
+                            "disable_notification": false,
+                            "format": "MarkdownV2",
+                            "message": "{{step_9['output'].text}}",
+                            "protect_content": false,
+                            "reply_markup": "{{step_9['output'].replyMarkup}}",
+                            "web_page_preview": false
+                          },
+                          "propertySettings": {},
+                          "qadamName": "@aiqadam/qadam-telegram-bot",
+                          "qadamVersion": "0.9.0"
+                        },
+                        "type": "PIECE",
+                        "valid": true
+                      },
+                      "settings": {
+                        "errorHandlingOptions": {
+                          "continueOnFailure": {
+                            "value": false
+                          },
+                          "retryOnFailure": {
+                            "value": false
+                          }
+                        },
+                        "input": {
+                          "address": "{{step_3['output'].address}}",
+                          "consented": "{{step_3['output'].consented}}",
+                          "description": "{{step_3['output'].description}}",
+                          "endsAt": "{{step_3['output'].endsAt}}",
+                          "lang": "{{step_3['output'].lang}}",
+                          "lat": "{{step_3['output'].lat}}",
+                          "lon": "{{step_3['output'].lon}}",
+                          "needsLang": "{{step_3['output'].needsLang}}",
+                          "regDeadlineAt": "{{step_3['output'].regDeadlineAt}}",
+                          "startsAt": "{{step_3['output'].startsAt}}",
+                          "texts": {
+                            "age.no": "{{$t['age.no']}}",
+                            "age.text": "{{$t['age.text']}}",
+                            "age.yes": "{{$t['age.yes']}}",
+                            "event.card.deadline_short": "{{$t['event.card.deadline_short']}}",
+                            "event.card.lang": "{{$t['event.card.lang']}}",
+                            "lang.ask": "{{$t['lang.ask']}}",
+                            "lang.btn.en": "{{$t['lang.btn.en']}}",
+                            "lang.btn.ru": "{{$t['lang.btn.ru']}}",
+                            "lang.btn.uz": "{{$t['lang.btn.uz']}}",
+                            "onb.btn.continue": "{{$t['onb.btn.continue']}}",
+                            "onb.why": "{{$t['onb.why']}}"
+                          },
+                          "title": "{{step_3['output'].title}}"
+                        },
+                        "sourceCode": {
+                          "code": "export const code = async (inputs) => {\n  // W50 / PAR-8: вход в онбординг — карточка события + «зачем данные» одной\n  // карточкой. W148 (ADR-0060 §2): согласия теперь спрашивает ID-текстами\n  // reg-consent-pdn; здесь — первый вопрос: «Мне 18 лет» (ob:age:*, шаг\n  // ob_age) для нового человека или «Дальше» (ob:agree, шаг ob_continue),\n  // если профиль в ID есть и согласия в силе (consented), но не заполнен.\n  // W114: если язык ещё не выбран (нет в bot_contacts), первой карточкой\n  // онбординга идёт вопрос о языке: те же факты события + `lang.ask` и три\n  // кнопки ob:lang:*. Шаг сессии — ob_lang, дальше reg-profile отдаёт\n  // одну из двух карточек выше.\n  // W125 (OWN-17): в фактах карточки — язык контента события.\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  const t = (key, vars) => {\n    let s = String(texts[key] || key);\n    if (vars) Object.keys(vars).forEach((k) => { s = s.split('{' + k + '}').join(String(vars[k])); });\n    return s;\n  };\n  const esc = (v) => String(v === undefined || v === null ? '' : v)\n    .replace(/\\\\/g, '\\\\\\\\')\n    .replace(/([_*\\[\\]()~`>#+\\-=|{}.!])/g, '\\\\$1');\n  const TZ = 'Asia/Tashkent';\n  const dateFmt = new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });\n  const fmt = (iso) => {\n    if (!iso) return '';\n    const s = /[Zz]$/.test(iso) || /[+-][0-9]{2}:?[0-9]{2}$/.test(iso) ? iso : iso + 'Z';\n    const d = new Date(s);\n    return isNaN(d.getTime()) ? '' : dateFmt.format(d);\n  };\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const lat = Number(inputs.lat);\n  const lon = Number(inputs.lon);\n  // W72 (#124): пустые координаты — это '' , а не 0 (Number('') === 0 давал\n  // ссылку на точку 0,0 в Атлантике), и координаты должны быть в диапазоне.\n  // Та же проверка, что в reg-profile/reg-consent-mkt.\n  const hasGeo = str(inputs.lat) !== '' && str(inputs.lon) !== '' && isFinite(lat) && isFinite(lon) && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180 && !(lat === 0 && lon === 0);\n  const mapsUrl = hasGeo ? ('https://yandex.uz/maps/?ll=' + lon + '%2C' + lat + '&z=17&pt=' + lon + '%2C' + lat) : '';\n  const lines = [];\n  if (str(inputs.title)) lines.push('*' + esc(str(inputs.title)) + '*');\n  if (str(inputs.description)) lines.push(esc(str(inputs.description)));\n  const facts = [];\n  if (str(inputs.startsAt)) facts.push('📅 ' + esc(fmt(str(inputs.startsAt))) + (str(inputs.endsAt) ? ' — ' + esc(fmt(str(inputs.endsAt))) : ''));\n  if (str(inputs.address)) facts.push('📍 ' + esc(str(inputs.address)));\n  if (str(inputs.lang)) facts.push(esc(t('event.card.lang', { lang: str(inputs.lang).toUpperCase() })));\n  if (mapsUrl) facts.push('🗺 [Открыть на карте](' + mapsUrl + ')');\n  if (str(inputs.regDeadlineAt)) facts.push('⏳ ' + esc(t('event.card.deadline_short', { when: fmt(str(inputs.regDeadlineAt)) })));\n  if (facts.length) lines.push(facts.join('\\n'));\n  const needsLang = inputs.needsLang === true || String(inputs.needsLang) === 'true';\n  const consented = inputs.consented === true || String(inputs.consented) === 'true';\n  let replyMarkup;\n  let sessionStep;\n  if (needsLang) {\n    lines.push(esc(t('lang.ask')));\n    replyMarkup = {\n      inline_keyboard: [[\n        { text: t('lang.btn.ru'), callback_data: 'ob:lang:ru' },\n        { text: t('lang.btn.uz'), callback_data: 'ob:lang:uz' },\n        { text: t('lang.btn.en'), callback_data: 'ob:lang:en' }\n      ]]\n    };\n    sessionStep = 'ob_lang';\n  } else if (consented) {\n    lines.push(esc(t('onb.why')));\n    replyMarkup = {\n      inline_keyboard: [[\n        { text: t('onb.btn.continue'), callback_data: 'ob:agree' }\n      ]]\n    };\n    sessionStep = 'ob_continue';\n  } else {\n    lines.push(esc(t('onb.why')));\n    lines.push(esc(t('age.text')));\n    replyMarkup = {\n      inline_keyboard: [[\n        { text: t('age.yes'), callback_data: 'ob:age:yes' },\n        { text: t('age.no'), callback_data: 'ob:age:no' }\n      ]]\n    };\n    sessionStep = 'ob_age';\n  }\n  return { text: lines.join('\\n\\n'), replyMarkup: replyMarkup, mapsUrl: mapsUrl, now: new Date().toISOString(), sessionStep: sessionStep };\n};",
+                          "packageJson": "{}"
+                        }
+                      },
+                      "type": "CODE",
+                      "valid": true
+                    },
+                    {
+                      "displayName": "build card: событие + профиль + регистрация",
+                      "name": "step_14",
+                      "nextAction": {
+                        "displayName": "send register card",
+                        "name": "step_16",
+                        "nextAction": {
+                          "displayName": "draft JSON (ob_register)",
+                          "name": "step_17",
+                          "nextAction": {
+                            "displayName": "start session ob_register",
+                            "name": "step_20",
+                            "settings": {
+                              "actionName": "tables-upsert-records",
                               "errorHandlingOptions": {
                                 "continueOnFailure": {
                                   "value": false
@@ -209,55 +394,74 @@
                                 }
                               },
                               "input": {
-                                "texts": {
-                                  "common.err.generic": "{{$t['common.err.generic']}}"
+                                "key_columns": [
+                                  "N8CdPxcdxLX9vFCINvZbL"
+                                ],
+                                "table_id": "toTKgngMTqDNJWDpQMh4d",
+                                "values": {
+                                  "values": [
+                                    {
+                                      "ESthrMwpn29JLvE2BNIj4": "registration",
+                                      "IdGimBh539UlGSz6L0Pyo": "ob_register",
+                                      "N8CdPxcdxLX9vFCINvZbL": "{{trigger['output'].data.telegramId}}",
+                                      "U9P3zTZHcFdAAtzLVVSYn": "{{step_14['output'].now}}",
+                                      "sctBFEsMf10UobeFgzsVt": "{{step_17['output'].draft}}"
+                                    }
+                                  ]
                                 }
                               },
-                              "sourceCode": {
-                                "code": "export const code = async (inputs) => {\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  return { text: String(texts['common.err.generic'] || 'common.err.generic') };\n};",
-                                "packageJson": "{}"
+                              "propertySettings": {},
+                              "qadamName": "@aiqadam/qadam-tables",
+                              "qadamVersion": "0.5.1"
+                            },
+                            "type": "PIECE",
+                            "valid": true
+                          },
+                          "settings": {
+                            "errorHandlingOptions": {
+                              "continueOnFailure": {
+                                "value": false
+                              },
+                              "retryOnFailure": {
+                                "value": false
                               }
                             },
-                            "type": "CODE",
-                            "valid": true
-                          }
+                            "input": {
+                              "cardMessageId": "{{step_16['output'].body.result.message_id}}",
+                              "eventId": "{{trigger['output'].data.eventId}}",
+                              "utm": "{{trigger['output'].data.utm}}"
+                            },
+                            "sourceCode": {
+                              "code": "export const code = async (inputs) => {\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  // ADR-0056: сессия повторного касания — черновик со шагом ob_register;\n  // cardMessageId больше не нужен (карточка не редактируется).\n  const draft = {\n    eventId: str(inputs.eventId),\n    utm: str(inputs.utm),\n    step: 'ob_register'\n  };\n  return { draft: JSON.stringify(draft) };\n};\n",
+                              "packageJson": "{}"
+                            }
+                          },
+                          "type": "CODE",
+                          "valid": true
                         },
-                        "displayName": "start session ob_consent",
-                        "name": "step_11",
                         "settings": {
-                          "actionName": "tables-upsert-records",
+                          "actionName": "send_text_message",
                           "errorHandlingOptions": {
                             "continueOnFailure": {
-                              "value": true
+                              "value": false
                             },
                             "retryOnFailure": {
                               "value": false
                             }
                           },
                           "input": {
-                            "key_columns": [
-                              "N8CdPxcdxLX9vFCINvZbL"
-                            ],
-                            "table_id": "toTKgngMTqDNJWDpQMh4d",
-                            "values": {
-                              "key_columns": [
-                                "N8CdPxcdxLX9vFCINvZbL"
-                              ],
-                              "table_id": "toTKgngMTqDNJWDpQMh4d",
-                              "values": [
-                                {
-                                  "ESthrMwpn29JLvE2BNIj4": "registration",
-                                  "IdGimBh539UlGSz6L0Pyo": "{{step_9['output'].sessionStep}}",
-                                  "N8CdPxcdxLX9vFCINvZbL": "{{trigger['output'].data.telegramId}}",
-                                  "U9P3zTZHcFdAAtzLVVSYn": "{{step_9['output'].now}}",
-                                  "sctBFEsMf10UobeFgzsVt": "{{step_15['output'].draft}}"
-                                }
-                              ]
-                            }
+                            "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
+                            "chat_id": "{{trigger['output'].data.chatId}}",
+                            "disable_notification": false,
+                            "format": "MarkdownV2",
+                            "message": "{{step_14['output'].text}}",
+                            "protect_content": false,
+                            "reply_markup": "{{step_14['output'].replyMarkup}}",
+                            "web_page_preview": false
                           },
                           "propertySettings": {},
-                          "qadamName": "@aiqadam/qadam-tables",
-                          "qadamVersion": "0.5.1"
+                          "qadamName": "@aiqadam/qadam-telegram-bot",
+                          "qadamVersion": "0.9.0"
                         },
                         "type": "PIECE",
                         "valid": true
@@ -272,100 +476,38 @@
                           }
                         },
                         "input": {
-                          "cardMessageId": "{{step_10['output'].body.result.message_id}}",
-                          "eventId": "{{trigger['output'].data.eventId}}",
-                          "sessionStep": "{{step_9['output'].sessionStep}}",
-                          "utm": "{{trigger['output'].data.utm}}"
+                          "address": "{{step_3['output'].address}}",
+                          "description": "{{step_3['output'].description}}",
+                          "endsAt": "{{step_3['output'].endsAt}}",
+                          "lang": "{{step_3['output'].lang}}",
+                          "lat": "{{step_3['output'].lat}}",
+                          "lon": "{{step_3['output'].lon}}",
+                          "profileLine": "{{step_3['output'].profileLine}}",
+                          "regDeadlineAt": "{{step_3['output'].regDeadlineAt}}",
+                          "startsAt": "{{step_3['output'].startsAt}}",
+                          "texts": {
+                            "event.card.btn_register": "{{$t['event.card.btn_register']}}",
+                            "event.card.deadline_short": "{{$t['event.card.deadline_short']}}",
+                            "event.card.lang": "{{$t['event.card.lang']}}"
+                          },
+                          "title": "{{step_3['output'].title}}"
                         },
                         "sourceCode": {
-                          "code": "export const code = async (inputs) => {\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  // ADR-0056: карточка не редактируется — cardMessageId больше не нужен.\n  // Шаг сессии живёт в JSON draft (reg-profile читает draft.step): ob_lang\n  // (язык ещё не выбран, W114) или ob_consent.\n  const step = str(inputs.sessionStep) === 'ob_lang' ? 'ob_lang' : 'ob_consent';\n  const draft = {\n    eventId: str(inputs.eventId),\n    utm: str(inputs.utm),\n    step: step\n  };\n  return { draft: JSON.stringify(draft) };\n};\n",
+                          "code": "export const code = async (inputs) => {\n  // W50 / PAR-8: повторное касание — карточка события + строка профиля +\n  // регистрация в один тап (consent и профиль не переспрашиваем, ADR-0032).\n  // W125 (OWN-17): в фактах карточки — язык контента события.\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  const t = (key, vars) => {\n    let s = String(texts[key] || key);\n    if (vars) Object.keys(vars).forEach((k) => { s = s.split('{' + k + '}').join(String(vars[k])); });\n    return s;\n  };\n  const esc = (v) => String(v === undefined || v === null ? '' : v)\n    .replace(/\\\\/g, '\\\\\\\\')\n    .replace(/([_*\\[\\]()~`>#+\\-=|{}.!])/g, '\\\\$1');\n  const TZ = 'Asia/Tashkent';\n  const dateFmt = new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });\n  const fmt = (iso) => {\n    if (!iso) return '';\n    const s = /[Zz]$/.test(iso) || /[+-][0-9]{2}:?[0-9]{2}$/.test(iso) ? iso : iso + 'Z';\n    const d = new Date(s);\n    return isNaN(d.getTime()) ? '' : dateFmt.format(d);\n  };\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const lat = Number(inputs.lat);\n  const lon = Number(inputs.lon);\n  // W72 (#124): пустые координаты — это '' , а не 0 (Number('') === 0 давал\n  // ссылку на точку 0,0 в Атлантике), и координаты должны быть в диапазоне.\n  // Та же проверка, что в reg-profile/reg-consent-mkt.\n  const hasGeo = str(inputs.lat) !== '' && str(inputs.lon) !== '' && isFinite(lat) && isFinite(lon) && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180 && !(lat === 0 && lon === 0);\n  const mapsUrl = hasGeo ? ('https://yandex.uz/maps/?ll=' + lon + '%2C' + lat + '&z=17&pt=' + lon + '%2C' + lat) : '';\n  const lines = [];\n  if (str(inputs.title)) lines.push('*' + esc(str(inputs.title)) + '*');\n  if (str(inputs.description)) lines.push(esc(str(inputs.description)));\n  const facts = [];\n  if (str(inputs.startsAt)) facts.push('📅 ' + esc(fmt(str(inputs.startsAt))) + (str(inputs.endsAt) ? ' — ' + esc(fmt(str(inputs.endsAt))) : ''));\n  if (str(inputs.address)) facts.push('📍 ' + esc(str(inputs.address)));\n  if (str(inputs.lang)) facts.push(esc(t('event.card.lang', { lang: str(inputs.lang).toUpperCase() })));\n  if (mapsUrl) facts.push('🗺 [Открыть на карте](' + mapsUrl + ')');\n  if (str(inputs.regDeadlineAt)) facts.push('⏳ ' + esc(t('event.card.deadline_short', { when: fmt(str(inputs.regDeadlineAt)) })));\n  if (facts.length) lines.push(facts.join('\\n'));\n  if (str(inputs.profileLine)) lines.push(esc(str(inputs.profileLine)));\n  const replyMarkup = {\n    inline_keyboard: [[{ text: t('event.card.btn_register'), callback_data: 'ob:register' }]]\n  };\n  return { text: lines.join('\\n\\n'), replyMarkup: replyMarkup, now: new Date().toISOString() };\n};\n",
                           "packageJson": "{}"
                         }
                       },
                       "type": "CODE",
                       "valid": true
                     },
-                    "settings": {
-                      "actionName": "send_text_message",
-                      "errorHandlingOptions": {
-                        "continueOnFailure": {
-                          "value": false
-                        },
-                        "retryOnFailure": {
-                          "value": false
-                        }
-                      },
-                      "input": {
-                        "chat_id": "{{trigger['output'].data.chatId}}",
-                        "disable_notification": false,
-                        "format": "MarkdownV2",
-                        "message": "{{step_9['output'].text}}",
-                        "protect_content": false,
-                        "reply_markup": "{{step_9['output'].replyMarkup}}",
-                        "web_page_preview": false
-                      },
-                      "propertySettings": {},
-                      "qadamName": "@aiqadam/qadam-telegram-bot",
-                      "qadamVersion": "0.9.0"
-                    },
-                    "type": "PIECE",
-                    "valid": true
-                  },
-                  "settings": {
-                    "errorHandlingOptions": {
-                      "continueOnFailure": {
-                        "value": false
-                      },
-                      "retryOnFailure": {
-                        "value": false
-                      }
-                    },
-                    "input": {
-                      "address": "{{step_3['output'].address}}",
-                      "description": "{{step_3['output'].description}}",
-                      "endsAt": "{{step_3['output'].endsAt}}",
-                      "lang": "{{step_3['output'].lang}}",
-                      "lat": "{{step_3['output'].lat}}",
-                      "lon": "{{step_3['output'].lon}}",
-                      "needsLang": "{{step_3['output'].needsLang}}",
-                      "regDeadlineAt": "{{step_3['output'].regDeadlineAt}}",
-                      "startsAt": "{{step_3['output'].startsAt}}",
-                      "texts": {
-                        "event.card.deadline_short": "{{$t['event.card.deadline_short']}}",
-                        "event.card.lang": "{{$t['event.card.lang']}}",
-                        "lang.ask": "{{$t['lang.ask']}}",
-                        "lang.btn.en": "{{$t['lang.btn.en']}}",
-                        "lang.btn.ru": "{{$t['lang.btn.ru']}}",
-                        "lang.btn.uz": "{{$t['lang.btn.uz']}}",
-                        "onb.btn.agree": "{{$t['onb.btn.agree']}}",
-                        "onb.btn.details": "{{$t['onb.btn.details']}}",
-                        "onb.consent": "{{$t['onb.consent']}}",
-                        "onb.why": "{{$t['onb.why']}}"
-                      },
-                      "title": "{{step_3['output'].title}}"
-                    },
-                    "sourceCode": {
-                      "code": "export const code = async (inputs) => {\n  // W50 / PAR-8 / ADR-0043: вход в онбординг — карточка события + «зачем\n  // данные» + текст согласия ОДНОЙ карточкой (ADR-0043: отдельного экрана\n  // согласия больше нет; нажатие «Согласен» — это согласие). «Подробнее»\n  // остаётся второй кнопкой (полный текст согласия), оттуда же доступен\n  // отказ (`ob:decline`). Согласие переспрашиваем даже при consent_pdn=true:\n  // старый объём согласия покрывал регистрацию, а не поля профиля\n  // (должность/компания/город).\n  // W114: если язык ещё не выбран (users.lang пуст), первой карточкой\n  // онбординга идёт вопрос о языке: те же факты события + `lang.ask` и три\n  // кнопки ob:lang:*. Шаг сессии — ob_lang, дальше reg-profile отдаёт\n  // карточку согласия.\n  // W125 (OWN-17): в фактах карточки — язык контента события.\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  const t = (key, vars) => {\n    let s = String(texts[key] || key);\n    if (vars) Object.keys(vars).forEach((k) => { s = s.split('{' + k + '}').join(String(vars[k])); });\n    return s;\n  };\n  const esc = (v) => String(v === undefined || v === null ? '' : v)\n    .replace(/\\\\/g, '\\\\\\\\')\n    .replace(/([_*\\[\\]()~`>#+\\-=|{}.!])/g, '\\\\$1');\n  const TZ = 'Asia/Tashkent';\n  const dateFmt = new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });\n  const fmt = (iso) => {\n    if (!iso) return '';\n    const s = /[Zz]$/.test(iso) || /[+-][0-9]{2}:?[0-9]{2}$/.test(iso) ? iso : iso + 'Z';\n    const d = new Date(s);\n    return isNaN(d.getTime()) ? '' : dateFmt.format(d);\n  };\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const lat = Number(inputs.lat);\n  const lon = Number(inputs.lon);\n  // W72 (#124): пустые координаты — это '' , а не 0 (Number('') === 0 давал\n  // ссылку на точку 0,0 в Атлантике), и координаты должны быть в диапазоне.\n  // Та же проверка, что в reg-profile/reg-consent-mkt.\n  const hasGeo = str(inputs.lat) !== '' && str(inputs.lon) !== '' && isFinite(lat) && isFinite(lon) && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180 && !(lat === 0 && lon === 0);\n  const mapsUrl = hasGeo ? ('https://yandex.uz/maps/?ll=' + lon + '%2C' + lat + '&z=17&pt=' + lon + '%2C' + lat) : '';\n  const lines = [];\n  if (str(inputs.title)) lines.push('*' + esc(str(inputs.title)) + '*');\n  if (str(inputs.description)) lines.push(esc(str(inputs.description)));\n  const facts = [];\n  if (str(inputs.startsAt)) facts.push('📅 ' + esc(fmt(str(inputs.startsAt))) + (str(inputs.endsAt) ? ' — ' + esc(fmt(str(inputs.endsAt))) : ''));\n  if (str(inputs.address)) facts.push('📍 ' + esc(str(inputs.address)));\n  if (str(inputs.lang)) facts.push(esc(t('event.card.lang', { lang: str(inputs.lang).toUpperCase() })));\n  if (mapsUrl) facts.push('🗺 [Открыть на карте](' + mapsUrl + ')');\n  if (str(inputs.regDeadlineAt)) facts.push('⏳ ' + esc(t('event.card.deadline_short', { when: fmt(str(inputs.regDeadlineAt)) })));\n  if (facts.length) lines.push(facts.join('\\n'));\n  const needsLang = inputs.needsLang === true || String(inputs.needsLang) === 'true';\n  let replyMarkup;\n  let sessionStep;\n  if (needsLang) {\n    lines.push(esc(t('lang.ask')));\n    replyMarkup = {\n      inline_keyboard: [[\n        { text: t('lang.btn.ru'), callback_data: 'ob:lang:ru' },\n        { text: t('lang.btn.uz'), callback_data: 'ob:lang:uz' },\n        { text: t('lang.btn.en'), callback_data: 'ob:lang:en' }\n      ]]\n    };\n    sessionStep = 'ob_lang';\n  } else {\n    lines.push(esc(t('onb.why')));\n    lines.push(esc(t('onb.consent')));\n    replyMarkup = {\n      inline_keyboard: [[\n        { text: t('onb.btn.agree'), callback_data: 'ob:agree' },\n        { text: t('onb.btn.details'), callback_data: 'ob:details' }\n      ]]\n    };\n    sessionStep = 'ob_consent';\n  }\n  return { text: lines.join('\\n\\n'), replyMarkup: replyMarkup, mapsUrl: mapsUrl, now: new Date().toISOString(), sessionStep: sessionStep };\n};\n",
-                      "packageJson": "{}"
-                    }
-                  },
-                  "type": "CODE",
-                  "valid": true
-                },
-                {
-                  "displayName": "build card: событие + профиль + регистрация",
-                  "name": "step_14",
-                  "nextAction": {
-                    "displayName": "send register card",
-                    "name": "step_16",
-                    "nextAction": {
-                      "displayName": "draft JSON (ob_register)",
-                      "name": "step_17",
+                    {
+                      "displayName": "draft JSON (direct ob_register)",
+                      "name": "step_21",
                       "nextAction": {
-                        "displayName": "start session ob_register",
-                        "name": "step_20",
+                        "displayName": "call reg-profile direct",
+                        "name": "step_22",
                         "settings": {
-                          "actionName": "tables-upsert-records",
+                          "actionName": "callFlow",
                           "errorHandlingOptions": {
                             "continueOnFailure": {
                               "value": false
@@ -375,25 +517,32 @@
                             }
                           },
                           "input": {
-                            "key_columns": [
-                              "N8CdPxcdxLX9vFCINvZbL"
-                            ],
-                            "table_id": "toTKgngMTqDNJWDpQMh4d",
-                            "values": {
-                              "values": [
-                                {
-                                  "ESthrMwpn29JLvE2BNIj4": "registration",
-                                  "IdGimBh539UlGSz6L0Pyo": "ob_register",
-                                  "N8CdPxcdxLX9vFCINvZbL": "{{trigger['output'].data.telegramId}}",
-                                  "U9P3zTZHcFdAAtzLVVSYn": "{{step_14['output'].now}}",
-                                  "sctBFEsMf10UobeFgzsVt": "{{step_17['output'].draft}}"
-                                }
-                              ]
-                            }
+                            "executionMode": "inline",
+                            "flow": {
+                              "exampleData": {
+                                "sampleData": {}
+                              },
+                              "externalId": "sXX6wPP7eX2WPJBlWwR0g"
+                            },
+                            "flowProps": {
+                              "payload": {
+                                "callbackData": "ob:register",
+                                "callbackQueryId": "{{trigger['output'].data.callbackQueryId}}",
+                                "chatId": "{{trigger['output'].data.chatId}}",
+                                "firstName": "{{trigger['output'].data.firstName}}",
+                                "lastName": "{{trigger['output'].data.lastName}}",
+                                "messageId": "",
+                                "messageText": "",
+                                "sessionDraft": "{{step_21['output'].draft}}",
+                                "telegramId": "{{trigger['output'].data.telegramId}}"
+                              }
+                            },
+                            "mode": "simple",
+                            "waitForResponse": false
                           },
                           "propertySettings": {},
-                          "qadamName": "@aiqadam/qadam-tables",
-                          "qadamVersion": "0.5.1"
+                          "qadamName": "@aiqadam/qadam-subflows",
+                          "qadamVersion": "0.4.17"
                         },
                         "type": "PIECE",
                         "valid": true
@@ -408,246 +557,168 @@
                           }
                         },
                         "input": {
-                          "cardMessageId": "{{step_16['output'].body.result.message_id}}",
                           "eventId": "{{trigger['output'].data.eventId}}",
                           "utm": "{{trigger['output'].data.utm}}"
                         },
                         "sourceCode": {
-                          "code": "export const code = async (inputs) => {\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  // ADR-0056: сессия повторного касания — черновик со шагом ob_register;\n  // cardMessageId больше не нужен (карточка не редактируется).\n  const draft = {\n    eventId: str(inputs.eventId),\n    utm: str(inputs.utm),\n    step: 'ob_register'\n  };\n  return { draft: JSON.stringify(draft) };\n};\n",
+                          "code": "export const code = async (inputs) => {\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  // W135 (ADR-0054): сессия для повторного касания — черновик со шагом\n  // ob_register и событием. ADR-0056: cardMessageId не нужен — карточки нет,\n  // reg-profile завершит регистрацию и пришлёт билет (ветка finish_lite).\n  const draft = {\n    eventId: str(inputs.eventId),\n    utm: str(inputs.utm),\n    step: 'ob_register',\n  };\n  return { draft: JSON.stringify(draft) };\n};\n",
                           "packageJson": "{}"
                         }
                       },
                       "type": "CODE",
                       "valid": true
                     },
-                    "settings": {
-                      "actionName": "send_text_message",
-                      "errorHandlingOptions": {
-                        "continueOnFailure": {
-                          "value": false
-                        },
-                        "retryOnFailure": {
-                          "value": false
-                        }
-                      },
-                      "input": {
-                        "chat_id": "{{trigger['output'].data.chatId}}",
-                        "disable_notification": false,
-                        "format": "MarkdownV2",
-                        "message": "{{step_14['output'].text}}",
-                        "protect_content": false,
-                        "reply_markup": "{{step_14['output'].replyMarkup}}",
-                        "web_page_preview": false
-                      },
-                      "propertySettings": {},
-                      "qadamName": "@aiqadam/qadam-telegram-bot",
-                      "qadamVersion": "0.9.0"
-                    },
-                    "type": "PIECE",
-                    "valid": true
-                  },
-                  "settings": {
-                    "errorHandlingOptions": {
-                      "continueOnFailure": {
-                        "value": false
-                      },
-                      "retryOnFailure": {
-                        "value": false
-                      }
-                    },
-                    "input": {
-                      "address": "{{step_3['output'].address}}",
-                      "description": "{{step_3['output'].description}}",
-                      "endsAt": "{{step_3['output'].endsAt}}",
-                      "lang": "{{step_3['output'].lang}}",
-                      "lat": "{{step_3['output'].lat}}",
-                      "lon": "{{step_3['output'].lon}}",
-                      "profileLine": "{{step_3['output'].profileLine}}",
-                      "regDeadlineAt": "{{step_3['output'].regDeadlineAt}}",
-                      "startsAt": "{{step_3['output'].startsAt}}",
-                      "texts": {
-                        "event.card.btn_register": "{{$t['event.card.btn_register']}}",
-                        "event.card.deadline_short": "{{$t['event.card.deadline_short']}}",
-                        "event.card.lang": "{{$t['event.card.lang']}}"
-                      },
-                      "title": "{{step_3['output'].title}}"
-                    },
-                    "sourceCode": {
-                      "code": "export const code = async (inputs) => {\n  // W50 / PAR-8: повторное касание — карточка события + строка профиля +\n  // регистрация в один тап (consent и профиль не переспрашиваем, ADR-0032).\n  // W125 (OWN-17): в фактах карточки — язык контента события.\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  const t = (key, vars) => {\n    let s = String(texts[key] || key);\n    if (vars) Object.keys(vars).forEach((k) => { s = s.split('{' + k + '}').join(String(vars[k])); });\n    return s;\n  };\n  const esc = (v) => String(v === undefined || v === null ? '' : v)\n    .replace(/\\\\/g, '\\\\\\\\')\n    .replace(/([_*\\[\\]()~`>#+\\-=|{}.!])/g, '\\\\$1');\n  const TZ = 'Asia/Tashkent';\n  const dateFmt = new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });\n  const fmt = (iso) => {\n    if (!iso) return '';\n    const s = /[Zz]$/.test(iso) || /[+-][0-9]{2}:?[0-9]{2}$/.test(iso) ? iso : iso + 'Z';\n    const d = new Date(s);\n    return isNaN(d.getTime()) ? '' : dateFmt.format(d);\n  };\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const lat = Number(inputs.lat);\n  const lon = Number(inputs.lon);\n  // W72 (#124): пустые координаты — это '' , а не 0 (Number('') === 0 давал\n  // ссылку на точку 0,0 в Атлантике), и координаты должны быть в диапазоне.\n  // Та же проверка, что в reg-profile/reg-consent-mkt.\n  const hasGeo = str(inputs.lat) !== '' && str(inputs.lon) !== '' && isFinite(lat) && isFinite(lon) && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180 && !(lat === 0 && lon === 0);\n  const mapsUrl = hasGeo ? ('https://yandex.uz/maps/?ll=' + lon + '%2C' + lat + '&z=17&pt=' + lon + '%2C' + lat) : '';\n  const lines = [];\n  if (str(inputs.title)) lines.push('*' + esc(str(inputs.title)) + '*');\n  if (str(inputs.description)) lines.push(esc(str(inputs.description)));\n  const facts = [];\n  if (str(inputs.startsAt)) facts.push('📅 ' + esc(fmt(str(inputs.startsAt))) + (str(inputs.endsAt) ? ' — ' + esc(fmt(str(inputs.endsAt))) : ''));\n  if (str(inputs.address)) facts.push('📍 ' + esc(str(inputs.address)));\n  if (str(inputs.lang)) facts.push(esc(t('event.card.lang', { lang: str(inputs.lang).toUpperCase() })));\n  if (mapsUrl) facts.push('🗺 [Открыть на карте](' + mapsUrl + ')');\n  if (str(inputs.regDeadlineAt)) facts.push('⏳ ' + esc(t('event.card.deadline_short', { when: fmt(str(inputs.regDeadlineAt)) })));\n  if (facts.length) lines.push(facts.join('\\n'));\n  if (str(inputs.profileLine)) lines.push(esc(str(inputs.profileLine)));\n  const replyMarkup = {\n    inline_keyboard: [[{ text: t('event.card.btn_register'), callback_data: 'ob:register' }]]\n  };\n  return { text: lines.join('\\n\\n'), replyMarkup: replyMarkup, now: new Date().toISOString() };\n};\n",
-                      "packageJson": "{}"
-                    }
-                  },
-                  "type": "CODE",
-                  "valid": true
-                },
-                {
-                  "displayName": "draft JSON (direct ob_register)",
-                  "name": "step_21",
-                  "nextAction": {
-                    "displayName": "call reg-profile direct",
-                    "name": "step_22",
-                    "settings": {
-                      "actionName": "callFlow",
-                      "errorHandlingOptions": {
-                        "continueOnFailure": {
-                          "value": false
-                        },
-                        "retryOnFailure": {
-                          "value": false
-                        }
-                      },
-                      "input": {
-                        "executionMode": "inline",
-                        "flow": {
-                          "exampleData": {
-                            "sampleData": {}
+                    {
+                      "displayName": "unexpected outcome — ничего не делаем",
+                      "name": "step_13",
+                      "settings": {
+                        "errorHandlingOptions": {
+                          "continueOnFailure": {
+                            "value": false
                           },
-                          "externalId": "sXX6wPP7eX2WPJBlWwR0g"
-                        },
-                        "flowProps": {
-                          "payload": {
-                            "callbackData": "ob:register",
-                            "callbackQueryId": "{{trigger['output'].data.callbackQueryId}}",
-                            "chatId": "{{trigger['output'].data.chatId}}",
-                            "firstName": "{{trigger['output'].data.firstName}}",
-                            "lastName": "{{trigger['output'].data.lastName}}",
-                            "sessionDraft": "{{step_21['output'].draft}}",
-                            "telegramId": "{{trigger['output'].data.telegramId}}"
+                          "retryOnFailure": {
+                            "value": false
                           }
                         },
-                        "mode": "simple",
-                        "waitForResponse": false
+                        "input": {},
+                        "sourceCode": {
+                          "code": "export const code = async (inputs) => {\n  return { ignored: true };\n};",
+                          "packageJson": "{}"
+                        }
                       },
-                      "propertySettings": {},
-                      "qadamName": "@aiqadam/qadam-subflows",
-                      "qadamVersion": "0.4.17"
-                    },
-                    "type": "PIECE",
-                    "valid": true
-                  },
-                  "settings": {
-                    "errorHandlingOptions": {
-                      "continueOnFailure": {
-                        "value": false
-                      },
-                      "retryOnFailure": {
-                        "value": false
-                      }
-                    },
-                    "input": {
-                      "eventId": "{{trigger['output'].data.eventId}}",
-                      "utm": "{{trigger['output'].data.utm}}"
-                    },
-                    "sourceCode": {
-                      "code": "export const code = async (inputs) => {\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  // W135 (ADR-0054): сессия для повторного касания — черновик со шагом\n  // ob_register и событием. ADR-0056: cardMessageId не нужен — карточки нет,\n  // reg-profile завершит регистрацию и пришлёт билет (ветка finish_lite).\n  const draft = {\n    eventId: str(inputs.eventId),\n    utm: str(inputs.utm),\n    step: 'ob_register',\n  };\n  return { draft: JSON.stringify(draft) };\n};\n",
-                      "packageJson": "{}"
+                      "type": "CODE",
+                      "valid": true
                     }
+                  ],
+                  "displayName": "outcome",
+                  "name": "step_4",
+                  "settings": {
+                    "branches": [
+                      {
+                        "branchName": "declined",
+                        "branchType": "CONDITION",
+                        "conditions": [
+                          [
+                            {
+                              "firstValue": "{{step_3['output'].outcome}}",
+                              "operator": "TEXT_EXACTLY_MATCHES",
+                              "secondValue": "declined"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "branchName": "existing",
+                        "branchType": "CONDITION",
+                        "conditions": [
+                          [
+                            {
+                              "firstValue": "{{step_3['output'].outcome}}",
+                              "operator": "TEXT_EXACTLY_MATCHES",
+                              "secondValue": "existing"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "branchName": "onboard",
+                        "branchType": "CONDITION",
+                        "conditions": [
+                          [
+                            {
+                              "firstValue": "{{step_3['output'].outcome}}",
+                              "operator": "TEXT_EXACTLY_MATCHES",
+                              "secondValue": "onboard"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "branchName": "register",
+                        "branchType": "CONDITION",
+                        "conditions": [
+                          [
+                            {
+                              "firstValue": "{{step_3['output'].outcome}}",
+                              "operator": "TEXT_EXACTLY_MATCHES",
+                              "secondValue": "register"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "branchName": "register_direct",
+                        "branchType": "CONDITION",
+                        "conditions": [
+                          [
+                            {
+                              "firstValue": "{{step_3['output'].outcome}}",
+                              "operator": "TEXT_EXACTLY_MATCHES",
+                              "secondValue": "register_direct"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "branchName": "Otherwise",
+                        "branchType": "FALLBACK"
+                      }
+                    ],
+                    "executionType": "EXECUTE_FIRST_MATCH"
                   },
-                  "type": "CODE",
+                  "type": "ROUTER",
                   "valid": true
                 },
-                {
-                  "displayName": "unexpected outcome — ничего не делаем",
-                  "name": "step_13",
-                  "settings": {
-                    "errorHandlingOptions": {
-                      "continueOnFailure": {
-                        "value": false
-                      },
-                      "retryOnFailure": {
-                        "value": false
-                      }
+                "settings": {
+                  "errorHandlingOptions": {
+                    "continueOnFailure": {
+                      "value": false
                     },
-                    "input": {},
-                    "sourceCode": {
-                      "code": "export const code = async (inputs) => {\n  return { ignored: true };\n};",
-                      "packageJson": "{}"
+                    "retryOnFailure": {
+                      "value": false
                     }
                   },
-                  "type": "CODE",
-                  "valid": true
-                }
-              ],
-              "displayName": "outcome",
-              "name": "step_4",
-              "settings": {
-                "branches": [
-                  {
-                    "branchName": "declined",
-                    "branchType": "CONDITION",
-                    "conditions": [
-                      [
-                        {
-                          "firstValue": "{{step_3['output'].outcome}}",
-                          "operator": "TEXT_EXACTLY_MATCHES",
-                          "secondValue": "declined"
-                        }
-                      ]
-                    ]
+                  "input": {
+                    "direct": "{{trigger['output'].data.direct}}",
+                    "eventReadError": "{{step_1['error']}}",
+                    "eventRecords": "{{step_1['output']}}",
+                    "idState": "{{step_24['output']}}",
+                    "regReadError": "{{step_2['error']}}",
+                    "regRecords": "{{step_2['output']}}",
+                    "telegramId": "{{trigger['output'].data.telegramId}}",
+                    "userRows": ""
                   },
-                  {
-                    "branchName": "existing",
-                    "branchType": "CONDITION",
-                    "conditions": [
-                      [
-                        {
-                          "firstValue": "{{step_3['output'].outcome}}",
-                          "operator": "TEXT_EXACTLY_MATCHES",
-                          "secondValue": "existing"
-                        }
-                      ]
-                    ]
-                  },
-                  {
-                    "branchName": "onboard",
-                    "branchType": "CONDITION",
-                    "conditions": [
-                      [
-                        {
-                          "firstValue": "{{step_3['output'].outcome}}",
-                          "operator": "TEXT_EXACTLY_MATCHES",
-                          "secondValue": "onboard"
-                        }
-                      ]
-                    ]
-                  },
-                  {
-                    "branchName": "register",
-                    "branchType": "CONDITION",
-                    "conditions": [
-                      [
-                        {
-                          "firstValue": "{{step_3['output'].outcome}}",
-                          "operator": "TEXT_EXACTLY_MATCHES",
-                          "secondValue": "register"
-                        }
-                      ]
-                    ]
-                  },
-                  {
-                    "branchName": "register_direct",
-                    "branchType": "CONDITION",
-                    "conditions": [
-                      [
-                        {
-                          "firstValue": "{{step_3['output'].outcome}}",
-                          "operator": "TEXT_EXACTLY_MATCHES",
-                          "secondValue": "register_direct"
-                        }
-                      ]
-                    ]
-                  },
-                  {
-                    "branchName": "Otherwise",
-                    "branchType": "FALLBACK"
+                  "sourceCode": {
+                    "code": "export const code = async (inputs) => {\n  // Q32: если чтение события или регистраций упало (continueOnFailure на\n  // step_1/step_2), не продолжаем логику на пустых данных — это выглядело\n  // бы как \"событие не найдено\", хотя на самом деле сбой чтения. Единая\n  // декларируемая причина 'internal_error' уходит в существующую ветку\n  // \"declined\", где keyByReason не находит ключ и берёт fallback\n  // common.err.generic (см. step_5) — без второго сообщения.\n  if (inputs.eventReadError || inputs.regReadError) {\n    return { outcome: 'declined', reason: 'internal_error', deadlineAt: '', photoFileId: '' };\n  }\n\n  const arr = (src) => Array.isArray(src) ? src : (src && Array.isArray(src.records) ? src.records : []);\n  const flat = (rec) => {\n    const out = {};\n    const cells = (rec && rec.cells) || {};\n    Object.keys(cells).forEach((fid) => {\n      const c = cells[fid];\n      if (c && typeof c === 'object' && typeof c.fieldName === 'string') out[c.fieldName] = c.value === undefined || c.value === null ? '' : String(c.value);\n    });\n    return out;\n  };\n\n  const eventRows = arr(inputs.eventRecords).map(flat);\n  const ev = eventRows[0];\n  const telegramId = String(inputs.telegramId === undefined || inputs.telegramId === null ? '' : inputs.telegramId);\n  const regRows = arr(inputs.regRecords).map(flat);\n  const myRow = regRows.find((r) => String(r.telegram_id || '') === telegramId);\n  const registeredCount = regRows.filter((r) => String(r.status || '') === 'registered').length;\n\n  if (myRow && String(myRow.status || '') === 'registered') {\n    // W131 (ADR-0053): format нужен, чтобы сообщение «уже зарегистрированы»\n    // на онлайне не обещало QR, а звало билет со ссылкой.\n    return { outcome: 'existing', title: ev ? (ev.title || '') : '', format: ev ? (ev.format || '') : '', photoFileId: '' };\n  }\n\n  if (!ev) return { outcome: 'declined', reason: 'not_found', deadlineAt: '', photoFileId: '' };\n  const status = ev.status || '';\n  if (status === 'cancelled') return { outcome: 'declined', reason: 'event_cancelled', deadlineAt: '', photoFileId: '' };\n  if (status === 'finished') return { outcome: 'declined', reason: 'event_finished', deadlineAt: '', photoFileId: '' };\n  if (status !== 'published') return { outcome: 'declined', reason: 'not_published', deadlineAt: '', photoFileId: '' };\n\n  const parseIso = (s) => Date.parse(/[Zz]$/.test(s) || /[+-][0-9]{2}:?[0-9]{2}$/.test(s) ? s : s + 'Z');\n  const nowMs = Date.now();\n  const deadlineMs = ev.reg_deadline_at ? parseIso(ev.reg_deadline_at) : NaN;\n  if (isFinite(deadlineMs) && nowMs > deadlineMs) return { outcome: 'declined', reason: 'deadline_passed', deadlineAt: ev.reg_deadline_at || '', photoFileId: '' };\n\n  const capacityRaw = ev.capacity;\n  const capacity = (capacityRaw === '' || capacityRaw === undefined) ? NaN : Number(capacityRaw);\n  const overbookRaw = ev.overbook_pct;\n  const overbook = (overbookRaw === '' || overbookRaw === undefined || !isFinite(Number(overbookRaw))) ? 40 : Number(overbookRaw);\n  if (isFinite(capacity)) {\n    const limit = Math.ceil(capacity * (1 + overbook / 100));\n    if (registeredCount >= limit) return { outcome: 'declined', reason: 'no_seats', deadlineAt: '', photoFileId: '' };\n  }\n\n  const base = {\n    title: ev.title || '', description: ev.description || '', address: ev.address || '',\n    startsAt: ev.starts_at || '', endsAt: ev.ends_at || '', regDeadlineAt: ev.reg_deadline_at || '',\n    lat: ev.lat || '', lon: ev.lon || '',\n    // W125 (OWN-17): язык контента события — факт карточки; пустое у старых\n    // записей читается как ru.\n    lang: ev.lang || 'ru',\n    photoFileId: ev.photo_file_id || ''\n  };\n  // W148 (ADR-0060 §2, §4, §6): профиль — из ID (`profile-get`, шаг id profile state), язык — из\n  // bot_contacts. Сбой ID — отказ с текстом «ID недоступен», а не онбординг: иначе человеку с\n  // профилем снова показали бы согласия. found:true — базовое согласие и согласие модуля в силе\n  // (ID ADR-0025), их не переспрашиваем; профиль заполнен — регистрация в один тап, как было.\n  const st = (inputs.idState && typeof inputs.idState === 'object') ? inputs.idState : {};\n  if (st.idOk !== true) return { outcome: 'declined', reason: 'id_unavailable', deadlineAt: '', photoFileId: '' };\n  const consented = st.found === true;\n  // W135 (ADR-0054): вход колбэком из рассылки (кнопка «Зарегистрироваться»). При заполненном\n  // профиле регистрируем сразу, минуя карточку подтверждения (ветка register_direct).\n  const direct = String(inputs.direct || '') === 'true';\n  if (st.profileDone === true) {\n    const profileLine = String(st.profileLine || '');\n    if (direct) {\n      return Object.assign({ outcome: 'register_direct', profileLine: profileLine, consentGiven: true }, base);\n    }\n    return Object.assign({ outcome: 'register', profileLine: profileLine, consentGiven: true }, base);\n  }\n  // W114: язык ещё не выбран (нет в bot_contacts) — первой карточкой онбординга идёт вопрос о\n  // языке (step_9, шаг сессии ob_lang). consented говорит, какую карточку показать дальше:\n  // «Дальше» без согласий (профиль в ID есть, не заполнен) или «Мне 18 лет» (профиля нет).\n  return Object.assign({\n    outcome: 'onboard',\n    consentGiven: consented,\n    consented: consented,\n    needsLang: st.needsLang === true\n  }, base);\n};",
+                    "packageJson": "{}"
                   }
-                ],
-                "executionType": "EXECUTE_FIRST_MATCH"
+                },
+                "type": "CODE",
+                "valid": true
               },
-              "type": "ROUTER",
+              "settings": {
+                "errorHandlingOptions": {
+                  "continueOnFailure": {
+                    "value": false
+                  },
+                  "retryOnFailure": {
+                    "value": false
+                  }
+                },
+                "input": {
+                  "answer": "{{step_23['output'].data}}",
+                  "contacts": "{{step_12['output']}}"
+                },
+                "sourceCode": {
+                  "code": "// id-profile-state (ADR-0060 §2, §4, §6): profile-get answer → registration state. Output holds PD (profileLine): log off.\nexport const code = async (inputs) => {\n  const str = (v) => (v === undefined || v === null ? '' : String(v));\n  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);\n  const a = isObj(inputs.answer) ? inputs.answer : {};\n  const body = isObj(a.body) ? a.body : {};\n  let rows = inputs.contacts;\n  if (isObj(rows) && Array.isArray(rows.records)) rows = rows.records;\n  const cell = (rec, name) => {\n    const c = (rec && rec.cells) || {};\n    for (const k of Object.keys(c)) if (c[k] && c[k].fieldName === name) return str(c[k].value);\n    return '';\n  };\n  const lang = Array.isArray(rows) && rows.length ? cell(rows[0], 'lang').trim() : '';\n  const needsLang = !['ru', 'uz', 'en'].includes(lang);\n  const idOk = a.ok === true && a.status === 200 && body.ok === true && typeof body.found === 'boolean';\n  if (!idOk) return { idOk: false, found: false, profileDone: false, profileLine: '', needsLang };\n  const found = body.found === true;\n  const p = found && isObj(body.profile) ? body.profile : {};\n  const profileDone = found && str(p.profile_completed_at).trim() !== '';\n  let profileLine = '';\n  if (profileDone) {\n    const nm = (str(p.profile_first_name).trim() + ' ' + str(p.profile_last_name).trim()).trim();\n    const work = str(p.position).trim();\n    profileLine = nm + (work ? ' · ' + work : '');\n  }\n  return { idOk: true, found, profileDone, profileLine, needsLang };\n};",
+                  "packageJson": "{}"
+                }
+              },
+              "type": "CODE",
               "valid": true
             },
             "settings": {
+              "actionName": "callFlow",
               "errorHandlingOptions": {
                 "continueOnFailure": {
                   "value": false
@@ -657,20 +728,35 @@
                 }
               },
               "input": {
-                "direct": "{{trigger['output'].data.direct}}",
-                "eventReadError": "{{step_1['error']}}",
-                "eventRecords": "{{step_1['output']}}",
-                "regReadError": "{{step_2['error']}}",
-                "regRecords": "{{step_2['output']}}",
-                "telegramId": "{{trigger['output'].data.telegramId}}",
-                "userRows": "{{step_12['output']}}"
+                "executionMode": "inline",
+                "flow": {
+                  "exampleData": {
+                    "sampleData": {}
+                  },
+                  "externalId": "4RfJjWReJ5hqBWAZtpOOY"
+                },
+                "flowProps": {
+                  "payload": {
+                    "api": "profile-get",
+                    "body": {
+                      "fields": [
+                        "profile_first_name",
+                        "profile_last_name",
+                        "position",
+                        "profile_completed_at"
+                      ],
+                      "telegram_id": "{{trigger['output'].data.telegramId}}"
+                    }
+                  }
+                },
+                "mode": "simple",
+                "waitForResponse": true
               },
-              "sourceCode": {
-                "code": "export const code = async (inputs) => {\n  // Q32: если чтение события или регистраций упало (continueOnFailure на\n  // step_1/step_2), не продолжаем логику на пустых данных — это выглядело\n  // бы как \"событие не найдено\", хотя на самом деле сбой чтения. Единая\n  // декларируемая причина 'internal_error' уходит в существующую ветку\n  // \"declined\", где keyByReason не находит ключ и берёт fallback\n  // common.err.generic (см. step_5) — без второго сообщения.\n  if (inputs.eventReadError || inputs.regReadError) {\n    return { outcome: 'declined', reason: 'internal_error', deadlineAt: '', photoFileId: '' };\n  }\n\n  const arr = (src) => Array.isArray(src) ? src : (src && Array.isArray(src.records) ? src.records : []);\n  const flat = (rec) => {\n    const out = {};\n    const cells = (rec && rec.cells) || {};\n    Object.keys(cells).forEach((fid) => {\n      const c = cells[fid];\n      if (c && typeof c === 'object' && typeof c.fieldName === 'string') out[c.fieldName] = c.value === undefined || c.value === null ? '' : String(c.value);\n    });\n    return out;\n  };\n\n  const eventRows = arr(inputs.eventRecords).map(flat);\n  const ev = eventRows[0];\n  const telegramId = String(inputs.telegramId === undefined || inputs.telegramId === null ? '' : inputs.telegramId);\n  const regRows = arr(inputs.regRecords).map(flat);\n  const myRow = regRows.find((r) => String(r.telegram_id || '') === telegramId);\n  const registeredCount = regRows.filter((r) => String(r.status || '') === 'registered').length;\n\n  if (myRow && String(myRow.status || '') === 'registered') {\n    // W131 (ADR-0053): format нужен, чтобы сообщение «уже зарегистрированы»\n    // на онлайне не обещало QR, а звало билет со ссылкой.\n    return { outcome: 'existing', title: ev ? (ev.title || '') : '', format: ev ? (ev.format || '') : '', photoFileId: '' };\n  }\n\n  if (!ev) return { outcome: 'declined', reason: 'not_found', deadlineAt: '', photoFileId: '' };\n  const status = ev.status || '';\n  if (status === 'cancelled') return { outcome: 'declined', reason: 'event_cancelled', deadlineAt: '', photoFileId: '' };\n  if (status === 'finished') return { outcome: 'declined', reason: 'event_finished', deadlineAt: '', photoFileId: '' };\n  if (status !== 'published') return { outcome: 'declined', reason: 'not_published', deadlineAt: '', photoFileId: '' };\n\n  const parseIso = (s) => Date.parse(/[Zz]$/.test(s) || /[+-][0-9]{2}:?[0-9]{2}$/.test(s) ? s : s + 'Z');\n  const nowMs = Date.now();\n  const deadlineMs = ev.reg_deadline_at ? parseIso(ev.reg_deadline_at) : NaN;\n  if (isFinite(deadlineMs) && nowMs > deadlineMs) return { outcome: 'declined', reason: 'deadline_passed', deadlineAt: ev.reg_deadline_at || '', photoFileId: '' };\n\n  const capacityRaw = ev.capacity;\n  const capacity = (capacityRaw === '' || capacityRaw === undefined) ? NaN : Number(capacityRaw);\n  const overbookRaw = ev.overbook_pct;\n  const overbook = (overbookRaw === '' || overbookRaw === undefined || !isFinite(Number(overbookRaw))) ? 40 : Number(overbookRaw);\n  if (isFinite(capacity)) {\n    const limit = Math.ceil(capacity * (1 + overbook / 100));\n    if (registeredCount >= limit) return { outcome: 'declined', reason: 'no_seats', deadlineAt: '', photoFileId: '' };\n  }\n\n  const base = {\n    title: ev.title || '', description: ev.description || '', address: ev.address || '',\n    startsAt: ev.starts_at || '', endsAt: ev.ends_at || '', regDeadlineAt: ev.reg_deadline_at || '',\n    lat: ev.lat || '', lon: ev.lon || '',\n    // W125 (OWN-17): язык контента события — факт карточки; пустое у старых\n    // записей читается как ru.\n    lang: ev.lang || 'ru',\n    photoFileId: ev.photo_file_id || ''\n  };\n  // W50 / PAR-8: первое касание без заполненного профиля — в онбординг;\n  // профиль заполнен — регистрация в один тап (consent уже дан, повторный\n  // вопрос противоречит ADR-0032). Профиль неполон, даже если consent_pdn\n  // уже true (регистрации до онбординга): таких ведём с why-карточки, но\n  // согласие не переспрашиваем (consentGiven).\n  const userRow = arr(inputs.userRows).map(flat).find((r) => String(r.telegram_id || '') === telegramId) || {};\n  const profileDone = String(userRow.profile_completed_at || '') !== '';\n  const consentGiven = String(userRow.consent_pdn || '') === 'true';\n  // W135 (ADR-0054): вход колбэком из рассылки (кнопка «Зарегистрироваться»).\n  // При заполненном профиле и данном согласии ПД регистрируем сразу, минуя\n  // карточку подтверждения (ветка register_direct). Иначе — обычный путь\n  // (register показывает карточку; onboard спрашивает согласие/профиль).\n  const direct = String(inputs.direct || '') === 'true';\n  if (profileDone) {\n    const nm = (String(userRow.profile_first_name || '').trim() + ' ' + String(userRow.profile_last_name || '').trim()).trim();\n    const work = String(userRow.position || '').trim();\n    const profileLine = nm + (work ? ' · ' + work : '');\n    if (direct && consentGiven) {\n      return Object.assign({ outcome: 'register_direct', profileLine: profileLine, consentGiven: true }, base);\n    }\n    return Object.assign({ outcome: 'register', profileLine: profileLine, consentGiven: true }, base);\n  }\n  // W114: язык ещё не выбран (users.lang пуст) — первой карточкой онбординга\n  // идёт вопрос о языке (step_9 строит карточку языка, шаг сессии ob_lang).\n  // Выбравшие язык в Telegram уже имеют сохранённый users.lang и видят\n  // прежнюю карточку согласия.\n  const needsLang = String(userRow.lang || '').trim() === '';\n  return Object.assign({\n    outcome: 'onboard',\n    consentGiven: consentGiven,\n    needsLang: needsLang\n  }, base);\n};",
-                "packageJson": "{}"
-              }
+              "propertySettings": {},
+              "qadamName": "@aiqadam/qadam-subflows",
+              "qadamVersion": "0.4.17"
             },
-            "type": "CODE",
+            "type": "PIECE",
             "valid": true
           },
           "settings": {
@@ -685,20 +771,14 @@
             },
             "input": {
               "columns": [
-                "JtylZU291K7TuMn9c9F2t",
-                "KtdV8plfevjdnKlLko08q",
-                "em7af2g9kyaNXC2tPNvXF",
-                "KsKN4eTmjZN2IxrZxm5qZ",
-                "p5TNNHUYCrHv3L6SWCRWb",
-                "wz2jSqAxfldiP8b0YOokJ",
-                "EAlXy4XsXGAeM7UrS0TIQ",
-                "wW12TT5X2kFgLryWbnnm5"
+                "rN5Cjn1XGBsHvUKzeACwQ",
+                "DnY9yMa61wvgvXH85kMlt"
               ],
               "filters": {
                 "filters": [
                   {
                     "field": {
-                      "id": "JtylZU291K7TuMn9c9F2t",
+                      "id": "rN5Cjn1XGBsHvUKzeACwQ",
                       "name": "telegram_id",
                       "type": "TEXT"
                     },
@@ -709,7 +789,7 @@
               },
               "limit": 1,
               "record_ids": [],
-              "table_id": "xHhYjhwqKdONkrYJGcBsz"
+              "table_id": "JLPfHt5KW4PpanBBWX4V6"
             },
             "propertySettings": {},
             "qadamName": "@aiqadam/qadam-tables",

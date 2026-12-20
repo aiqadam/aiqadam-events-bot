@@ -85,7 +85,7 @@ Prod не трогаем (владелец, 2026-12-08).
 - [x] Ответы ID по §6, тексты в трёх языках
 - [x] Шаги `callFlow fn-id-call` в обработчиках — `logInput`/`logOutput` выключены
 - [x] Эталоны Code steps с офлайн-тестами
-- [ ] Освежение данных и публикация одним окном (подтверждение владельца)
+- [x] Освежение данных и публикация одним окном (подтверждение владельца)
 - [ ] Сквозная проверка на выдуманных людях; замер `checkin-api`
 - [ ] `flows/*.json`, `catalog/`, `migrations`
 - [ ] Независимое ревью
@@ -271,6 +271,39 @@ Prod не трогаем (владелец, 2026-12-08).
 - **2026-12-20** — `migrations`: строки `2026-12-20-w148-01` и `-02` (`create` переменных `id_legal_url`,
   `id_texts_draft`, коммит `abeac8f`). Правки черновиков строк не получают (схема `migrations`); строки
   `publish` 11 флоу — в окне публикации шага 4.
+- **2026-12-20** — шаг 4 по подтверждению владельца («ок», 2026-12-20). Окно `migration_open_until` до 18:20 UTC
+  в обоих проектах.
+  - ID QA `migrate-undo` (`real`, прогон `qa-real-2026-11-24`), прогон `cUR6TSFvznYxokFd5wNjo`: `removed: true`,
+    `selected 115`, `removed_inserted 115`, остальные счётчики 0. `migration_undo_mode` → `off`.
+  - `id-migrate` `dry-real` (`p9mgNv9fcd34H6zl59iG9`): `rows 120`, `distinct 120`, `left_behind 5`, аномалий 0,
+    `expected {sent 115, base 115, module 115, mailing 80}`, 12 батчей. На одного меньше, чем 2026-11-24: тот
+    человек был `skipped_deleted` (строка `deletion_log` в ID) и из `users` удалён.
+  - `id-migrate` `real`, прогон `qa-real-2026-12-20` (`lnRNvbdX4BPCEMA5WOCLP`, 28 с): `pass: true`; `sent 115`,
+    `members_inserted 115`, `created {base 115, module 115, mailing 80}`, `skipped 0`, `log_written 310`;
+    `migrate-verify` `match`, `digest_ok`, `count_ok`, `marked 115`. Затем `migration_mode = off`, окно закрыто
+    в обоих проектах (16:23 UTC).
+  - Перенос в `bot_contacts` — разовый флоу [`bot-contacts-init`](../../catalog/flows/bot-contacts-init.md)
+    (черновик, `KV905UbczKZfeL9g0BXIC`). Первый запуск упал на первой записи: поле `blocked_bot` BOOLEAN не
+    принимает строку `"false"` (воспроизведено `ap_run_action` на выдуманном `9000000000000901`, строка
+    удалена). План отдаёт boolean; второй запуск `UzkPx1zCrVW7FscY6pIoX`: `pass: true`, `users 120`,
+    `to_write 120`, `written 120`, `before 0`, `after 120`, `blocked 76`, `no_lang 1`, `no_date 0`. Фильтр
+    `blocked_bot eq "true"` по BOOLEAN отдаёт 76 — совпадает.
+  - **Та же ошибка была в черновиках, найдена до публикации:** `tg-router` `step_6` писал `blocked_bot` строкой
+    `"false"` (упал бы на каждом апдейте), `bcast-run` `step_32`/`step_40` — строкой `"true"`. Исправлено на
+    boolean `false`/`true`.
+  - Публикация 12 флоу одним окном (16:25 UTC), подфлоу первыми, `tg-router` последним. Версии:
+    `fn-delete-person` `r3rE2kcw5vmTpEcaLgNo3`, `reg-start` `YNuBR8D4tRLAZDsZYOiz1`, `menu`
+    `oOwuSDy0vkcbFop1xirGD`, `reg-consent-pdn` `C8xWjYMEhsxyqdBzR3tED`, `reg-profile` `9bDw11INh8ehyUe483uIY`,
+    `reg-consent-mkt` `L7I9jnZ0XRL43tqubEhQ5`, `checkin-api` `Ucfy1698EYDimwevkNDPE`, `manage-api`
+    `OoNp14TrwEplVmpaleBUu`, `bcast-step` `GP36nWWj0quAsdIRzxt16`, `bcast-run` `pAGGivvu0M6J2LBAV1r79`,
+    `tg-router` `mCuSBhBwEjzVr7uUNGT6T`; `reg-api` `JUCvKf3kUTySJyaoqOTiU`, затем `whfO5f6XYOWnF3OKSvjMY`.
+  - Вторая публикация `reg-api`: `check-texts` нашёл в `step_9` ключ `profile.pdn_done` со значением `''`
+    вместо ссылки `$t` (след обнуления в шаге 3). Правка одним ключом через `ap_update_step` заменила весь
+    `texts` (22 ключа → 1) — поймано сверкой черновика с экспортом до публикации; `texts` восстановлен из
+    экспорта опубликованной версии, черновик отличается от неё только этим ключом.
+  - Экспорт REST `tools/export-flows.sh`: все флоу проекта (у флоу вне пакета версии те же, изменилась
+    только полнота снимка REST против MCP). `check-texts` 0 расхождений, `check-export-secrets` чисто,
+    `check-id-texts` 0; ссылок на `users` в 11 флоу нет.
 
 ## Ревью
 
@@ -285,6 +318,8 @@ Prod не трогаем (владелец, 2026-12-08).
 - **Сегменты события теперь только для подписчиков.** До W148 `registered`/`attended`/`no_show` шли всем
   зарегистрированным; ADR-0060 §4 требует «`mailing` ∩ сегмент». Число получателей у этих сегментов
   уменьшится — сказать организаторам при запуске.
+- **`ap_update_step` и вложенные объекты CODE.** Вход-объект (`texts`) может замениться целиком, а не
+  слиться. После правки входа CODE — сверять черновик с экспортом опубликованной версии.
 - **Подпись флажка рассылки в Mini App.** Таб «Профиль» и шит регистрации показывают `reg.mkt.label` («Присылать
   анонсы других событий»), а `reg-api` записывает версию текста ID `mailing.events.v1.<lang>`. По §2 записанная
   версия должна быть тем текстом, что видел человек. Нужна правка Mini App (показать `mailing.events.text`) —

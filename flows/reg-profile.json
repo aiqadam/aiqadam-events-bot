@@ -25,166 +25,19 @@
             "displayName": "reg-profile/step_4: короткие вопросы (ADR-0056)",
             "name": "step_4",
             "nextAction": {
-              "children": [
-                {
-                  "displayName": "ignore — ничего не делаем",
-                  "name": "step_6",
-                  "settings": {
-                    "errorHandlingOptions": {
-                      "continueOnFailure": {
-                        "value": false
-                      },
-                      "retryOnFailure": {
-                        "value": false
-                      }
-                    },
-                    "input": {},
-                    "sourceCode": {
-                      "code": "export const code = async (inputs) => { return { ignored: true }; };",
-                      "packageJson": "{}"
-                    }
-                  },
-                  "type": "CODE",
-                  "valid": true
-                },
-                {
-                  "displayName": "save ob session",
-                  "name": "step_8",
-                  "nextAction": {
-                    "displayName": "send question (card)",
-                    "name": "step_9",
-                    "settings": {
-                      "actionName": "send_text_message",
-                      "errorHandlingOptions": {
-                        "continueOnFailure": {
-                          "value": false
-                        },
-                        "retryOnFailure": {
-                          "value": false
-                        }
-                      },
-                      "input": {
-                        "chat_id": "{{trigger['output'].data.chatId}}",
-                        "disable_notification": false,
-                        "format": "MarkdownV2",
-                        "message": "{{step_4['output'].cardText}}",
-                        "protect_content": false,
-                        "reply_markup": "{{step_4['output'].replyMarkup}}",
-                        "web_page_preview": false
-                      },
-                      "propertySettings": {},
-                      "qadamName": "@aiqadam/qadam-telegram-bot",
-                      "qadamVersion": "0.9.1"
-                    },
-                    "type": "PIECE",
-                    "valid": true
-                  },
-                  "settings": {
-                    "actionName": "tables-upsert-records",
-                    "errorHandlingOptions": {
-                      "continueOnFailure": {
-                        "value": false
-                      },
-                      "retryOnFailure": {
-                        "value": false
-                      }
-                    },
-                    "input": {
-                      "key_columns": [
-                        "N8CdPxcdxLX9vFCINvZbL"
-                      ],
-                      "table_id": "toTKgngMTqDNJWDpQMh4d",
-                      "values": {
-                        "values": [
-                          {
-                            "ESthrMwpn29JLvE2BNIj4": "registration",
-                            "IdGimBh539UlGSz6L0Pyo": "{{step_4['output'].nextStep}}",
-                            "N8CdPxcdxLX9vFCINvZbL": "{{trigger['output'].data.telegramId}}",
-                            "U9P3zTZHcFdAAtzLVVSYn": "{{step_4['output'].now}}",
-                            "sctBFEsMf10UobeFgzsVt": "{{step_4['output'].draftJson}}"
-                          }
-                        ]
-                      }
-                    },
-                    "propertySettings": {},
-                    "qadamName": "@aiqadam/qadam-tables",
-                    "qadamVersion": "0.5.1"
-                  },
-                  "type": "PIECE",
-                  "valid": true
-                },
-                {
-                  "displayName": "save consent_pdn",
+              "displayName": "profile-upsert body (finish only)",
+              "logInput": false,
+              "logOutput": false,
+              "name": "step_17",
+              "nextAction": {
+                "displayName": "profile-upsert (0 or 1)",
+                "firstLoopAction": {
+                  "displayName": "call ID profile-upsert",
+                  "logInput": false,
                   "logOutput": false,
-                  "name": "step_13",
-                  "nextAction": {
-                    "displayName": "save ob session (consent)",
-                    "name": "step_14",
-                    "nextAction": {
-                      "displayName": "send question (consent)",
-                      "name": "step_10",
-                      "settings": {
-                        "actionName": "send_text_message",
-                        "errorHandlingOptions": {
-                          "continueOnFailure": {
-                            "value": false
-                          },
-                          "retryOnFailure": {
-                            "value": false
-                          }
-                        },
-                        "input": {
-                          "chat_id": "{{trigger['output'].data.chatId}}",
-                          "disable_notification": false,
-                          "format": "MarkdownV2",
-                          "message": "{{step_4['output'].cardText}}",
-                          "protect_content": false,
-                          "reply_markup": "{{step_4['output'].replyMarkup}}",
-                          "web_page_preview": false
-                        },
-                        "propertySettings": {},
-                        "qadamName": "@aiqadam/qadam-telegram-bot",
-                        "qadamVersion": "0.9.1"
-                      },
-                      "type": "PIECE",
-                      "valid": true
-                    },
-                    "settings": {
-                      "actionName": "tables-upsert-records",
-                      "errorHandlingOptions": {
-                        "continueOnFailure": {
-                          "value": false
-                        },
-                        "retryOnFailure": {
-                          "value": false
-                        }
-                      },
-                      "input": {
-                        "key_columns": [
-                          "N8CdPxcdxLX9vFCINvZbL"
-                        ],
-                        "table_id": "toTKgngMTqDNJWDpQMh4d",
-                        "values": {
-                          "values": [
-                            {
-                              "ESthrMwpn29JLvE2BNIj4": "registration",
-                              "IdGimBh539UlGSz6L0Pyo": "{{step_4['output'].nextStep}}",
-                              "N8CdPxcdxLX9vFCINvZbL": "{{trigger['output'].data.telegramId}}",
-                              "U9P3zTZHcFdAAtzLVVSYn": "{{step_4['output'].now}}",
-                              "sctBFEsMf10UobeFgzsVt": "{{step_4['output'].draftJson}}"
-                            }
-                          ]
-                        }
-                      },
-                      "propertySettings": {},
-                      "qadamName": "@aiqadam/qadam-tables",
-                      "qadamVersion": "0.5.1"
-                    },
-                    "type": "PIECE",
-                    "valid": true
-                  },
+                  "name": "step_20",
                   "settings": {
-                    "actionName": "tables-upsert-records",
+                    "actionName": "callFlow",
                     "errorHandlingOptions": {
                       "continueOnFailure": {
                         "value": false
@@ -194,107 +47,95 @@
                       }
                     },
                     "input": {
-                      "key_columns": [
-                        "JtylZU291K7TuMn9c9F2t"
-                      ],
-                      "table_id": "xHhYjhwqKdONkrYJGcBsz",
-                      "values": {
-                        "values": [
-                          {
-                            "JtylZU291K7TuMn9c9F2t": "{{trigger['output'].data.telegramId}}",
-                            "KtdV8plfevjdnKlLko08q": "true",
-                            "LeY6BeUOzWIyEtUFfKNbI": "{{step_4['output'].now}}"
-                          }
-                        ]
-                      }
-                    },
-                    "propertySettings": {},
-                    "qadamName": "@aiqadam/qadam-tables",
-                    "qadamVersion": "0.5.1"
-                  },
-                  "type": "PIECE",
-                  "valid": true
-                },
-                {
-                  "displayName": "clear session (declined)",
-                  "name": "step_19",
-                  "nextAction": {
-                    "displayName": "send declined",
-                    "name": "step_11",
-                    "settings": {
-                      "actionName": "send_text_message",
-                      "errorHandlingOptions": {
-                        "continueOnFailure": {
-                          "value": false
+                      "executionMode": "inline",
+                      "flow": {
+                        "exampleData": {
+                          "sampleData": {}
                         },
-                        "retryOnFailure": {
-                          "value": false
+                        "externalId": "4RfJjWReJ5hqBWAZtpOOY"
+                      },
+                      "flowProps": {
+                        "payload": {
+                          "api": "{{step_18['output'].item.api}}",
+                          "body": "{{step_18['output'].item.body}}"
                         }
                       },
-                      "input": {
-                        "chat_id": "{{trigger['output'].data.chatId}}",
-                        "disable_notification": false,
-                        "format": "MarkdownV2",
-                        "message": "{{step_4['output'].cardText}}",
-                        "protect_content": false,
-                        "reply_markup": "{{step_4['output'].replyMarkup}}",
-                        "web_page_preview": false
-                      },
-                      "propertySettings": {},
-                      "qadamName": "@aiqadam/qadam-telegram-bot",
-                      "qadamVersion": "0.9.1"
-                    },
-                    "type": "PIECE",
-                    "valid": true
-                  },
-                  "settings": {
-                    "actionName": "tables-upsert-records",
-                    "errorHandlingOptions": {
-                      "continueOnFailure": {
-                        "value": false
-                      },
-                      "retryOnFailure": {
-                        "value": false
-                      }
-                    },
-                    "input": {
-                      "key_columns": [
-                        "N8CdPxcdxLX9vFCINvZbL"
-                      ],
-                      "table_id": "toTKgngMTqDNJWDpQMh4d",
-                      "values": {
-                        "values": [
-                          {
-                            "ESthrMwpn29JLvE2BNIj4": "-",
-                            "IdGimBh539UlGSz6L0Pyo": "-",
-                            "N8CdPxcdxLX9vFCINvZbL": "{{trigger['output'].data.telegramId}}"
-                          }
-                        ]
-                      }
+                      "mode": "simple",
+                      "waitForResponse": true
                     },
                     "propertySettings": {},
-                    "qadamName": "@aiqadam/qadam-tables",
-                    "qadamVersion": "0.5.1"
+                    "qadamName": "@aiqadam/qadam-subflows",
+                    "qadamVersion": "0.4.17"
                   },
                   "type": "PIECE",
                   "valid": true
                 },
-                {
-                  "displayName": "save profile + consent",
+                "logInput": false,
+                "logOutput": false,
+                "name": "step_18",
+                "nextAction": {
+                  "displayName": "after ID (gate finish on profile-upsert)",
+                  "logInput": false,
                   "logOutput": false,
-                  "name": "step_22",
+                  "name": "step_21",
                   "nextAction": {
-                    "displayName": "create registration",
-                    "logOutput": false,
-                    "name": "step_23",
-                    "nextAction": {
-                      "displayName": "session → await_marketing",
-                      "name": "step_24",
-                      "nextAction": {
-                        "displayName": "send done + mkt (finish)",
-                        "name": "step_12",
+                    "children": [
+                      {
+                        "displayName": "ignore — ничего не делаем",
+                        "name": "step_6",
                         "settings": {
-                          "actionName": "send_text_message",
+                          "errorHandlingOptions": {
+                            "continueOnFailure": {
+                              "value": false
+                            },
+                            "retryOnFailure": {
+                              "value": false
+                            }
+                          },
+                          "input": {},
+                          "sourceCode": {
+                            "code": "export const code = async (inputs) => { return { ignored: true }; };",
+                            "packageJson": "{}"
+                          }
+                        },
+                        "type": "CODE",
+                        "valid": true
+                      },
+                      {
+                        "displayName": "save ob session",
+                        "name": "step_8",
+                        "nextAction": {
+                          "displayName": "send question (card)",
+                          "name": "step_9",
+                          "settings": {
+                            "actionName": "send_text_message",
+                            "errorHandlingOptions": {
+                              "continueOnFailure": {
+                                "value": false
+                              },
+                              "retryOnFailure": {
+                                "value": false
+                              }
+                            },
+                            "input": {
+                              "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
+                              "chat_id": "{{trigger['output'].data.chatId}}",
+                              "disable_notification": false,
+                              "format": "MarkdownV2",
+                              "message": "{{step_21['output'].cardText}}",
+                              "protect_content": false,
+                              "reply_markup": "{{step_21['output'].replyMarkup}}",
+                              "web_page_preview": false
+                            },
+                            "propertySettings": {},
+                            "qadamName": "@aiqadam/qadam-telegram-bot",
+                            "qadamVersion": "0.9.1"
+                          },
+                          "type": "PIECE",
+                          "valid": true
+                        },
+                        "settings": {
+                          "actionName": "tables-upsert-records",
                           "errorHandlingOptions": {
                             "continueOnFailure": {
                               "value": false
@@ -304,96 +145,636 @@
                             }
                           },
                           "input": {
-                            "chat_id": "{{trigger['output'].data.chatId}}",
-                            "disable_notification": false,
-                            "format": "MarkdownV2",
-                            "message": "{{step_4['output'].cardText}}",
-                            "protect_content": false,
-                            "reply_markup": "{{step_4['output'].replyMarkup}}",
-                            "web_page_preview": false
+                            "key_columns": [
+                              "N8CdPxcdxLX9vFCINvZbL"
+                            ],
+                            "table_id": "toTKgngMTqDNJWDpQMh4d",
+                            "values": {
+                              "values": [
+                                {
+                                  "ESthrMwpn29JLvE2BNIj4": "registration",
+                                  "IdGimBh539UlGSz6L0Pyo": "{{step_21['output'].nextStep}}",
+                                  "N8CdPxcdxLX9vFCINvZbL": "{{trigger['output'].data.telegramId}}",
+                                  "U9P3zTZHcFdAAtzLVVSYn": "{{step_21['output'].now}}",
+                                  "sctBFEsMf10UobeFgzsVt": "{{step_21['output'].draftJson}}"
+                                }
+                              ]
+                            }
                           },
                           "propertySettings": {},
-                          "qadamName": "@aiqadam/qadam-telegram-bot",
-                          "qadamVersion": "0.9.1"
+                          "qadamName": "@aiqadam/qadam-tables",
+                          "qadamVersion": "0.5.1"
                         },
                         "type": "PIECE",
                         "valid": true
                       },
-                      "settings": {
-                        "actionName": "tables-upsert-records",
-                        "errorHandlingOptions": {
-                          "continueOnFailure": {
-                            "value": false
+                      {
+                        "displayName": "save lang to bot_contacts (ID wrote the profile)",
+                        "logOutput": false,
+                        "name": "step_22",
+                        "nextAction": {
+                          "displayName": "create registration",
+                          "logOutput": false,
+                          "name": "step_23",
+                          "nextAction": {
+                            "displayName": "session → await_marketing",
+                            "name": "step_24",
+                            "nextAction": {
+                              "displayName": "send done + mkt (finish)",
+                              "name": "step_12",
+                              "nextAction": {
+                                "displayName": "id consent card: mailing (finish)",
+                                "name": "step_10",
+                                "nextAction": {
+                                  "displayName": "send mailing consent (finish)",
+                                  "name": "step_13",
+                                  "settings": {
+                                    "actionName": "send_text_message",
+                                    "errorHandlingOptions": {
+                                      "continueOnFailure": {
+                                        "value": false
+                                      },
+                                      "retryOnFailure": {
+                                        "value": false
+                                      }
+                                    },
+                                    "input": {
+                                      "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
+                                      "chat_id": "{{trigger['output'].data.chatId}}",
+                                      "disable_notification": false,
+                                      "format": "MarkdownV2",
+                                      "message": "{{step_10['output'].text}}",
+                                      "protect_content": false,
+                                      "reply_markup": "{{step_4['output'].mailingMarkup}}",
+                                      "web_page_preview": false
+                                    },
+                                    "propertySettings": {},
+                                    "qadamName": "@aiqadam/qadam-telegram-bot",
+                                    "qadamVersion": "0.9.1"
+                                  },
+                                  "type": "PIECE",
+                                  "valid": true
+                                },
+                                "settings": {
+                                  "errorHandlingOptions": {
+                                    "continueOnFailure": {
+                                      "value": false
+                                    },
+                                    "retryOnFailure": {
+                                      "value": false
+                                    }
+                                  },
+                                  "input": {
+                                    "banner": "{{step_4['output'].mailingBanner}}",
+                                    "lang": "{{trigger['output'].data.lang}}",
+                                    "legal_url": "{{variables['id_legal_url']}}",
+                                    "text": "{{step_4['output'].mailingText}}"
+                                  },
+                                  "sourceCode": {
+                                    "code": "// id-consent-card (ADR-0060 §2): ID consent markdown → Telegram MarkdownV2. No personal data in or out.\nexport const code = async (inputs) => {\n  const esc = (v) => String(v === undefined || v === null ? '' : v)\n    .replace(/\\\\/g, '\\\\\\\\')\n    .replace(/([_*\\[\\]()~`>#+\\-=|{}.!])/g, '\\\\$1');\n  const escUrl = (u) => u.replace(/\\\\/g, '\\\\\\\\').replace(/\\)/g, '\\\\)');\n  const text = inputs.text;\n  if (typeof text !== 'string' || text.trim() === '') throw new Error('no_text');\n  const lang = inputs.lang;\n  if (!['ru', 'uz', 'en'].includes(lang)) throw new Error('bad_lang');\n  const LINK = /\\[([^\\]\\n]+)\\]\\(\\{(terms_url|privacy_url)\\}\\)/g;\n  let legal = null;\n  if (/\\]\\(\\{(terms_url|privacy_url)\\}\\)/.test(text)) {\n    const u = inputs.legal_url;\n    if (typeof u !== 'string' || !/^https:\\/\\/[^\\s?#]+$/.test(u)) throw new Error('bad_legal_url');\n    legal = u;\n  }\n  const inline = (s) => {\n    let out = '';\n    let last = 0;\n    const parts = [];\n    s.replace(LINK, (m, label, which, at) => { parts.push({ at, m, label, which }); return m; });\n    for (const p of parts) {\n      out += bold(s.slice(last, p.at));\n      const doc = p.which === 'terms_url' ? 'terms' : 'privacy';\n      out += '[' + esc(p.label) + '](' + escUrl(legal + '?doc=' + doc + '&lang=' + lang) + ')';\n      last = p.at + p.m.length;\n    }\n    return out + bold(s.slice(last));\n  };\n  const bold = (s) => s.split('**').map((seg, i, all) =>\n    i % 2 === 1 && i < all.length - 1 ? '*' + esc(seg) + '*' : (i % 2 === 1 ? esc('**' + seg) : esc(seg))).join('');\n  const lines = text.split('\\n').map((line) =>\n    line.startsWith('- ') ? '• ' + inline(line.slice(2)) : inline(line));\n  const banner = typeof inputs.banner === 'string' && inputs.banner.trim() !== ''\n    ? '_' + esc(inputs.banner.trim()) + '_\\n\\n' : '';\n  return { text: banner + lines.join('\\n') };\n};",
+                                    "packageJson": "{}"
+                                  }
+                                },
+                                "type": "CODE",
+                                "valid": true
+                              },
+                              "settings": {
+                                "actionName": "send_text_message",
+                                "errorHandlingOptions": {
+                                  "continueOnFailure": {
+                                    "value": false
+                                  },
+                                  "retryOnFailure": {
+                                    "value": false
+                                  }
+                                },
+                                "input": {
+                                  "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
+                                  "chat_id": "{{trigger['output'].data.chatId}}",
+                                  "disable_notification": false,
+                                  "format": "MarkdownV2",
+                                  "message": "{{step_4['output'].cardText}}",
+                                  "protect_content": false,
+                                  "reply_markup": "{{step_4['output'].replyMarkup}}",
+                                  "web_page_preview": false
+                                },
+                                "propertySettings": {},
+                                "qadamName": "@aiqadam/qadam-telegram-bot",
+                                "qadamVersion": "0.9.1"
+                              },
+                              "type": "PIECE",
+                              "valid": true
+                            },
+                            "settings": {
+                              "actionName": "tables-upsert-records",
+                              "errorHandlingOptions": {
+                                "continueOnFailure": {
+                                  "value": false
+                                },
+                                "retryOnFailure": {
+                                  "value": false
+                                }
+                              },
+                              "input": {
+                                "key_columns": [
+                                  "N8CdPxcdxLX9vFCINvZbL"
+                                ],
+                                "table_id": "toTKgngMTqDNJWDpQMh4d",
+                                "values": {
+                                  "values": [
+                                    {
+                                      "ESthrMwpn29JLvE2BNIj4": "registration",
+                                      "IdGimBh539UlGSz6L0Pyo": "await_marketing",
+                                      "N8CdPxcdxLX9vFCINvZbL": "{{trigger['output'].data.telegramId}}",
+                                      "U9P3zTZHcFdAAtzLVVSYn": "{{step_4['output'].now}}",
+                                      "sctBFEsMf10UobeFgzsVt": "{{step_4['output'].draftJson}}"
+                                    }
+                                  ]
+                                }
+                              },
+                              "propertySettings": {},
+                              "qadamName": "@aiqadam/qadam-tables",
+                              "qadamVersion": "0.5.1"
+                            },
+                            "type": "PIECE",
+                            "valid": true
                           },
-                          "retryOnFailure": {
-                            "value": false
+                          "settings": {
+                            "actionName": "tables-upsert-records",
+                            "errorHandlingOptions": {
+                              "continueOnFailure": {
+                                "value": false
+                              },
+                              "retryOnFailure": {
+                                "value": false
+                              }
+                            },
+                            "input": {
+                              "key_columns": [
+                                "qQPYl9c0ew6n8w2CGYZII",
+                                "mVfpZFCwAZskWXNT7iCuI"
+                              ],
+                              "table_id": "SM8tMxfQuQCHRDdAiNJyQ",
+                              "values": {
+                                "values": [
+                                  {
+                                    "BGTxyxBZqagpqUB3UqXta": "{{step_3['output'].regId}}",
+                                    "RZYFhQBQbSfNzIVEvmYgd": "{{step_4['output'].now}}",
+                                    "TZyqC63UAWrPbzxuf2q4w": "registered",
+                                    "WFWifafyD6UNNCxLQyML1": "{{step_4['output'].utm}}",
+                                    "__clear": [
+                                      "OlFAWgVQmrqhqxlraOPOZ"
+                                    ],
+                                    "mVfpZFCwAZskWXNT7iCuI": "{{trigger['output'].data.telegramId}}",
+                                    "qQPYl9c0ew6n8w2CGYZII": "{{step_4['output'].eventId}}"
+                                  }
+                                ]
+                              }
+                            },
+                            "propertySettings": {},
+                            "qadamName": "@aiqadam/qadam-tables",
+                            "qadamVersion": "0.5.1"
+                          },
+                          "type": "PIECE",
+                          "valid": true
+                        },
+                        "settings": {
+                          "actionName": "tables-upsert-records",
+                          "errorHandlingOptions": {
+                            "continueOnFailure": {
+                              "value": false
+                            },
+                            "retryOnFailure": {
+                              "value": false
+                            }
+                          },
+                          "input": {
+                            "key_columns": [
+                              "rN5Cjn1XGBsHvUKzeACwQ"
+                            ],
+                            "table_id": "JLPfHt5KW4PpanBBWX4V6",
+                            "values": {
+                              "key_columns": [
+                                "rN5Cjn1XGBsHvUKzeACwQ"
+                              ],
+                              "table_id": "JLPfHt5KW4PpanBBWX4V6",
+                              "values": [
+                                {
+                                  "DnY9yMa61wvgvXH85kMlt": "{{step_4['output'].profile.lang}}",
+                                  "rN5Cjn1XGBsHvUKzeACwQ": "{{trigger['output'].data.telegramId}}"
+                                }
+                              ]
+                            }
+                          },
+                          "propertySettings": {},
+                          "qadamName": "@aiqadam/qadam-tables",
+                          "qadamVersion": "0.5.1"
+                        },
+                        "type": "PIECE",
+                        "valid": true
+                      },
+                      {
+                        "displayName": "create registration (repeat)",
+                        "logOutput": false,
+                        "name": "step_29",
+                        "nextAction": {
+                          "displayName": "clear session (repeat)",
+                          "name": "step_30",
+                          "nextAction": {
+                            "displayName": "send done (finish_lite)",
+                            "name": "step_15",
+                            "nextAction": {
+                              "displayName": "send ticket (repeat)",
+                              "name": "step_33",
+                              "settings": {
+                                "actionName": "send_text_message",
+                                "errorHandlingOptions": {
+                                  "continueOnFailure": {
+                                    "value": false
+                                  },
+                                  "retryOnFailure": {
+                                    "value": false
+                                  }
+                                },
+                                "input": {
+                                  "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
+                                  "chat_id": "{{trigger['output'].data.chatId}}",
+                                  "disable_notification": false,
+                                  "format": "MarkdownV2",
+                                  "message": "{{step_4['output'].ticketText}}",
+                                  "protect_content": false,
+                                  "reply_markup": "{{step_4['output'].ticketReplyMarkup}}",
+                                  "web_page_preview": false
+                                },
+                                "propertySettings": {},
+                                "qadamName": "@aiqadam/qadam-telegram-bot",
+                                "qadamVersion": "0.9.0"
+                              },
+                              "type": "PIECE",
+                              "valid": true
+                            },
+                            "settings": {
+                              "actionName": "send_text_message",
+                              "errorHandlingOptions": {
+                                "continueOnFailure": {
+                                  "value": false
+                                },
+                                "retryOnFailure": {
+                                  "value": false
+                                }
+                              },
+                              "input": {
+                                "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
+                                "chat_id": "{{trigger['output'].data.chatId}}",
+                                "disable_notification": false,
+                                "format": "MarkdownV2",
+                                "message": "{{step_4['output'].cardText}}",
+                                "protect_content": false,
+                                "reply_markup": "{{step_4['output'].replyMarkup}}",
+                                "web_page_preview": false
+                              },
+                              "propertySettings": {},
+                              "qadamName": "@aiqadam/qadam-telegram-bot",
+                              "qadamVersion": "0.9.1"
+                            },
+                            "type": "PIECE",
+                            "valid": true
+                          },
+                          "settings": {
+                            "actionName": "tables-upsert-records",
+                            "errorHandlingOptions": {
+                              "continueOnFailure": {
+                                "value": false
+                              },
+                              "retryOnFailure": {
+                                "value": false
+                              }
+                            },
+                            "input": {
+                              "key_columns": [
+                                "N8CdPxcdxLX9vFCINvZbL"
+                              ],
+                              "table_id": "toTKgngMTqDNJWDpQMh4d",
+                              "values": {
+                                "values": [
+                                  {
+                                    "ESthrMwpn29JLvE2BNIj4": "-",
+                                    "IdGimBh539UlGSz6L0Pyo": "-",
+                                    "N8CdPxcdxLX9vFCINvZbL": "{{trigger['output'].data.telegramId}}"
+                                  }
+                                ]
+                              }
+                            },
+                            "propertySettings": {},
+                            "qadamName": "@aiqadam/qadam-tables",
+                            "qadamVersion": "0.5.1"
+                          },
+                          "type": "PIECE",
+                          "valid": true
+                        },
+                        "settings": {
+                          "actionName": "tables-upsert-records",
+                          "errorHandlingOptions": {
+                            "continueOnFailure": {
+                              "value": false
+                            },
+                            "retryOnFailure": {
+                              "value": false
+                            }
+                          },
+                          "input": {
+                            "key_columns": [
+                              "qQPYl9c0ew6n8w2CGYZII",
+                              "mVfpZFCwAZskWXNT7iCuI"
+                            ],
+                            "table_id": "SM8tMxfQuQCHRDdAiNJyQ",
+                            "values": {
+                              "values": [
+                                {
+                                  "BGTxyxBZqagpqUB3UqXta": "{{step_3['output'].regId}}",
+                                  "RZYFhQBQbSfNzIVEvmYgd": "{{step_4['output'].now}}",
+                                  "TZyqC63UAWrPbzxuf2q4w": "registered",
+                                  "WFWifafyD6UNNCxLQyML1": "{{step_4['output'].utm}}",
+                                  "__clear": [
+                                    "OlFAWgVQmrqhqxlraOPOZ"
+                                  ],
+                                  "mVfpZFCwAZskWXNT7iCuI": "{{trigger['output'].data.telegramId}}",
+                                  "qQPYl9c0ew6n8w2CGYZII": "{{step_4['output'].eventId}}"
+                                }
+                              ]
+                            }
+                          },
+                          "propertySettings": {},
+                          "qadamName": "@aiqadam/qadam-tables",
+                          "qadamVersion": "0.5.1"
+                        },
+                        "type": "PIECE",
+                        "valid": true
+                      },
+                      {
+                        "displayName": "save lang to bot_contacts (no event, ID wrote the profile)",
+                        "logOutput": false,
+                        "name": "step_35",
+                        "nextAction": {
+                          "displayName": "session → await_marketing (no event)",
+                          "name": "step_36",
+                          "nextAction": {
+                            "displayName": "send done + mkt (finish_no_event)",
+                            "name": "step_16",
+                            "nextAction": {
+                              "displayName": "id consent card: mailing (no event)",
+                              "name": "step_11",
+                              "nextAction": {
+                                "displayName": "send mailing consent (no event)",
+                                "name": "step_14",
+                                "settings": {
+                                  "actionName": "send_text_message",
+                                  "errorHandlingOptions": {
+                                    "continueOnFailure": {
+                                      "value": false
+                                    },
+                                    "retryOnFailure": {
+                                      "value": false
+                                    }
+                                  },
+                                  "input": {
+                                    "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
+                                    "chat_id": "{{trigger['output'].data.chatId}}",
+                                    "disable_notification": false,
+                                    "format": "MarkdownV2",
+                                    "message": "{{step_11['output'].text}}",
+                                    "protect_content": false,
+                                    "reply_markup": "{{step_4['output'].mailingMarkup}}",
+                                    "web_page_preview": false
+                                  },
+                                  "propertySettings": {},
+                                  "qadamName": "@aiqadam/qadam-telegram-bot",
+                                  "qadamVersion": "0.9.1"
+                                },
+                                "type": "PIECE",
+                                "valid": true
+                              },
+                              "settings": {
+                                "errorHandlingOptions": {
+                                  "continueOnFailure": {
+                                    "value": false
+                                  },
+                                  "retryOnFailure": {
+                                    "value": false
+                                  }
+                                },
+                                "input": {
+                                  "banner": "{{step_4['output'].mailingBanner}}",
+                                  "lang": "{{trigger['output'].data.lang}}",
+                                  "legal_url": "{{variables['id_legal_url']}}",
+                                  "text": "{{step_4['output'].mailingText}}"
+                                },
+                                "sourceCode": {
+                                  "code": "// id-consent-card (ADR-0060 §2): ID consent markdown → Telegram MarkdownV2. No personal data in or out.\nexport const code = async (inputs) => {\n  const esc = (v) => String(v === undefined || v === null ? '' : v)\n    .replace(/\\\\/g, '\\\\\\\\')\n    .replace(/([_*\\[\\]()~`>#+\\-=|{}.!])/g, '\\\\$1');\n  const escUrl = (u) => u.replace(/\\\\/g, '\\\\\\\\').replace(/\\)/g, '\\\\)');\n  const text = inputs.text;\n  if (typeof text !== 'string' || text.trim() === '') throw new Error('no_text');\n  const lang = inputs.lang;\n  if (!['ru', 'uz', 'en'].includes(lang)) throw new Error('bad_lang');\n  const LINK = /\\[([^\\]\\n]+)\\]\\(\\{(terms_url|privacy_url)\\}\\)/g;\n  let legal = null;\n  if (/\\]\\(\\{(terms_url|privacy_url)\\}\\)/.test(text)) {\n    const u = inputs.legal_url;\n    if (typeof u !== 'string' || !/^https:\\/\\/[^\\s?#]+$/.test(u)) throw new Error('bad_legal_url');\n    legal = u;\n  }\n  const inline = (s) => {\n    let out = '';\n    let last = 0;\n    const parts = [];\n    s.replace(LINK, (m, label, which, at) => { parts.push({ at, m, label, which }); return m; });\n    for (const p of parts) {\n      out += bold(s.slice(last, p.at));\n      const doc = p.which === 'terms_url' ? 'terms' : 'privacy';\n      out += '[' + esc(p.label) + '](' + escUrl(legal + '?doc=' + doc + '&lang=' + lang) + ')';\n      last = p.at + p.m.length;\n    }\n    return out + bold(s.slice(last));\n  };\n  const bold = (s) => s.split('**').map((seg, i, all) =>\n    i % 2 === 1 && i < all.length - 1 ? '*' + esc(seg) + '*' : (i % 2 === 1 ? esc('**' + seg) : esc(seg))).join('');\n  const lines = text.split('\\n').map((line) =>\n    line.startsWith('- ') ? '• ' + inline(line.slice(2)) : inline(line));\n  const banner = typeof inputs.banner === 'string' && inputs.banner.trim() !== ''\n    ? '_' + esc(inputs.banner.trim()) + '_\\n\\n' : '';\n  return { text: banner + lines.join('\\n') };\n};",
+                                  "packageJson": "{}"
+                                }
+                              },
+                              "type": "CODE",
+                              "valid": true
+                            },
+                            "settings": {
+                              "actionName": "send_text_message",
+                              "errorHandlingOptions": {
+                                "continueOnFailure": {
+                                  "value": false
+                                },
+                                "retryOnFailure": {
+                                  "value": false
+                                }
+                              },
+                              "input": {
+                                "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
+                                "chat_id": "{{trigger['output'].data.chatId}}",
+                                "disable_notification": false,
+                                "format": "MarkdownV2",
+                                "message": "{{step_4['output'].cardText}}",
+                                "protect_content": false,
+                                "reply_markup": "{{step_4['output'].replyMarkup}}",
+                                "web_page_preview": false
+                              },
+                              "propertySettings": {},
+                              "qadamName": "@aiqadam/qadam-telegram-bot",
+                              "qadamVersion": "0.9.1"
+                            },
+                            "type": "PIECE",
+                            "valid": true
+                          },
+                          "settings": {
+                            "actionName": "tables-upsert-records",
+                            "errorHandlingOptions": {
+                              "continueOnFailure": {
+                                "value": false
+                              },
+                              "retryOnFailure": {
+                                "value": false
+                              }
+                            },
+                            "input": {
+                              "key_columns": [
+                                "N8CdPxcdxLX9vFCINvZbL"
+                              ],
+                              "table_id": "toTKgngMTqDNJWDpQMh4d",
+                              "values": {
+                                "values": [
+                                  {
+                                    "ESthrMwpn29JLvE2BNIj4": "registration",
+                                    "IdGimBh539UlGSz6L0Pyo": "await_marketing",
+                                    "N8CdPxcdxLX9vFCINvZbL": "{{trigger['output'].data.telegramId}}",
+                                    "U9P3zTZHcFdAAtzLVVSYn": "{{step_4['output'].now}}",
+                                    "sctBFEsMf10UobeFgzsVt": "{{step_4['output'].draftJson}}"
+                                  }
+                                ]
+                              }
+                            },
+                            "propertySettings": {},
+                            "qadamName": "@aiqadam/qadam-tables",
+                            "qadamVersion": "0.5.1"
+                          },
+                          "type": "PIECE",
+                          "valid": true
+                        },
+                        "settings": {
+                          "actionName": "tables-upsert-records",
+                          "errorHandlingOptions": {
+                            "continueOnFailure": {
+                              "value": false
+                            },
+                            "retryOnFailure": {
+                              "value": false
+                            }
+                          },
+                          "input": {
+                            "key_columns": [
+                              "rN5Cjn1XGBsHvUKzeACwQ"
+                            ],
+                            "table_id": "JLPfHt5KW4PpanBBWX4V6",
+                            "values": {
+                              "key_columns": [
+                                "rN5Cjn1XGBsHvUKzeACwQ"
+                              ],
+                              "table_id": "JLPfHt5KW4PpanBBWX4V6",
+                              "values": [
+                                {
+                                  "DnY9yMa61wvgvXH85kMlt": "{{step_4['output'].profile.lang}}",
+                                  "rN5Cjn1XGBsHvUKzeACwQ": "{{trigger['output'].data.telegramId}}"
+                                }
+                              ]
+                            }
+                          },
+                          "propertySettings": {},
+                          "qadamName": "@aiqadam/qadam-tables",
+                          "qadamVersion": "0.5.1"
+                        },
+                        "type": "PIECE",
+                        "valid": true
+                      },
+                      {
+                        "displayName": "fallback ignore — ничего не делаем",
+                        "name": "step_7",
+                        "settings": {
+                          "errorHandlingOptions": {
+                            "continueOnFailure": {
+                              "value": false
+                            },
+                            "retryOnFailure": {
+                              "value": false
+                            }
+                          },
+                          "input": {},
+                          "sourceCode": {
+                            "code": "export const code = async (inputs) => { return { ignored: true }; };",
+                            "packageJson": "{}"
                           }
                         },
-                        "input": {
-                          "key_columns": [
-                            "N8CdPxcdxLX9vFCINvZbL"
-                          ],
-                          "table_id": "toTKgngMTqDNJWDpQMh4d",
-                          "values": {
-                            "values": [
+                        "type": "CODE",
+                        "valid": true
+                      }
+                    ],
+                    "displayName": "route write",
+                    "name": "step_5",
+                    "settings": {
+                      "branches": [
+                        {
+                          "branchName": "ignore",
+                          "branchType": "CONDITION",
+                          "conditions": [
+                            [
                               {
-                                "ESthrMwpn29JLvE2BNIj4": "registration",
-                                "IdGimBh539UlGSz6L0Pyo": "await_marketing",
-                                "N8CdPxcdxLX9vFCINvZbL": "{{trigger['output'].data.telegramId}}",
-                                "U9P3zTZHcFdAAtzLVVSYn": "{{step_4['output'].now}}",
-                                "sctBFEsMf10UobeFgzsVt": "{{step_4['output'].draftJson}}"
+                                "firstValue": "{{step_21['output'].writeKind}}",
+                                "operator": "TEXT_EXACTLY_MATCHES",
+                                "secondValue": "ignore"
                               }
                             ]
-                          }
-                        },
-                        "propertySettings": {},
-                        "qadamName": "@aiqadam/qadam-tables",
-                        "qadamVersion": "0.5.1"
-                      },
-                      "type": "PIECE",
-                      "valid": true
-                    },
-                    "settings": {
-                      "actionName": "tables-upsert-records",
-                      "errorHandlingOptions": {
-                        "continueOnFailure": {
-                          "value": false
-                        },
-                        "retryOnFailure": {
-                          "value": false
-                        }
-                      },
-                      "input": {
-                        "key_columns": [
-                          "qQPYl9c0ew6n8w2CGYZII",
-                          "mVfpZFCwAZskWXNT7iCuI"
-                        ],
-                        "table_id": "SM8tMxfQuQCHRDdAiNJyQ",
-                        "values": {
-                          "values": [
-                            {
-                              "BGTxyxBZqagpqUB3UqXta": "{{step_3['output'].regId}}",
-                              "RZYFhQBQbSfNzIVEvmYgd": "{{step_4['output'].now}}",
-                              "TZyqC63UAWrPbzxuf2q4w": "registered",
-                              "WFWifafyD6UNNCxLQyML1": "{{step_4['output'].utm}}",
-                              "__clear": [
-                                "OlFAWgVQmrqhqxlraOPOZ"
-                              ],
-                              "mVfpZFCwAZskWXNT7iCuI": "{{trigger['output'].data.telegramId}}",
-                              "qQPYl9c0ew6n8w2CGYZII": "{{step_4['output'].eventId}}"
-                            }
                           ]
+                        },
+                        {
+                          "branchName": "card",
+                          "branchType": "CONDITION",
+                          "conditions": [
+                            [
+                              {
+                                "firstValue": "{{step_21['output'].writeKind}}",
+                                "operator": "TEXT_EXACTLY_MATCHES",
+                                "secondValue": "card"
+                              }
+                            ]
+                          ]
+                        },
+                        {
+                          "branchName": "finish",
+                          "branchType": "CONDITION",
+                          "conditions": [
+                            [
+                              {
+                                "firstValue": "{{step_21['output'].writeKind}}",
+                                "operator": "TEXT_EXACTLY_MATCHES",
+                                "secondValue": "finish"
+                              }
+                            ]
+                          ]
+                        },
+                        {
+                          "branchName": "finish_lite",
+                          "branchType": "CONDITION",
+                          "conditions": [
+                            [
+                              {
+                                "firstValue": "{{step_21['output'].writeKind}}",
+                                "operator": "TEXT_EXACTLY_MATCHES",
+                                "secondValue": "finish_lite"
+                              }
+                            ]
+                          ]
+                        },
+                        {
+                          "branchName": "finish_no_event",
+                          "branchType": "CONDITION",
+                          "conditions": [
+                            [
+                              {
+                                "firstValue": "{{step_21['output'].writeKind}}",
+                                "operator": "TEXT_EXACTLY_MATCHES",
+                                "secondValue": "finish_no_event"
+                              }
+                            ]
+                          ]
+                        },
+                        {
+                          "branchName": "Otherwise",
+                          "branchType": "FALLBACK"
                         }
-                      },
-                      "propertySettings": {},
-                      "qadamName": "@aiqadam/qadam-tables",
-                      "qadamVersion": "0.5.1"
+                      ],
+                      "executionType": "EXECUTE_FIRST_MATCH"
                     },
-                    "type": "PIECE",
+                    "type": "ROUTER",
                     "valid": true
                   },
                   "settings": {
-                    "actionName": "tables-upsert-records",
                     "errorHandlingOptions": {
                       "continueOnFailure": {
                         "value": false
@@ -403,412 +784,53 @@
                       }
                     },
                     "input": {
-                      "key_columns": [
-                        "JtylZU291K7TuMn9c9F2t"
-                      ],
-                      "table_id": "xHhYjhwqKdONkrYJGcBsz",
-                      "values": {
-                        "key_columns": [
-                          "JtylZU291K7TuMn9c9F2t"
-                        ],
-                        "table_id": "xHhYjhwqKdONkrYJGcBsz",
-                        "values": [
-                          {
-                            "EAlXy4XsXGAeM7UrS0TIQ": "{{step_4['output'].now}}",
-                            "JtylZU291K7TuMn9c9F2t": "{{trigger['output'].data.telegramId}}",
-                            "KsKN4eTmjZN2IxrZxm5qZ": "{{step_4['output'].profile.last}}",
-                            "KtdV8plfevjdnKlLko08q": "true",
-                            "LeY6BeUOzWIyEtUFfKNbI": "{{step_4['output'].now}}",
-                            "em7af2g9kyaNXC2tPNvXF": "{{step_4['output'].profile.first}}",
-                            "p5TNNHUYCrHv3L6SWCRWb": "{{step_4['output'].profile.position}}",
-                            "t89wutkSapoK3QKmZ0Vb8": "{{step_4['output'].profile.city}}",
-                            "wW12TT5X2kFgLryWbnnm5": "{{step_4['output'].profile.lang}}",
-                            "wz2jSqAxfldiP8b0YOokJ": "{{step_4['output'].profile.company}}"
-                          }
-                        ]
+                      "body": "{{step_17['output']}}",
+                      "collected": "{{step_18['output'].collected}}",
+                      "render": "{{step_4['output']}}",
+                      "sessionDraft": "{{trigger['output'].data.sessionDraft}}",
+                      "texts": {
+                        "id.err.unavailable": "{{$t['id.err.unavailable']}}"
                       }
                     },
-                    "propertySettings": {},
-                    "qadamName": "@aiqadam/qadam-tables",
-                    "qadamVersion": "0.5.1"
-                  },
-                  "type": "PIECE",
-                  "valid": true
-                },
-                {
-                  "displayName": "create registration (repeat)",
-                  "logOutput": false,
-                  "name": "step_29",
-                  "nextAction": {
-                    "displayName": "clear session (repeat)",
-                    "name": "step_30",
-                    "nextAction": {
-                      "displayName": "send done (finish_lite)",
-                      "name": "step_15",
-                      "nextAction": {
-                        "displayName": "send ticket (repeat)",
-                        "name": "step_33",
-                        "settings": {
-                          "actionName": "send_text_message",
-                          "errorHandlingOptions": {
-                            "continueOnFailure": {
-                              "value": false
-                            },
-                            "retryOnFailure": {
-                              "value": false
-                            }
-                          },
-                          "input": {
-                            "chat_id": "{{trigger['output'].data.chatId}}",
-                            "disable_notification": false,
-                            "format": "MarkdownV2",
-                            "message": "{{step_4['output'].ticketText}}",
-                            "protect_content": false,
-                            "reply_markup": "{{step_4['output'].ticketReplyMarkup}}",
-                            "web_page_preview": false
-                          },
-                          "propertySettings": {},
-                          "qadamName": "@aiqadam/qadam-telegram-bot",
-                          "qadamVersion": "0.9.0"
-                        },
-                        "type": "PIECE",
-                        "valid": true
-                      },
-                      "settings": {
-                        "actionName": "send_text_message",
-                        "errorHandlingOptions": {
-                          "continueOnFailure": {
-                            "value": false
-                          },
-                          "retryOnFailure": {
-                            "value": false
-                          }
-                        },
-                        "input": {
-                          "chat_id": "{{trigger['output'].data.chatId}}",
-                          "disable_notification": false,
-                          "format": "MarkdownV2",
-                          "message": "{{step_4['output'].cardText}}",
-                          "protect_content": false,
-                          "reply_markup": "{{step_4['output'].replyMarkup}}",
-                          "web_page_preview": false
-                        },
-                        "propertySettings": {},
-                        "qadamName": "@aiqadam/qadam-telegram-bot",
-                        "qadamVersion": "0.9.1"
-                      },
-                      "type": "PIECE",
-                      "valid": true
-                    },
-                    "settings": {
-                      "actionName": "tables-upsert-records",
-                      "errorHandlingOptions": {
-                        "continueOnFailure": {
-                          "value": false
-                        },
-                        "retryOnFailure": {
-                          "value": false
-                        }
-                      },
-                      "input": {
-                        "key_columns": [
-                          "N8CdPxcdxLX9vFCINvZbL"
-                        ],
-                        "table_id": "toTKgngMTqDNJWDpQMh4d",
-                        "values": {
-                          "values": [
-                            {
-                              "ESthrMwpn29JLvE2BNIj4": "-",
-                              "IdGimBh539UlGSz6L0Pyo": "-",
-                              "N8CdPxcdxLX9vFCINvZbL": "{{trigger['output'].data.telegramId}}"
-                            }
-                          ]
-                        }
-                      },
-                      "propertySettings": {},
-                      "qadamName": "@aiqadam/qadam-tables",
-                      "qadamVersion": "0.5.1"
-                    },
-                    "type": "PIECE",
-                    "valid": true
-                  },
-                  "settings": {
-                    "actionName": "tables-upsert-records",
-                    "errorHandlingOptions": {
-                      "continueOnFailure": {
-                        "value": false
-                      },
-                      "retryOnFailure": {
-                        "value": false
-                      }
-                    },
-                    "input": {
-                      "key_columns": [
-                        "qQPYl9c0ew6n8w2CGYZII",
-                        "mVfpZFCwAZskWXNT7iCuI"
-                      ],
-                      "table_id": "SM8tMxfQuQCHRDdAiNJyQ",
-                      "values": {
-                        "values": [
-                          {
-                            "BGTxyxBZqagpqUB3UqXta": "{{step_3['output'].regId}}",
-                            "RZYFhQBQbSfNzIVEvmYgd": "{{step_4['output'].now}}",
-                            "TZyqC63UAWrPbzxuf2q4w": "registered",
-                            "WFWifafyD6UNNCxLQyML1": "{{step_4['output'].utm}}",
-                            "__clear": [
-                              "OlFAWgVQmrqhqxlraOPOZ"
-                            ],
-                            "mVfpZFCwAZskWXNT7iCuI": "{{trigger['output'].data.telegramId}}",
-                            "qQPYl9c0ew6n8w2CGYZII": "{{step_4['output'].eventId}}"
-                          }
-                        ]
-                      }
-                    },
-                    "propertySettings": {},
-                    "qadamName": "@aiqadam/qadam-tables",
-                    "qadamVersion": "0.5.1"
-                  },
-                  "type": "PIECE",
-                  "valid": true
-                },
-                {
-                  "displayName": "save profile + consent (no event)",
-                  "logOutput": false,
-                  "name": "step_35",
-                  "nextAction": {
-                    "displayName": "session → await_marketing (no event)",
-                    "name": "step_36",
-                    "nextAction": {
-                      "displayName": "send done + mkt (finish_no_event)",
-                      "name": "step_16",
-                      "settings": {
-                        "actionName": "send_text_message",
-                        "errorHandlingOptions": {
-                          "continueOnFailure": {
-                            "value": false
-                          },
-                          "retryOnFailure": {
-                            "value": false
-                          }
-                        },
-                        "input": {
-                          "chat_id": "{{trigger['output'].data.chatId}}",
-                          "disable_notification": false,
-                          "format": "MarkdownV2",
-                          "message": "{{step_4['output'].cardText}}",
-                          "protect_content": false,
-                          "reply_markup": "{{step_4['output'].replyMarkup}}",
-                          "web_page_preview": false
-                        },
-                        "propertySettings": {},
-                        "qadamName": "@aiqadam/qadam-telegram-bot",
-                        "qadamVersion": "0.9.1"
-                      },
-                      "type": "PIECE",
-                      "valid": true
-                    },
-                    "settings": {
-                      "actionName": "tables-upsert-records",
-                      "errorHandlingOptions": {
-                        "continueOnFailure": {
-                          "value": false
-                        },
-                        "retryOnFailure": {
-                          "value": false
-                        }
-                      },
-                      "input": {
-                        "key_columns": [
-                          "N8CdPxcdxLX9vFCINvZbL"
-                        ],
-                        "table_id": "toTKgngMTqDNJWDpQMh4d",
-                        "values": {
-                          "values": [
-                            {
-                              "ESthrMwpn29JLvE2BNIj4": "registration",
-                              "IdGimBh539UlGSz6L0Pyo": "await_marketing",
-                              "N8CdPxcdxLX9vFCINvZbL": "{{trigger['output'].data.telegramId}}",
-                              "U9P3zTZHcFdAAtzLVVSYn": "{{step_4['output'].now}}",
-                              "sctBFEsMf10UobeFgzsVt": "{{step_4['output'].draftJson}}"
-                            }
-                          ]
-                        }
-                      },
-                      "propertySettings": {},
-                      "qadamName": "@aiqadam/qadam-tables",
-                      "qadamVersion": "0.5.1"
-                    },
-                    "type": "PIECE",
-                    "valid": true
-                  },
-                  "settings": {
-                    "actionName": "tables-upsert-records",
-                    "errorHandlingOptions": {
-                      "continueOnFailure": {
-                        "value": false
-                      },
-                      "retryOnFailure": {
-                        "value": false
-                      }
-                    },
-                    "input": {
-                      "key_columns": [
-                        "JtylZU291K7TuMn9c9F2t"
-                      ],
-                      "table_id": "xHhYjhwqKdONkrYJGcBsz",
-                      "values": {
-                        "key_columns": [
-                          "JtylZU291K7TuMn9c9F2t"
-                        ],
-                        "table_id": "xHhYjhwqKdONkrYJGcBsz",
-                        "values": [
-                          {
-                            "EAlXy4XsXGAeM7UrS0TIQ": "{{step_4['output'].now}}",
-                            "JtylZU291K7TuMn9c9F2t": "{{trigger['output'].data.telegramId}}",
-                            "KsKN4eTmjZN2IxrZxm5qZ": "{{step_4['output'].profile.last}}",
-                            "KtdV8plfevjdnKlLko08q": "true",
-                            "LeY6BeUOzWIyEtUFfKNbI": "{{step_4['output'].now}}",
-                            "em7af2g9kyaNXC2tPNvXF": "{{step_4['output'].profile.first}}",
-                            "p5TNNHUYCrHv3L6SWCRWb": "{{step_4['output'].profile.position}}",
-                            "t89wutkSapoK3QKmZ0Vb8": "{{step_4['output'].profile.city}}",
-                            "wW12TT5X2kFgLryWbnnm5": "{{step_4['output'].profile.lang}}",
-                            "wz2jSqAxfldiP8b0YOokJ": "{{step_4['output'].profile.company}}"
-                          }
-                        ]
-                      }
-                    },
-                    "propertySettings": {},
-                    "qadamName": "@aiqadam/qadam-tables",
-                    "qadamVersion": "0.5.1"
-                  },
-                  "type": "PIECE",
-                  "valid": true
-                },
-                {
-                  "displayName": "fallback ignore — ничего не делаем",
-                  "name": "step_7",
-                  "settings": {
-                    "errorHandlingOptions": {
-                      "continueOnFailure": {
-                        "value": false
-                      },
-                      "retryOnFailure": {
-                        "value": false
-                      }
-                    },
-                    "input": {},
                     "sourceCode": {
-                      "code": "export const code = async (inputs) => { return { ignored: true }; };",
+                      "code": "// profile-finish-gate (ADR-0060 §6): registration only after ID wrote the profile; any failure keeps the step.\nexport const code = async (inputs) => {\n  const str = (v) => (v === undefined || v === null ? '' : String(v));\n  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);\n  const esc = (v) => str(v).replace(/\\\\/g, '\\\\\\\\').replace(/([_*\\[\\]()~`>#+\\-=|{}.!])/g, '\\\\$1');\n  const r = isObj(inputs.render) ? inputs.render : {};\n  const b = isObj(inputs.body) ? inputs.body : {};\n  const called = Array.isArray(b.items) && b.items.length > 0;\n  const pass = {\n    writeKind: str(r.writeKind) || 'ignore', cardText: str(r.cardText),\n    replyMarkup: isObj(r.replyMarkup) ? r.replyMarkup : {}, nextStep: str(r.nextStep),\n    draftJson: str(r.draftJson), now: str(r.now),\n  };\n  const list = Array.isArray(inputs.collected) ? inputs.collected : [];\n  const a = isObj(list[0]) ? list[0] : {};\n  const status = Number.isInteger(a.status) ? a.status : 0;\n  const trace = { called, status, reason: str(a.reason) || 'none' };\n  if (!called && b.broken !== true) return Object.assign(pass, { trace });\n  const ok = called && a.ok === true && status >= 200 && status < 300 && isObj(a.body) && a.body.ok === true;\n  if (ok) return Object.assign(pass, { trace });\n  const prev = str(inputs.sessionDraft);\n  let step = '';\n  try { const d = JSON.parse(prev || '{}'); step = isObj(d) ? str(d.step) : ''; } catch (e) { step = ''; }\n  const texts = isObj(inputs.texts) ? inputs.texts : {};\n  const msg = typeof texts['id.err.unavailable'] === 'string' && texts['id.err.unavailable'] !== '' ? texts['id.err.unavailable'] : 'id.err.unavailable';\n  return {\n    writeKind: 'card', cardText: esc(msg), replyMarkup: {}, nextStep: step, draftJson: prev,\n    now: str(r.now) || new Date().toISOString(), trace,\n  };\n};",
                       "packageJson": "{}"
                     }
                   },
                   "type": "CODE",
                   "valid": true
-                }
-              ],
-              "displayName": "route write",
-              "name": "step_5",
-              "settings": {
-                "branches": [
-                  {
-                    "branchName": "ignore",
-                    "branchType": "CONDITION",
-                    "conditions": [
-                      [
-                        {
-                          "firstValue": "{{step_4['output'].writeKind}}",
-                          "operator": "TEXT_EXACTLY_MATCHES",
-                          "secondValue": "ignore"
-                        }
-                      ]
-                    ]
+                },
+                "settings": {
+                  "collect": {
+                    "value": "{{ { ok: step_20['output'].data.ok, status: step_20['output'].data.status, body: step_20['output'].data.body, reason: step_20['output'].data.reason } }}"
                   },
-                  {
-                    "branchName": "card",
-                    "branchType": "CONDITION",
-                    "conditions": [
-                      [
-                        {
-                          "firstValue": "{{step_4['output'].writeKind}}",
-                          "operator": "TEXT_EXACTLY_MATCHES",
-                          "secondValue": "card"
-                        }
-                      ]
-                    ]
-                  },
-                  {
-                    "branchName": "consent",
-                    "branchType": "CONDITION",
-                    "conditions": [
-                      [
-                        {
-                          "firstValue": "{{step_4['output'].writeKind}}",
-                          "operator": "TEXT_EXACTLY_MATCHES",
-                          "secondValue": "consent"
-                        }
-                      ]
-                    ]
-                  },
-                  {
-                    "branchName": "declined",
-                    "branchType": "CONDITION",
-                    "conditions": [
-                      [
-                        {
-                          "firstValue": "{{step_4['output'].writeKind}}",
-                          "operator": "TEXT_EXACTLY_MATCHES",
-                          "secondValue": "declined"
-                        }
-                      ]
-                    ]
-                  },
-                  {
-                    "branchName": "finish",
-                    "branchType": "CONDITION",
-                    "conditions": [
-                      [
-                        {
-                          "firstValue": "{{step_4['output'].writeKind}}",
-                          "operator": "TEXT_EXACTLY_MATCHES",
-                          "secondValue": "finish"
-                        }
-                      ]
-                    ]
-                  },
-                  {
-                    "branchName": "finish_lite",
-                    "branchType": "CONDITION",
-                    "conditions": [
-                      [
-                        {
-                          "firstValue": "{{step_4['output'].writeKind}}",
-                          "operator": "TEXT_EXACTLY_MATCHES",
-                          "secondValue": "finish_lite"
-                        }
-                      ]
-                    ]
-                  },
-                  {
-                    "branchName": "finish_no_event",
-                    "branchType": "CONDITION",
-                    "conditions": [
-                      [
-                        {
-                          "firstValue": "{{step_4['output'].writeKind}}",
-                          "operator": "TEXT_EXACTLY_MATCHES",
-                          "secondValue": "finish_no_event"
-                        }
-                      ]
-                    ]
-                  },
-                  {
-                    "branchName": "Otherwise",
-                    "branchType": "FALLBACK"
-                  }
-                ],
-                "executionType": "EXECUTE_FIRST_MATCH"
+                  "items": "{{step_17['output'].items}}",
+                  "keepBodies": "NONE"
+                },
+                "type": "LOOP_ON_ITEMS",
+                "valid": true
               },
-              "type": "ROUTER",
+              "settings": {
+                "errorHandlingOptions": {
+                  "continueOnFailure": {
+                    "value": false
+                  },
+                  "retryOnFailure": {
+                    "value": false
+                  }
+                },
+                "input": {
+                  "firstName": "{{trigger['output'].data.firstName}}",
+                  "lastName": "{{trigger['output'].data.lastName}}",
+                  "render": "{{step_4['output']}}",
+                  "telegramId": "{{trigger['output'].data.telegramId}}"
+                },
+                "sourceCode": {
+                  "code": "// profile-finish-body (ADR-0060 §4): one profile-upsert on finish. Body is PD: log off.\nexport const code = async (inputs) => {\n  const str = (v) => (v === undefined || v === null ? '' : String(v));\n  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);\n  const r = isObj(inputs.render) ? inputs.render : {};\n  const kind = str(r.writeKind);\n  if (kind !== 'finish' && kind !== 'finish_no_event') return { items: [], broken: false };\n  const tid = str(inputs.telegramId);\n  if (!/^[1-9][0-9]{0,15}$/.test(tid)) return { items: [], broken: true };\n  const p = isObj(r.profile) ? r.profile : {};\n  const v = (x) => { const s = str(x).trim().slice(0, 256); return s === '' ? null : s; };\n  const lang = ['ru', 'uz', 'en'].includes(str(p.lang)) ? str(p.lang) : null;\n  const body = {\n    telegram_id: tid,\n    first_name: v(inputs.firstName), last_name: v(inputs.lastName),\n    profile_first_name: v(p.first), profile_last_name: v(p.last),\n    position: v(p.position), company: v(p.company), city: v(p.city),\n    profile_completed_at: v(r.now) || new Date().toISOString(),\n    lang,\n  };\n  return { items: [{ api: 'profile-upsert', body }], broken: false };\n};",
+                  "packageJson": "{}"
+                }
+              },
+              "type": "CODE",
               "valid": true
             },
             "settings": {
@@ -821,30 +843,33 @@
                 }
               },
               "input": {
+                "draftFlag": "{{variables['id_texts_draft']}}",
                 "eventRows": "{{step_2['output']}}",
                 "miniappUrl": "{{variables['MINIAPP_URL']}}",
                 "parsed": "{{step_3['output']}}",
                 "sourceCode": null,
                 "texts": {
+                  "age.no": "{{$t['age.no']}}",
+                  "age.text": "{{$t['age.text']}}",
+                  "age.yes": "{{$t['age.yes']}}",
                   "common.btn.no": "{{$t['common.btn.no']}}",
                   "common.btn.yes": "{{$t['common.btn.yes']}}",
                   "event.card.btn_calendar": "{{$t['event.card.btn_calendar']}}",
                   "event.card.deadline_short": "{{$t['event.card.deadline_short']}}",
+                  "id.qa_banner": "{{$t['id.qa_banner']}}",
+                  "mailing.events.no": "{{$t['mailing.events.no']}}",
+                  "mailing.events.text": "{{$t['mailing.events.text']}}",
+                  "mailing.events.yes": "{{$t['mailing.events.yes']}}",
                   "onb.ask_city": "{{$t['onb.ask_city']}}",
                   "onb.ask_city_input": "{{$t['onb.ask_city_input']}}",
                   "onb.ask_name": "{{$t['onb.ask_name']}}",
                   "onb.ask_work": "{{$t['onb.ask_work']}}",
-                  "onb.btn.agree": "{{$t['onb.btn.agree']}}",
                   "onb.btn.all_good": "{{$t['onb.btn.all_good']}}",
                   "onb.btn.continue": "{{$t['onb.btn.continue']}}",
-                  "onb.btn.details": "{{$t['onb.btn.details']}}",
                   "onb.btn.fix": "{{$t['onb.btn.fix']}}",
                   "onb.btn.fix_name": "{{$t['onb.btn.fix_name']}}",
                   "onb.btn.itsme": "{{$t['onb.btn.itsme']}}",
-                  "onb.btn.understood": "{{$t['onb.btn.understood']}}",
                   "onb.btn.write_name": "{{$t['onb.btn.write_name']}}",
-                  "onb.consent": "{{$t['onb.consent']}}",
-                  "onb.details": "{{$t['onb.details']}}",
                   "onb.name_ok": "{{$t['onb.name_ok']}}",
                   "onb.review": "{{$t['onb.review']}}",
                   "onb.suspect": "{{$t['onb.suspect']}}",
@@ -852,12 +877,6 @@
                   "profile.err": "{{$t['profile.err']}}",
                   "profile.saved": "{{$t['profile.saved']}}",
                   "profile.saved.header": "{{$t['profile.saved.header']}}",
-                  "reg.consent_marketing.ask": "{{$t['reg.consent_marketing.ask']}}",
-                  "reg.consent_marketing.btn_no": "{{$t['reg.consent_marketing.btn_no']}}",
-                  "reg.consent_marketing.btn_yes": "{{$t['reg.consent_marketing.btn_yes']}}",
-                  "reg.consent_pdn.btn_no": "{{$t['reg.consent_pdn.btn_no']}}",
-                  "reg.consent_pdn.declined": "{{$t['reg.consent_pdn.declined']}}",
-                  "reg.consent_pdn.declined_no_link": "{{$t['reg.consent_pdn.declined_no_link']}}",
                   "reg.done": "{{$t['reg.done']}}",
                   "reg.done.header": "{{$t['reg.done.header']}}",
                   "ticket.btn.open": "{{$t['ticket.btn.open']}}",
@@ -867,7 +886,7 @@
                 }
               },
               "sourceCode": {
-                "code": "export const code = async (inputs) => {\n  // W50 / PAR-8 / ADR-0032 / ADR-0034 / ADR-0043 / ADR-0046 / W133 / ADR-0056:\n  // онбординг C. Ответ на касание — КОРОТКОЕ сообщение с одним вопросом.\n  // ADR-0056: факты события показываются один раз, в первой карточке\n  // (reg-start/step_9, menu/step_4); здесь они не повторяются. Пишет только в\n  // свой вывод: таблицы трогают шаги веток, отправку делает send-шаг ветки.\n  // writeKind finish_lite (повторное касание) — тем же кодом, ветка не пишет\n  // users (профиль уже есть, пустым не затираем). writeKind finish_no_event\n  // (ADR-0034: голый /start без события) — профиль пишется, регистрации нет.\n  // ADR-0043: отдельного экрана согласия и «Всё верно?» нет; ob:agree пишет\n  // согласие и сразу спрашивает работу; чистое имя принимается молча,\n  // подозрительное — ручной ввод. ADR-0046: город спрашивается да/нет.\n  // W76: в билете повторного касания — «Добавить в календарь». W114:\n  // ob:lang:* кладёт язык в draft.profile.lang.\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  const t = (key, vars) => {\n    let s = String(texts[key] === undefined || texts[key] === null ? key : texts[key]);\n    if (vars) Object.keys(vars).forEach((k) => { s = s.split('{' + k + '}').join(String(vars[k])); });\n    return s;\n  };\n  const esc = (v) => String(v === undefined || v === null ? '' : v)\n    .replace(/\\\\/g, '\\\\\\\\')\n    .replace(/([_*\\[\\]()~`>#+\\-=|{}.!])/g, '\\\\$1');\n  const q = (s) => esc(s);\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const arr = (src) => Array.isArray(src) ? src : (src && Array.isArray(src.records) ? src.records : []);\n  const flat = (rec) => {\n    const out = {};\n    const cells = (rec && rec.cells) || {};\n    Object.keys(cells).forEach((fid) => {\n      const c = cells[fid];\n      if (c && typeof c === 'object' && typeof c.fieldName === 'string') out[c.fieldName] = str(c.value);\n    });\n    return out;\n  };\n  const parseIso = (s) => Date.parse(/[Zz]$/.test(s) || /[+-][0-9]{2}:?[0-9]{2}$/.test(s) ? s : s + 'Z');\n  const ev = arr(inputs.eventRows).map(flat)[0] || {};\n  const online = str(ev.format) === 'online';\n  const p = (inputs.parsed && typeof inputs.parsed === 'object') ? inputs.parsed : {};\n  const action = str(p.action);\n  const prof = (p.profile && typeof p.profile === 'object') ? p.profile : {};\n  const text = str(p.text);\n  const btn = (label, cb) => ({ text: label, callback_data: cb });\n  const kb = (rows) => ({ inline_keyboard: rows });\n  const fullName = (str(p.firstName).trim() + ' ' + str(p.lastName).trim()).trim();\n  let writeKind = 'card';\n  let cardText = '';\n  let replyMarkup = {};\n  let nextStep = '';\n  let profile = Object.assign({}, prof);\n  let saveConsent = false;\n  let lang = '';\n  let ticketText = '';\n  let ticketReplyMarkup = {};\n  let draftJson = '';\n  const now = str(p.now) || new Date().toISOString();\n  const eventId = str(p.eventId);\n  const miniappUrl = str(inputs.miniappUrl);\n  const miniappBase = miniappUrl.endsWith('/') ? miniappUrl.slice(0, -1) : miniappUrl;\n  const draftOf = (step, pr) => JSON.stringify({ eventId: eventId, utm: str(p.utm), profile: pr || {}, step: step });\n  const utcStamp = (iso) => {\n    const s = str(iso);\n    if (!s) return '';\n    const ms = parseIso(s);\n    return isFinite(ms) ? new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\\.\\d{3}/, '') : '';\n  };\n  const calUrl = (() => {\n    const start = utcStamp(ev.starts_at);\n    if (!start) return '';\n    let end = utcStamp(ev.ends_at);\n    if (!end) {\n      const ms = parseIso(str(ev.starts_at));\n      end = isFinite(ms) ? new Date(ms + 3600000).toISOString().replace(/[-:]/g, '').replace(/\\.\\d{3}/, '') : '';\n    }\n    if (!start || !end) return '';\n    const params = ['action=TEMPLATE', 'text=' + encodeURIComponent(str(ev.title)), 'dates=' + start + '/' + end];\n    if (str(ev.address)) params.push('location=' + encodeURIComponent(str(ev.address)));\n    return 'https://calendar.google.com/calendar/render?' + params.join('&');\n  })();\n  const ticketRows = (withCalendar) => {\n    const rows = [[{ text: t('ticket.btn.open'), web_app: { url: miniappBase + '/#/ticket?event_id=' + eventId } }]];\n    if (withCalendar && calUrl) rows.push([{ text: t('event.card.btn_calendar'), url: calUrl }]);\n    return rows;\n  };\n  if (action === 'set_lang') {\n    writeKind = 'card';\n    lang = str(p.lang);\n    profile = Object.assign({}, prof, { lang: lang });\n    cardText = q(t('onb.why') + '\\n\\n' + t('onb.consent'));\n    replyMarkup = kb([[btn(t('onb.btn.agree'), 'ob:agree'), btn(t('onb.btn.details'), 'ob:details')]]);\n    nextStep = 'ob_consent';\n  } else if (action === 'show_details') {\n    cardText = q(t('onb.details'));\n    replyMarkup = kb([[btn(t('onb.btn.understood'), 'ob:understood'), btn(t('reg.consent_pdn.btn_no'), 'ob:decline')]]);\n    nextStep = 'ob_details';\n  } else if (action === 'consent_namecheck') {\n    writeKind = 'consent';\n    saveConsent = true;\n    const chk = (p.check && typeof p.check === 'object') ? p.check : { suspicious: true };\n    if (chk.suspicious) {\n      cardText = q(t('onb.suspect', { name: fullName || '?' }));\n      replyMarkup = kb([[btn(t('onb.btn.write_name'), 'ob:fixname')]]);\n      nextStep = 'ob_name';\n    } else {\n      profile = Object.assign({}, prof, { first: str(p.firstName).trim(), last: str(p.lastName).trim() });\n      cardText = q(t('onb.ask_work'));\n      replyMarkup = {};\n      nextStep = 'ob_await_work';\n    }\n  } else if (action === 'show_ask_name') {\n    cardText = q(t('onb.ask_name'));\n    replyMarkup = {};\n    nextStep = 'ob_await_name';\n  } else if (action === 'text_name') {\n    const parts = text.split(/\\s+/).filter((w) => w.length >= 2);\n    if (parts.length >= 2 && text.length <= 80) {\n      profile = Object.assign({}, prof, { first: parts[0], last: parts.slice(1).join(' ') });\n      cardText = q(t('onb.ask_work'));\n      replyMarkup = {};\n      nextStep = 'ob_await_work';\n    } else {\n      cardText = q(t('profile.err') + '\\n' + t('onb.ask_name'));\n      replyMarkup = {};\n      nextStep = 'ob_await_name';\n    }\n  } else if (action === 'text_work') {\n    const ci = text.indexOf(',');\n    const position = (ci >= 0 ? text.slice(0, ci) : text).trim();\n    const company = (ci >= 0 ? text.slice(ci + 1) : '').trim();\n    if (position !== '' && text.length <= 200) {\n      profile = Object.assign({}, prof, { position: position, company: company });\n      cardText = q(t('onb.ask_city'));\n      replyMarkup = kb([[btn(t('common.btn.yes'), 'ob:city:yes'), btn(t('common.btn.no'), 'ob:city:no')]]);\n      nextStep = 'ob_city';\n    } else {\n      cardText = q(t('profile.err') + '\\n' + t('onb.ask_work'));\n      replyMarkup = {};\n      nextStep = 'ob_await_work';\n    }\n  } else if (action === 'show_ask_city') {\n    cardText = q(t('onb.ask_city_input'));\n    replyMarkup = {};\n    nextStep = 'ob_await_city';\n  } else if (action === 'finish' || action === 'finish_lite') {\n    const noEvent = action === 'finish' && eventId === '';\n    writeKind = action === 'finish_lite' ? 'finish_lite' : (noEvent ? 'finish_no_event' : 'finish');\n    profile = Object.assign({}, prof);\n    if (str(p.city) !== '') profile.city = str(p.city);\n    if (action === 'finish_lite') {\n      cardText = '*' + esc(t('reg.done.header')) + '*';\n      replyMarkup = {};\n      nextStep = '';\n      ticketText = [esc(t('ticket.header')), esc(t(online ? 'ticket.hint_online' : 'ticket.hint'))].join('\\n\\n');\n      ticketReplyMarkup = { inline_keyboard: ticketRows(true) };\n    } else if (noEvent) {\n      cardText = '*' + esc(t('profile.saved.header')) + '*\\n\\n' + esc(t('profile.saved')) + '\\n' + esc(t('reg.consent_marketing.ask'));\n      replyMarkup = kb([[{ text: t('reg.consent_marketing.btn_yes'), callback_data: 'reg:mkt:yes' }, { text: t('reg.consent_marketing.btn_no'), callback_data: 'reg:mkt:no' }]]);\n      nextStep = 'await_marketing';\n    } else {\n      cardText = '*' + esc(t('reg.done.header')) + '*\\n\\n' + esc(t('reg.consent_marketing.ask'));\n      replyMarkup = kb([[{ text: t('reg.consent_marketing.btn_yes'), callback_data: 'reg:mkt:yes' }, { text: t('reg.consent_marketing.btn_no'), callback_data: 'reg:mkt:no' }]]);\n      nextStep = 'await_marketing';\n    }\n  } else if (action === 'declined') {\n    writeKind = 'declined';\n    cardText = q(eventId === '' ? t('reg.consent_pdn.declined_no_link') : t('reg.consent_pdn.declined'));\n    replyMarkup = {};\n    nextStep = '';\n  } else {\n    return { writeKind: 'ignore' };\n  }\n  draftJson = draftOf(nextStep, profile);\n  return { writeKind: writeKind, cardText: cardText, replyMarkup: replyMarkup, nextStep: nextStep, draftJson: draftJson, profile: profile, saveConsent: saveConsent, lang: lang, eventId: eventId, utm: str(p.utm), now: now, ticketText: ticketText, ticketReplyMarkup: ticketReplyMarkup };\n};\n",
+                "code": "export const code = async (inputs) => {\n  // W50 / PAR-8 / ADR-0032 / ADR-0034 / ADR-0043 / ADR-0046 / W133 / ADR-0056:\n  // онбординг C. Ответ на касание — КОРОТКОЕ сообщение с одним вопросом.\n  // ADR-0056: факты события показываются один раз, в первой карточке\n  // (reg-start/step_9, menu/step_4); здесь они не повторяются. Пишет только в\n  // свой вывод: таблицы трогают шаги веток, отправку делает send-шаг ветки.\n  // writeKind finish_lite (повторное касание) — тем же кодом, ветка не пишет\n  // users (профиль уже есть, пустым не затираем). writeKind finish_no_event\n  // (ADR-0034: голый /start без события) — профиль пишется, регистрации нет.\n  // W148 (ADR-0060 §2): согласия пишет reg-consent-pdn в ID; ob:agree на\n  // ob_continue ничего не пишет и сразу спрашивает работу; чистое имя принимается молча,\n  // подозрительное — ручной ввод. ADR-0046: город спрашивается да/нет.\n  // W76: в билете повторного касания — «Добавить в календарь». W114:\n  // ob:lang:* кладёт язык в draft.profile.lang.\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  const t = (key, vars) => {\n    let s = String(texts[key] === undefined || texts[key] === null ? key : texts[key]);\n    if (vars) Object.keys(vars).forEach((k) => { s = s.split('{' + k + '}').join(String(vars[k])); });\n    return s;\n  };\n  const esc = (v) => String(v === undefined || v === null ? '' : v)\n    .replace(/\\\\/g, '\\\\\\\\')\n    .replace(/([_*\\[\\]()~`>#+\\-=|{}.!])/g, '\\\\$1');\n  const q = (s) => esc(s);\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const arr = (src) => Array.isArray(src) ? src : (src && Array.isArray(src.records) ? src.records : []);\n  const flat = (rec) => {\n    const out = {};\n    const cells = (rec && rec.cells) || {};\n    Object.keys(cells).forEach((fid) => {\n      const c = cells[fid];\n      if (c && typeof c === 'object' && typeof c.fieldName === 'string') out[c.fieldName] = str(c.value);\n    });\n    return out;\n  };\n  const parseIso = (s) => Date.parse(/[Zz]$/.test(s) || /[+-][0-9]{2}:?[0-9]{2}$/.test(s) ? s : s + 'Z');\n  const ev = arr(inputs.eventRows).map(flat)[0] || {};\n  const online = str(ev.format) === 'online';\n  const p = (inputs.parsed && typeof inputs.parsed === 'object') ? inputs.parsed : {};\n  const action = str(p.action);\n  const prof = (p.profile && typeof p.profile === 'object') ? p.profile : {};\n  const text = str(p.text);\n  const btn = (label, cb) => ({ text: label, callback_data: cb });\n  const kb = (rows) => ({ inline_keyboard: rows });\n  const fullName = (str(p.firstName).trim() + ' ' + str(p.lastName).trim()).trim();\n  let writeKind = 'card';\n  let cardText = '';\n  let replyMarkup = {};\n  let nextStep = '';\n  let profile = Object.assign({}, prof);\n  let saveConsent = false;\n  let lang = '';\n  let ticketText = '';\n  let ticketReplyMarkup = {};\n  let draftJson = '';\n  let mailingText = '';\n  let mailingBanner = '';\n  let mailingMarkup = {};\n  const now = str(p.now) || new Date().toISOString();\n  const eventId = str(p.eventId);\n  const miniappUrl = str(inputs.miniappUrl);\n  const miniappBase = miniappUrl.endsWith('/') ? miniappUrl.slice(0, -1) : miniappUrl;\n  const draftOf = (step, pr) => JSON.stringify({ eventId: eventId, utm: str(p.utm), profile: pr || {}, step: step });\n  const utcStamp = (iso) => {\n    const s = str(iso);\n    if (!s) return '';\n    const ms = parseIso(s);\n    return isFinite(ms) ? new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\\.\\d{3}/, '') : '';\n  };\n  const calUrl = (() => {\n    const start = utcStamp(ev.starts_at);\n    if (!start) return '';\n    let end = utcStamp(ev.ends_at);\n    if (!end) {\n      const ms = parseIso(str(ev.starts_at));\n      end = isFinite(ms) ? new Date(ms + 3600000).toISOString().replace(/[-:]/g, '').replace(/\\.\\d{3}/, '') : '';\n    }\n    if (!start || !end) return '';\n    const params = ['action=TEMPLATE', 'text=' + encodeURIComponent(str(ev.title)), 'dates=' + start + '/' + end];\n    if (str(ev.address)) params.push('location=' + encodeURIComponent(str(ev.address)));\n    return 'https://calendar.google.com/calendar/render?' + params.join('&');\n  })();\n  const ticketRows = (withCalendar) => {\n    const rows = [[{ text: t('ticket.btn.open'), web_app: { url: miniappBase + '/#/ticket?event_id=' + eventId } }]];\n    if (withCalendar && calUrl) rows.push([{ text: t('event.card.btn_calendar'), url: calUrl }]);\n    return rows;\n  };\n  if (action === 'set_lang') {\n    writeKind = 'card';\n    lang = str(p.lang);\n    profile = Object.assign({}, prof, { lang: lang });\n    // W148: после языка — та же карточка, что у reg-start/menu без языка:\n    // «Дальше» (профиль в ID есть, согласия в силе) или «Мне 18 лет».\n    if (p.consented === true) {\n      cardText = q(t('onb.why'));\n      replyMarkup = kb([[btn(t('onb.btn.continue'), 'ob:agree')]]);\n      nextStep = 'ob_continue';\n    } else {\n      cardText = q(t('onb.why') + '\\n\\n' + t('age.text'));\n      replyMarkup = kb([[btn(t('age.yes'), 'ob:age:yes'), btn(t('age.no'), 'ob:age:no')]]);\n      nextStep = 'ob_age';\n    }\n  } else if (action === 'consent_namecheck') {\n    const chk = (p.check && typeof p.check === 'object') ? p.check : { suspicious: true };\n    if (chk.suspicious) {\n      cardText = q(t('onb.suspect', { name: fullName || '?' }));\n      replyMarkup = kb([[btn(t('onb.btn.write_name'), 'ob:fixname')]]);\n      nextStep = 'ob_name';\n    } else {\n      profile = Object.assign({}, prof, { first: str(p.firstName).trim(), last: str(p.lastName).trim() });\n      cardText = q(t('onb.ask_work'));\n      replyMarkup = {};\n      nextStep = 'ob_await_work';\n    }\n  } else if (action === 'show_ask_name') {\n    cardText = q(t('onb.ask_name'));\n    replyMarkup = {};\n    nextStep = 'ob_await_name';\n  } else if (action === 'text_name') {\n    const parts = text.split(/\\s+/).filter((w) => w.length >= 2);\n    if (parts.length >= 2 && text.length <= 80) {\n      profile = Object.assign({}, prof, { first: parts[0], last: parts.slice(1).join(' ') });\n      cardText = q(t('onb.ask_work'));\n      replyMarkup = {};\n      nextStep = 'ob_await_work';\n    } else {\n      cardText = q(t('profile.err') + '\\n' + t('onb.ask_name'));\n      replyMarkup = {};\n      nextStep = 'ob_await_name';\n    }\n  } else if (action === 'text_work') {\n    const ci = text.indexOf(',');\n    const position = (ci >= 0 ? text.slice(0, ci) : text).trim();\n    const company = (ci >= 0 ? text.slice(ci + 1) : '').trim();\n    if (position !== '' && text.length <= 200) {\n      profile = Object.assign({}, prof, { position: position, company: company });\n      cardText = q(t('onb.ask_city'));\n      replyMarkup = kb([[btn(t('common.btn.yes'), 'ob:city:yes'), btn(t('common.btn.no'), 'ob:city:no')]]);\n      nextStep = 'ob_city';\n    } else {\n      cardText = q(t('profile.err') + '\\n' + t('onb.ask_work'));\n      replyMarkup = {};\n      nextStep = 'ob_await_work';\n    }\n  } else if (action === 'show_ask_city') {\n    cardText = q(t('onb.ask_city_input'));\n    replyMarkup = {};\n    nextStep = 'ob_await_city';\n  } else if (action === 'finish' || action === 'finish_lite') {\n    const noEvent = action === 'finish' && eventId === '';\n    writeKind = action === 'finish_lite' ? 'finish_lite' : (noEvent ? 'finish_no_event' : 'finish');\n    profile = Object.assign({}, prof);\n    if (str(p.city) !== '') profile.city = str(p.city);\n    if (action === 'finish_lite') {\n      cardText = '*' + esc(t('reg.done.header')) + '*';\n      replyMarkup = {};\n      nextStep = '';\n      ticketText = [esc(t('ticket.header')), esc(t(online ? 'ticket.hint_online' : 'ticket.hint'))].join('\\n\\n');\n      ticketReplyMarkup = { inline_keyboard: ticketRows(true) };\n    } else {\n      // W148 (ADR-0060 §2 п. 5): вопрос о рассылке — текст ID mailing.events.text\n      // отдельным сообщением (id-consent-card в ветке), его версия уходит в\n      // consent-set; здесь только подтверждение.\n      cardText = noEvent\n        ? '*' + esc(t('profile.saved.header')) + '*\\n\\n' + esc(t('profile.saved'))\n        : '*' + esc(t('reg.done.header')) + '*';\n      replyMarkup = {};\n      nextStep = 'await_marketing';\n      mailingText = t('mailing.events.text');\n      mailingBanner = str(inputs.draftFlag) === 'true' ? t('id.qa_banner') : '';\n      mailingMarkup = kb([[{ text: t('mailing.events.yes'), callback_data: 'reg:mkt:yes' }, { text: t('mailing.events.no'), callback_data: 'reg:mkt:no' }]]);\n    }\n  } else {\n    return { writeKind: 'ignore' };\n  }\n  draftJson = draftOf(nextStep, profile);\n  return { writeKind: writeKind, cardText: cardText, replyMarkup: replyMarkup, nextStep: nextStep, draftJson: draftJson, profile: profile, saveConsent: saveConsent, lang: lang, eventId: eventId, utm: str(p.utm), now: now, ticketText: ticketText, ticketReplyMarkup: ticketReplyMarkup, mailingText: mailingText, mailingBanner: mailingBanner, mailingMarkup: mailingMarkup };\n};",
                 "packageJson": "{}"
               }
             },
@@ -939,7 +958,7 @@
             "telegramId": "{{trigger['output'].data.telegramId}}"
           },
           "sourceCode": {
-            "code": "export const code = async (inputs) => {\n  // W50 / PAR-8 / ADR-0032 / ADR-0043 / ADR-0046 / W133 / ADR-0056: онбординг C —\n  // разбор входа и маршрутизация. Чистая функция: тексты не нужны, только\n  // ветвление и эвристика имени. ADR-0056: карточка не редактируется, поэтому\n  // cardMessageId больше не читается и не кладётся в draft.\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const cb = str(inputs.callbackData);\n  const text = str(inputs.messageText).trim();\n  let draft = {};\n  try { draft = JSON.parse(str(inputs.sessionDraft) || '{}'); } catch (e) { draft = {}; }\n  const step = str(draft.step);\n  const eventId = str(draft.eventId);\n  const utm = str(draft.utm);\n  const telegramId = str(inputs.telegramId);\n  const profile = (draft.profile && typeof draft.profile === 'object') ? draft.profile : {};\n  // Эвристика «подозрительное имя» (ADR-0032 п.4): только роутинг, не запрет.\n  // Порядок проверок — из ADR: короткое → цифра → эмодзи → мусор → длинное.\n  const nameCheck = (first, last) => {\n    const fn = str(first).trim(), ln = str(last).trim();\n    if (fn.length < 2 || ln.length < 2) return { suspicious: true, reason: 'too_short' };\n    const both = fn + ' ' + ln;\n    if (/[0-9]/.test(both)) return { suspicious: true, reason: 'has_digit' };\n    if (/\\p{Extended_Pictographic}/u.test(both)) return { suspicious: true, reason: 'has_emoji' };\n    if (/[^\\p{L}\\s\\-'’‘ʼʻ`]/u.test(both)) return { suspicious: true, reason: 'bad_chars' };\n    if (both.length > 40) return { suspicious: true, reason: 'too_long' };\n    return { suspicious: false, reason: '' };\n  };\n  const starts = (s, p) => s.indexOf(p) === 0;\n  const out = (action, extra) => Object.assign({\n    action: action, eventId: eventId,\n    // W102: tables-find-records fail-closed на пустом eq — фильтр step_2\n    // читает eventIdOrNone; при онбординге без события (draft.eventId: '')\n    // шаг не падает, а честно не находит событие (ветка finish_no_event).\n    eventIdOrNone: eventId !== '' ? eventId : '__none__',\n    utm: utm,\n    firstName: str(inputs.firstName), lastName: str(inputs.lastName),\n    profile: profile, text: text,\n    check: nameCheck(inputs.firstName, inputs.lastName),\n    regId: eventId !== '' && telegramId !== '' ? eventId + '-' + telegramId : '',\n    now: new Date().toISOString()\n  }, extra || {});\n  if (starts(cb, 'ob:')) {\n    const sub = cb.slice(3);\n    // W114: выбор языка на первой карточке онбординга (шаг ob_lang). Значение\n    // сужаем до ru|uz|en: оно станет локалью этого же прогона (tg-router по\n    // колбэку) и записью users.lang; чужое не пишем и не роняем `$t`.\n    if (starts(sub, 'lang:') && step === 'ob_lang') {\n      const code = sub.slice('lang:'.length).trim().toLowerCase();\n      if (code === 'ru' || code === 'uz' || code === 'en') return out('set_lang', { lang: code });\n      return out('ignore');\n    }\n    // ADR-0043: входная карточка (reg-start/step_9, menu/step_4) несёт сразу\n    // и «зачем данные», и текст согласия; её кнопка — ob:agree.\n    if (sub === 'agree' && step === 'ob_consent') return out('consent_namecheck');\n    if (sub === 'details' && step === 'ob_consent') return out('show_details');\n    if (sub === 'understood' && step === 'ob_details') return out('consent_namecheck');\n    // Ревью W50 круг 1: decline тоже привязываем к шагам (consent/details),\n    // иначе сессионно-пустой ob:decline чистит чужую сессию и шлёт отказ.\n    if (sub === 'decline' && (step === 'ob_consent' || step === 'ob_details')) return out('declined');\n    // Ручной ввод имени приходит с карточки подозрительного имени\n    // (onb.suspect): кнопкой ob:fixname (шаг ob_name → show_ask_name) или\n    // сразу текстом (W133: текст на ob_name — тоже text_name, кнопка\n    // необязательна).\n    if (sub === 'fixname' && step === 'ob_name') return out('show_ask_name');\n    if (starts(sub, 'city:') && step === 'ob_city') {\n      const city = sub.slice(5);\n      // ADR-0046: город — последнее поле; спрашиваем «Вы из Ташкента?».\n      // «Да» — сразу finish с городом, «Нет» — свободный ввод\n      // (show_ask_city → ob_await_city). W120: алиасы старых колбэков\n      // (Tashkent/Almaty/write) сняты — прочее значение уходит в `ignore`.\n      if (city === 'yes') return out('finish', { city: 'Ташкент' });\n      if (city === 'no') return out('show_ask_city');\n    }\n    if (sub === 'register' && step === 'ob_register') return out('finish_lite');\n    return out('ignore');\n  }\n  if (text !== '') {\n    // W133: имя пишут и сразу текстом, не нажимая «Написать имя»\n    // (шаг ob_name) — принимаем так же, как с ob_await_name.\n    if (step === 'ob_await_name' || step === 'ob_name') return out('text_name');\n    if (step === 'ob_await_work') return out('text_work');\n    // ADR-0043/ADR-0046: город текстом — тоже сразу finish.\n    if (step === 'ob_await_city') return out('finish', { city: text });\n  }\n  return out('ignore');\n};\n",
+            "code": "export const code = async (inputs) => {\n  // W50 / PAR-8 / ADR-0032 / ADR-0043 / ADR-0046 / W133 / ADR-0056: онбординг C —\n  // разбор входа и маршрутизация. Чистая функция: тексты не нужны, только\n  // ветвление и эвристика имени. ADR-0056: карточка не редактируется, поэтому\n  // cardMessageId больше не читается и не кладётся в draft.\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const cb = str(inputs.callbackData);\n  const text = str(inputs.messageText).trim();\n  let draft = {};\n  try { draft = JSON.parse(str(inputs.sessionDraft) || '{}'); } catch (e) { draft = {}; }\n  const step = str(draft.step);\n  const eventId = str(draft.eventId);\n  const utm = str(draft.utm);\n  const telegramId = str(inputs.telegramId);\n  const profile = (draft.profile && typeof draft.profile === 'object') ? draft.profile : {};\n  // Эвристика «подозрительное имя» (ADR-0032 п.4): только роутинг, не запрет.\n  // Порядок проверок — из ADR: короткое → цифра → эмодзи → мусор → длинное.\n  const nameCheck = (first, last) => {\n    const fn = str(first).trim(), ln = str(last).trim();\n    if (fn.length < 2 || ln.length < 2) return { suspicious: true, reason: 'too_short' };\n    const both = fn + ' ' + ln;\n    if (/[0-9]/.test(both)) return { suspicious: true, reason: 'has_digit' };\n    if (/\\p{Extended_Pictographic}/u.test(both)) return { suspicious: true, reason: 'has_emoji' };\n    if (/[^\\p{L}\\s\\-'’‘ʼʻ`]/u.test(both)) return { suspicious: true, reason: 'bad_chars' };\n    if (both.length > 40) return { suspicious: true, reason: 'too_long' };\n    return { suspicious: false, reason: '' };\n  };\n  const starts = (s, p) => s.indexOf(p) === 0;\n  const out = (action, extra) => Object.assign({\n    action: action, eventId: eventId,\n    // W102: tables-find-records fail-closed на пустом eq — фильтр step_2\n    // читает eventIdOrNone; при онбординге без события (draft.eventId: '')\n    // шаг не падает, а честно не находит событие (ветка finish_no_event).\n    eventIdOrNone: eventId !== '' ? eventId : '__none__',\n    utm: utm,\n    firstName: str(inputs.firstName), lastName: str(inputs.lastName),\n    profile: profile, text: text,\n    check: nameCheck(inputs.firstName, inputs.lastName),\n    regId: eventId !== '' && telegramId !== '' ? eventId + '-' + telegramId : '',\n    now: new Date().toISOString()\n  }, extra || {});\n  if (starts(cb, 'ob:')) {\n    const sub = cb.slice(3);\n    // W114: выбор языка на первой карточке онбординга (шаг ob_lang). Значение\n    // сужаем до ru|uz|en: оно станет локалью этого же прогона (tg-router по\n    // колбэку) и записью users.lang; чужое не пишем и не роняем `$t`.\n    if (starts(sub, 'lang:') && step === 'ob_lang') {\n      const code = sub.slice('lang:'.length).trim().toLowerCase();\n      // W148: consented — какую карточку показать после языка (reg-start/menu step_15/step_6).\n      if (code === 'ru' || code === 'uz' || code === 'en') return out('set_lang', { lang: code, consented: draft.consented === true });\n      return out('ignore');\n    }\n    // W148 (ADR-0060 §2): согласия спрашивает reg-consent-pdn текстами ID;\n    // сюда приходит «Дальше» (ob:agree) на шаге ob_continue — от входной\n    // карточки человека, профиль которого есть в ID, или сразу после согласия\n    // модуля. Ничего не пишет: дальше имя (эвристика) → работа → город.\n    // Старые ob_consent / ob:details / ob:decline сняты: их согласие не было\n    // согласием ID.\n    if (sub === 'agree' && step === 'ob_continue') return out('consent_namecheck');\n    // Ручной ввод имени приходит с карточки подозрительного имени\n    // (onb.suspect): кнопкой ob:fixname (шаг ob_name → show_ask_name) или\n    // сразу текстом (W133: текст на ob_name — тоже text_name, кнопка\n    // необязательна).\n    if (sub === 'fixname' && step === 'ob_name') return out('show_ask_name');\n    if (starts(sub, 'city:') && step === 'ob_city') {\n      const city = sub.slice(5);\n      // ADR-0046: город — последнее поле; спрашиваем «Вы из Ташкента?».\n      // «Да» — сразу finish с городом, «Нет» — свободный ввод\n      // (show_ask_city → ob_await_city). W120: алиасы старых колбэков\n      // (Tashkent/Almaty/write) сняты — прочее значение уходит в `ignore`.\n      if (city === 'yes') return out('finish', { city: 'Ташкент' });\n      if (city === 'no') return out('show_ask_city');\n    }\n    if (sub === 'register' && step === 'ob_register') return out('finish_lite');\n    return out('ignore');\n  }\n  if (text !== '') {\n    // W133: имя пишут и сразу текстом, не нажимая «Написать имя»\n    // (шаг ob_name) — принимаем так же, как с ob_await_name.\n    if (step === 'ob_await_name' || step === 'ob_name') return out('text_name');\n    if (step === 'ob_await_work') return out('text_work');\n    // ADR-0043/ADR-0046: город текстом — тоже сразу finish.\n    if (step === 'ob_await_city') return out('finish', { city: text });\n  }\n  return out('ignore');\n};",
             "packageJson": "{}"
           }
         },
@@ -957,6 +976,7 @@
           }
         },
         "input": {
+          "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
           "callback_query_id": "{{trigger['output'].data.callbackQueryId}}",
           "show_alert": false
         },

@@ -37,547 +37,66 @@
                   "logOutput": false,
                   "name": "step_8",
                   "nextAction": {
-                    "displayName": "read user profile",
+                    "displayName": "read bot language (bot_contacts)",
                     "logInput": false,
                     "logOutput": false,
-                    "name": "step_17",
+                    "name": "step_12",
                     "nextAction": {
-                      "displayName": "decide",
+                      "displayName": "profile-get (0 or 1)",
+                      "firstLoopAction": {
+                        "displayName": "call ID profile-get",
+                        "logInput": false,
+                        "logOutput": false,
+                        "name": "step_19",
+                        "settings": {
+                          "actionName": "callFlow",
+                          "errorHandlingOptions": {
+                            "continueOnFailure": {
+                              "value": false
+                            },
+                            "retryOnFailure": {
+                              "value": false
+                            }
+                          },
+                          "input": {
+                            "executionMode": "inline",
+                            "flow": {
+                              "exampleData": {
+                                "sampleData": {}
+                              },
+                              "externalId": "4RfJjWReJ5hqBWAZtpOOY"
+                            },
+                            "flowProps": {
+                              "payload": {
+                                "api": "{{step_17['output'].item.api}}",
+                                "body": "{{step_17['output'].item.body}}"
+                              }
+                            },
+                            "mode": "simple",
+                            "waitForResponse": true
+                          },
+                          "propertySettings": {},
+                          "qadamName": "@aiqadam/qadam-subflows",
+                          "qadamVersion": "0.4.17"
+                        },
+                        "type": "PIECE",
+                        "valid": true
+                      },
                       "logInput": false,
                       "logOutput": false,
-                      "name": "step_9",
+                      "name": "step_17",
                       "nextAction": {
-                        "children": [
-                          {
-                            "displayName": "create or reactivate registration",
+                        "displayName": "decide",
+                        "logInput": false,
+                        "logOutput": false,
+                        "name": "step_9",
+                        "nextAction": {
+                          "displayName": "profile-upsert (0 or 1)",
+                          "firstLoopAction": {
+                            "displayName": "call ID profile-upsert",
                             "logInput": false,
                             "logOutput": false,
-                            "name": "step_11",
-                            "nextAction": {
-                              "displayName": "save consents (skipped, W60 — profileDone уже несёт согласия)",
-                              "logInput": false,
-                              "logOutput": false,
-                              "name": "step_12",
-                              "nextAction": {
-                                "displayName": "respond (registered)",
-                                "name": "step_13",
-                                "settings": {
-                                  "actionName": "return_response",
-                                  "errorHandlingOptions": {
-                                    "continueOnFailure": {
-                                      "value": false
-                                    },
-                                    "retryOnFailure": {
-                                      "value": false
-                                    }
-                                  },
-                                  "input": {
-                                    "fields": {
-                                      "body": {
-                                        "error": "{{step_9['output'].error}}",
-                                        "eventId": "{{step_9['output'].eventId}}",
-                                        "mine": "{{step_9['output'].mine}}",
-                                        "ok": "{{step_9['output'].ok}}",
-                                        "outcome": "{{step_9['output'].outcome}}",
-                                        "reason": "{{step_9['output'].reason}}",
-                                        "text": "{{step_9['output'].text}}"
-                                      },
-                                      "headers": {},
-                                      "status": "{{step_9['output'].httpStatus}}"
-                                    },
-                                    "respond": "stop",
-                                    "responseType": "json"
-                                  },
-                                  "propertySettings": {},
-                                  "qadamName": "@aiqadam/qadam-webhook",
-                                  "qadamVersion": "0.1.35"
-                                },
-                                "type": "PIECE",
-                                "valid": true
-                              },
-                              "settings": {
-                                "actionName": "tables-upsert-records",
-                                "errorHandlingOptions": {
-                                  "continueOnFailure": {
-                                    "value": false
-                                  },
-                                  "retryOnFailure": {
-                                    "value": false
-                                  }
-                                },
-                                "input": {
-                                  "key_columns": [
-                                    "JtylZU291K7TuMn9c9F2t"
-                                  ],
-                                  "table_id": "xHhYjhwqKdONkrYJGcBsz",
-                                  "values": {
-                                    "values": [
-                                      {
-                                        "3t75byELQCZ1ejfTADsvp": "{{step_2['output'].now}}",
-                                        "FpWznk9Fgl8wUXXUKolRu": "{{step_9['output'].consentValue}}",
-                                        "JtylZU291K7TuMn9c9F2t": "{{step_2['output'].telegramId}}",
-                                        "KtdV8plfevjdnKlLko08q": "true",
-                                        "LeY6BeUOzWIyEtUFfKNbI": "{{step_2['output'].now}}"
-                                      }
-                                    ]
-                                  }
-                                },
-                                "propertySettings": {},
-                                "qadamName": "@aiqadam/qadam-tables",
-                                "qadamVersion": "0.5.1"
-                              },
-                              "skip": true,
-                              "type": "PIECE",
-                              "valid": true
-                            },
-                            "settings": {
-                              "actionName": "tables-upsert-records",
-                              "errorHandlingOptions": {
-                                "continueOnFailure": {
-                                  "value": false
-                                },
-                                "retryOnFailure": {
-                                  "value": false
-                                }
-                              },
-                              "input": {
-                                "key_columns": [
-                                  "qQPYl9c0ew6n8w2CGYZII",
-                                  "mVfpZFCwAZskWXNT7iCuI"
-                                ],
-                                "table_id": "SM8tMxfQuQCHRDdAiNJyQ",
-                                "values": {
-                                  "values": [
-                                    {
-                                      "BGTxyxBZqagpqUB3UqXta": "{{step_9['output'].regId}}",
-                                      "RZYFhQBQbSfNzIVEvmYgd": "{{step_2['output'].now}}",
-                                      "TZyqC63UAWrPbzxuf2q4w": "registered",
-                                      "__clear": [
-                                        "OlFAWgVQmrqhqxlraOPOZ"
-                                      ],
-                                      "mVfpZFCwAZskWXNT7iCuI": "{{step_2['output'].telegramId}}",
-                                      "qQPYl9c0ew6n8w2CGYZII": "{{step_9['output'].eventId}}"
-                                    }
-                                  ]
-                                }
-                              },
-                              "propertySettings": {},
-                              "qadamName": "@aiqadam/qadam-tables",
-                              "qadamVersion": "0.5.1"
-                            },
-                            "type": "PIECE",
-                            "valid": true
-                          },
-                          {
-                            "displayName": "cancel registration",
-                            "logInput": false,
-                            "logOutput": false,
-                            "name": "step_14",
-                            "nextAction": {
-                              "displayName": "respond (cancelled)",
-                              "name": "step_15",
-                              "settings": {
-                                "actionName": "return_response",
-                                "errorHandlingOptions": {
-                                  "continueOnFailure": {
-                                    "value": false
-                                  },
-                                  "retryOnFailure": {
-                                    "value": false
-                                  }
-                                },
-                                "input": {
-                                  "fields": {
-                                    "body": {
-                                      "error": "{{step_9['output'].error}}",
-                                      "eventId": "{{step_9['output'].eventId}}",
-                                      "mine": "{{step_9['output'].mine}}",
-                                      "ok": "{{step_9['output'].ok}}",
-                                      "outcome": "{{step_9['output'].outcome}}",
-                                      "reason": "{{step_9['output'].reason}}",
-                                      "text": "{{step_9['output'].text}}"
-                                    },
-                                    "headers": {},
-                                    "status": "{{step_9['output'].httpStatus}}"
-                                  },
-                                  "respond": "stop",
-                                  "responseType": "json"
-                                },
-                                "propertySettings": {},
-                                "qadamName": "@aiqadam/qadam-webhook",
-                                "qadamVersion": "0.1.35"
-                              },
-                              "type": "PIECE",
-                              "valid": true
-                            },
-                            "settings": {
-                              "actionName": "tables-upsert-records",
-                              "errorHandlingOptions": {
-                                "continueOnFailure": {
-                                  "value": false
-                                },
-                                "retryOnFailure": {
-                                  "value": false
-                                }
-                              },
-                              "input": {
-                                "key_columns": [
-                                  "qQPYl9c0ew6n8w2CGYZII",
-                                  "mVfpZFCwAZskWXNT7iCuI"
-                                ],
-                                "table_id": "SM8tMxfQuQCHRDdAiNJyQ",
-                                "values": {
-                                  "values": [
-                                    {
-                                      "OlFAWgVQmrqhqxlraOPOZ": "{{step_2['output'].now}}",
-                                      "TZyqC63UAWrPbzxuf2q4w": "cancelled",
-                                      "mVfpZFCwAZskWXNT7iCuI": "{{step_2['output'].telegramId}}",
-                                      "qQPYl9c0ew6n8w2CGYZII": "{{step_9['output'].eventId}}"
-                                    }
-                                  ]
-                                }
-                              },
-                              "propertySettings": {},
-                              "qadamName": "@aiqadam/qadam-tables",
-                              "qadamVersion": "0.5.1"
-                            },
-                            "type": "PIECE",
-                            "valid": true
-                          },
-                          {
-                            "displayName": "create registration (with profile)",
-                            "logInput": false,
-                            "logOutput": false,
-                            "name": "step_18",
-                            "nextAction": {
-                              "displayName": "save consents + profile",
-                              "logInput": false,
-                              "logOutput": false,
-                              "name": "step_19",
-                              "nextAction": {
-                                "displayName": "respond (registered with profile)",
-                                "logInput": false,
-                                "logOutput": false,
-                                "name": "step_20",
-                                "settings": {
-                                  "actionName": "return_response",
-                                  "errorHandlingOptions": {
-                                    "continueOnFailure": {
-                                      "value": false
-                                    },
-                                    "retryOnFailure": {
-                                      "value": false
-                                    }
-                                  },
-                                  "input": {
-                                    "fields": {
-                                      "body": {
-                                        "consentMarketing": "{{step_9['output'].consentMarketing}}",
-                                        "error": "{{step_9['output'].error}}",
-                                        "eventId": "{{step_9['output'].eventId}}",
-                                        "mine": "{{step_9['output'].mine}}",
-                                        "ok": "{{step_9['output'].ok}}",
-                                        "outcome": "{{step_9['output'].outcome}}",
-                                        "pdnDone": "{{step_9['output'].pdnDone}}",
-                                        "profile": "{{step_9['output'].profile}}",
-                                        "reason": "{{step_9['output'].reason}}",
-                                        "text": "{{step_9['output'].text}}"
-                                      },
-                                      "headers": {},
-                                      "status": "{{step_9['output'].httpStatus}}"
-                                    },
-                                    "respond": "stop",
-                                    "responseType": "json"
-                                  },
-                                  "propertySettings": {},
-                                  "qadamName": "@aiqadam/qadam-webhook",
-                                  "qadamVersion": "0.1.35"
-                                },
-                                "type": "PIECE",
-                                "valid": true
-                              },
-                              "settings": {
-                                "actionName": "tables-upsert-records",
-                                "errorHandlingOptions": {
-                                  "continueOnFailure": {
-                                    "value": false
-                                  },
-                                  "retryOnFailure": {
-                                    "value": false
-                                  }
-                                },
-                                "input": {
-                                  "key_columns": [
-                                    "JtylZU291K7TuMn9c9F2t"
-                                  ],
-                                  "table_id": "xHhYjhwqKdONkrYJGcBsz",
-                                  "values": {
-                                    "values": [
-                                      {
-                                        "3t75byELQCZ1ejfTADsvp": "{{step_2['output'].now}}",
-                                        "EAlXy4XsXGAeM7UrS0TIQ": "{{step_2['output'].now}}",
-                                        "FpWznk9Fgl8wUXXUKolRu": "{{step_9['output'].consentValue}}",
-                                        "JtylZU291K7TuMn9c9F2t": "{{step_2['output'].telegramId}}",
-                                        "KsKN4eTmjZN2IxrZxm5qZ": "{{step_9['output'].profile.last}}",
-                                        "KtdV8plfevjdnKlLko08q": "true",
-                                        "LeY6BeUOzWIyEtUFfKNbI": "{{step_2['output'].now}}",
-                                        "em7af2g9kyaNXC2tPNvXF": "{{step_9['output'].profile.first}}",
-                                        "p5TNNHUYCrHv3L6SWCRWb": "{{step_9['output'].profile.position}}",
-                                        "t89wutkSapoK3QKmZ0Vb8": "{{step_9['output'].profile.city}}",
-                                        "wz2jSqAxfldiP8b0YOokJ": "{{step_9['output'].profile.company}}"
-                                      }
-                                    ]
-                                  }
-                                },
-                                "propertySettings": {},
-                                "qadamName": "@aiqadam/qadam-tables",
-                                "qadamVersion": "0.5.1"
-                              },
-                              "type": "PIECE",
-                              "valid": true
-                            },
-                            "settings": {
-                              "actionName": "tables-upsert-records",
-                              "errorHandlingOptions": {
-                                "continueOnFailure": {
-                                  "value": false
-                                },
-                                "retryOnFailure": {
-                                  "value": false
-                                }
-                              },
-                              "input": {
-                                "key_columns": [
-                                  "qQPYl9c0ew6n8w2CGYZII",
-                                  "mVfpZFCwAZskWXNT7iCuI"
-                                ],
-                                "table_id": "SM8tMxfQuQCHRDdAiNJyQ",
-                                "values": {
-                                  "values": [
-                                    {
-                                      "BGTxyxBZqagpqUB3UqXta": "{{step_9['output'].regId}}",
-                                      "RZYFhQBQbSfNzIVEvmYgd": "{{step_2['output'].now}}",
-                                      "TZyqC63UAWrPbzxuf2q4w": "registered",
-                                      "__clear": [
-                                        "OlFAWgVQmrqhqxlraOPOZ"
-                                      ],
-                                      "mVfpZFCwAZskWXNT7iCuI": "{{step_2['output'].telegramId}}",
-                                      "qQPYl9c0ew6n8w2CGYZII": "{{step_9['output'].eventId}}"
-                                    }
-                                  ]
-                                }
-                              },
-                              "propertySettings": {},
-                              "qadamName": "@aiqadam/qadam-tables",
-                              "qadamVersion": "0.5.1"
-                            },
-                            "type": "PIECE",
-                            "valid": true
-                          },
-                          {
-                            "displayName": "respond (profile)",
-                            "logInput": false,
-                            "logOutput": false,
-                            "name": "step_21",
-                            "settings": {
-                              "actionName": "return_response",
-                              "errorHandlingOptions": {
-                                "continueOnFailure": {
-                                  "value": false
-                                },
-                                "retryOnFailure": {
-                                  "value": false
-                                }
-                              },
-                              "input": {
-                                "fields": {
-                                  "body": {
-                                    "consentMarketing": "{{step_9['output'].consentMarketing}}",
-                                    "error": "{{step_9['output'].error}}",
-                                    "eventId": "{{step_9['output'].eventId}}",
-                                    "lang": "{{step_9['output'].lang}}",
-                                    "mine": "{{step_9['output'].mine}}",
-                                    "ok": "{{step_9['output'].ok}}",
-                                    "outcome": "{{step_9['output'].outcome}}",
-                                    "pdnDone": "{{step_9['output'].pdnDone}}",
-                                    "profile": "{{step_9['output'].profile}}",
-                                    "reason": "{{step_9['output'].reason}}",
-                                    "text": "{{step_9['output'].text}}"
-                                  },
-                                  "headers": {},
-                                  "status": "{{step_9['output'].httpStatus}}"
-                                },
-                                "respond": "stop",
-                                "responseType": "json"
-                              },
-                              "propertySettings": {},
-                              "qadamName": "@aiqadam/qadam-webhook",
-                              "qadamVersion": "0.1.35"
-                            },
-                            "type": "PIECE",
-                            "valid": true
-                          },
-                          {
-                            "displayName": "save profile (tab)",
-                            "logInput": false,
-                            "logOutput": false,
-                            "name": "step_22",
-                            "nextAction": {
-                              "displayName": "respond (profile saved)",
-                              "logInput": false,
-                              "logOutput": false,
-                              "name": "step_23",
-                              "settings": {
-                                "actionName": "return_response",
-                                "errorHandlingOptions": {
-                                  "continueOnFailure": {
-                                    "value": false
-                                  },
-                                  "retryOnFailure": {
-                                    "value": false
-                                  }
-                                },
-                                "input": {
-                                  "fields": {
-                                    "body": {
-                                      "consentMarketing": "{{step_9['output'].consentMarketing}}",
-                                      "error": "{{step_9['output'].error}}",
-                                      "eventId": "{{step_9['output'].eventId}}",
-                                      "lang": "{{step_9['output'].lang}}",
-                                      "mine": "{{step_9['output'].mine}}",
-                                      "ok": "{{step_9['output'].ok}}",
-                                      "outcome": "{{step_9['output'].outcome}}",
-                                      "pdnDone": "{{step_9['output'].pdnDone}}",
-                                      "profile": "{{step_9['output'].profile}}",
-                                      "reason": "{{step_9['output'].reason}}",
-                                      "text": "{{step_9['output'].text}}"
-                                    },
-                                    "headers": {},
-                                    "status": "{{step_9['output'].httpStatus}}"
-                                  },
-                                  "respond": "stop",
-                                  "responseType": "json"
-                                },
-                                "propertySettings": {},
-                                "qadamName": "@aiqadam/qadam-webhook",
-                                "qadamVersion": "0.1.35"
-                              },
-                              "type": "PIECE",
-                              "valid": true
-                            },
-                            "settings": {
-                              "actionName": "tables-upsert-records",
-                              "errorHandlingOptions": {
-                                "continueOnFailure": {
-                                  "value": false
-                                },
-                                "retryOnFailure": {
-                                  "value": false
-                                }
-                              },
-                              "input": {
-                                "key_columns": [
-                                  "JtylZU291K7TuMn9c9F2t"
-                                ],
-                                "table_id": "xHhYjhwqKdONkrYJGcBsz",
-                                "values": {
-                                  "key_columns": [
-                                    "JtylZU291K7TuMn9c9F2t"
-                                  ],
-                                  "table_id": "xHhYjhwqKdONkrYJGcBsz",
-                                  "values": [
-                                    {
-                                      "3t75byELQCZ1ejfTADsvp": "{{step_9['output'].consentMarketingAt}}",
-                                      "EAlXy4XsXGAeM7UrS0TIQ": "{{step_9['output'].profileCompletedAt}}",
-                                      "FpWznk9Fgl8wUXXUKolRu": "{{step_9['output'].consentValue}}",
-                                      "JtylZU291K7TuMn9c9F2t": "{{step_2['output'].telegramId}}",
-                                      "KsKN4eTmjZN2IxrZxm5qZ": "{{step_9['output'].profile.last}}",
-                                      "em7af2g9kyaNXC2tPNvXF": "{{step_9['output'].profile.first}}",
-                                      "p5TNNHUYCrHv3L6SWCRWb": "{{step_9['output'].profile.position}}",
-                                      "t89wutkSapoK3QKmZ0Vb8": "{{step_9['output'].profile.city}}",
-                                      "wW12TT5X2kFgLryWbnnm5": "{{step_9['output'].lang}}",
-                                      "wz2jSqAxfldiP8b0YOokJ": "{{step_9['output'].profile.company}}"
-                                    }
-                                  ]
-                                }
-                              },
-                              "propertySettings": {},
-                              "qadamName": "@aiqadam/qadam-tables",
-                              "qadamVersion": "0.5.1"
-                            },
-                            "type": "PIECE",
-                            "valid": true
-                          },
-                          {
-                            "displayName": "del: fn-delete-person",
-                            "logInput": false,
-                            "name": "step_46",
-                            "nextAction": {
-                              "displayName": "del: outcome",
-                              "name": "step_47",
-                              "nextAction": {
-                                "displayName": "respond (delete account)",
-                                "name": "step_39",
-                                "settings": {
-                                  "actionName": "return_response",
-                                  "errorHandlingOptions": {
-                                    "continueOnFailure": {
-                                      "value": false
-                                    },
-                                    "retryOnFailure": {
-                                      "value": false
-                                    }
-                                  },
-                                  "input": {
-                                    "fields": {
-                                      "body": {
-                                        "error": "{{step_47['output'].error}}",
-                                        "eventId": "{{step_47['output'].eventId}}",
-                                        "ok": "{{step_47['output'].ok}}",
-                                        "outcome": "{{step_47['output'].outcome}}",
-                                        "reason": "{{step_47['output'].reason}}",
-                                        "text": "{{step_47['output'].text}}"
-                                      },
-                                      "headers": {},
-                                      "status": "{{step_47['output'].httpStatus}}"
-                                    },
-                                    "respond": "stop",
-                                    "responseType": "json"
-                                  },
-                                  "propertySettings": {},
-                                  "qadamName": "@aiqadam/qadam-webhook",
-                                  "qadamVersion": "0.1.37"
-                                },
-                                "type": "PIECE",
-                                "valid": true
-                              },
-                              "settings": {
-                                "errorHandlingOptions": {
-                                  "continueOnFailure": {
-                                    "value": false
-                                  },
-                                  "retryOnFailure": {
-                                    "value": false
-                                  }
-                                },
-                                "input": {
-                                  "deleted": "{{step_46['output'].data.deleted}}",
-                                  "done": "{{step_46['output'].data.done}}",
-                                  "eventId": "{{step_9['output'].eventId}}",
-                                  "httpStatus": "{{step_9['output'].httpStatus}}",
-                                  "outcome": "{{step_9['output'].outcome}}",
-                                  "reason": "{{step_46['output'].data.reason}}",
-                                  "textAuthor": "{{$t['profile.delete.author']}}",
-                                  "textDone": "{{step_9['output'].text}}"
-                                },
-                                "sourceCode": {
-                                  "code": "// reg-api del: outcome (ADR-0059 §4). Self-deletion answers ok only when fn-delete-person deleted\n// everything; an author of events gets 409 author_of_events and nothing is deleted. No PD here.\nexport const code = async (inputs) => {\n  const yes = (v) => v === true || v === 'true';\n  if (yes(inputs.done) && yes(inputs.deleted)) {\n    return { httpStatus: 200, ok: true, outcome: 'delete_account', error: '', reason: 'ok', text: String(inputs.textDone || ''), eventId: inputs.eventId || '' };\n  }\n  if (String(inputs.reason) === 'author_of_events' && !yes(inputs.deleted)) {\n    return { httpStatus: 409, ok: false, outcome: 'delete_account', error: 'author_of_events', reason: 'author_of_events', text: String(inputs.textAuthor || ''), eventId: inputs.eventId || '' };\n  }\n  throw new Error('delete_incomplete');\n};",
-                                  "packageJson": "{}"
-                                }
-                              },
-                              "type": "CODE",
-                              "valid": true
-                            },
+                            "name": "step_25",
                             "settings": {
                               "actionName": "callFlow",
                               "errorHandlingOptions": {
@@ -592,16 +111,14 @@
                                 "executionMode": "inline",
                                 "flow": {
                                   "exampleData": {
-                                    "sampleData": {
-                                      "telegramId": "9000000000000901"
-                                    }
+                                    "sampleData": {}
                                   },
-                                  "externalId": "fw93HfqLHPLC5gpllve1r"
+                                  "externalId": "4RfJjWReJ5hqBWAZtpOOY"
                                 },
                                 "flowProps": {
                                   "payload": {
-                                    "refuseIfAuthor": true,
-                                    "telegramId": "{{step_2['output'].telegramId}}"
+                                    "api": "{{step_24['output'].item.api}}",
+                                    "body": "{{step_24['output'].item.body}}"
                                   }
                                 },
                                 "mode": "simple",
@@ -614,13 +131,890 @@
                             "type": "PIECE",
                             "valid": true
                           },
-                          {
-                            "displayName": "respond (mine / отказы)",
+                          "logInput": false,
+                          "logOutput": false,
+                          "name": "step_24",
+                          "nextAction": {
+                            "displayName": "id gate (pre): mailing only after profile-upsert",
                             "logInput": false,
                             "logOutput": false,
-                            "name": "step_16",
+                            "name": "step_26",
+                            "nextAction": {
+                              "displayName": "consent-set mailing (0 or 1)",
+                              "firstLoopAction": {
+                                "displayName": "call ID consent-set",
+                                "logInput": false,
+                                "logOutput": false,
+                                "name": "step_28",
+                                "settings": {
+                                  "actionName": "callFlow",
+                                  "errorHandlingOptions": {
+                                    "continueOnFailure": {
+                                      "value": false
+                                    },
+                                    "retryOnFailure": {
+                                      "value": false
+                                    }
+                                  },
+                                  "input": {
+                                    "executionMode": "inline",
+                                    "flow": {
+                                      "exampleData": {
+                                        "sampleData": {}
+                                      },
+                                      "externalId": "4RfJjWReJ5hqBWAZtpOOY"
+                                    },
+                                    "flowProps": {
+                                      "payload": {
+                                        "api": "{{step_27['output'].item.api}}",
+                                        "body": "{{step_27['output'].item.body}}"
+                                      }
+                                    },
+                                    "mode": "simple",
+                                    "waitForResponse": true
+                                  },
+                                  "propertySettings": {},
+                                  "qadamName": "@aiqadam/qadam-subflows",
+                                  "qadamVersion": "0.4.17"
+                                },
+                                "type": "PIECE",
+                                "valid": true
+                              },
+                              "logInput": false,
+                              "logOutput": false,
+                              "name": "step_27",
+                              "nextAction": {
+                                "displayName": "id gate (final): answer after ID writes",
+                                "logInput": false,
+                                "logOutput": false,
+                                "name": "step_29",
+                                "nextAction": {
+                                  "children": [
+                                    {
+                                      "displayName": "create or reactivate registration",
+                                      "logInput": false,
+                                      "logOutput": false,
+                                      "name": "step_11",
+                                      "nextAction": {
+                                        "displayName": "respond (registered)",
+                                        "name": "step_13",
+                                        "settings": {
+                                          "actionName": "return_response",
+                                          "errorHandlingOptions": {
+                                            "continueOnFailure": {
+                                              "value": false
+                                            },
+                                            "retryOnFailure": {
+                                              "value": false
+                                            }
+                                          },
+                                          "input": {
+                                            "fields": {
+                                              "body": {
+                                                "error": "{{step_29['output'].error}}",
+                                                "eventId": "{{step_29['output'].eventId}}",
+                                                "mine": "{{step_29['output'].mine}}",
+                                                "ok": "{{step_29['output'].ok}}",
+                                                "outcome": "{{step_29['output'].outcome}}",
+                                                "reason": "{{step_29['output'].reason}}",
+                                                "text": "{{step_29['output'].text}}"
+                                              },
+                                              "headers": {},
+                                              "status": "{{step_29['output'].httpStatus}}"
+                                            },
+                                            "respond": "stop",
+                                            "responseType": "json"
+                                          },
+                                          "propertySettings": {},
+                                          "qadamName": "@aiqadam/qadam-webhook",
+                                          "qadamVersion": "0.1.35"
+                                        },
+                                        "type": "PIECE",
+                                        "valid": true
+                                      },
+                                      "settings": {
+                                        "actionName": "tables-upsert-records",
+                                        "errorHandlingOptions": {
+                                          "continueOnFailure": {
+                                            "value": false
+                                          },
+                                          "retryOnFailure": {
+                                            "value": false
+                                          }
+                                        },
+                                        "input": {
+                                          "key_columns": [
+                                            "qQPYl9c0ew6n8w2CGYZII",
+                                            "mVfpZFCwAZskWXNT7iCuI"
+                                          ],
+                                          "table_id": "SM8tMxfQuQCHRDdAiNJyQ",
+                                          "values": {
+                                            "values": [
+                                              {
+                                                "BGTxyxBZqagpqUB3UqXta": "{{step_29['output'].regId}}",
+                                                "RZYFhQBQbSfNzIVEvmYgd": "{{step_2['output'].now}}",
+                                                "TZyqC63UAWrPbzxuf2q4w": "registered",
+                                                "__clear": [
+                                                  "OlFAWgVQmrqhqxlraOPOZ"
+                                                ],
+                                                "mVfpZFCwAZskWXNT7iCuI": "{{step_2['output'].telegramId}}",
+                                                "qQPYl9c0ew6n8w2CGYZII": "{{step_29['output'].eventId}}"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "propertySettings": {},
+                                        "qadamName": "@aiqadam/qadam-tables",
+                                        "qadamVersion": "0.5.1"
+                                      },
+                                      "type": "PIECE",
+                                      "valid": true
+                                    },
+                                    {
+                                      "displayName": "cancel registration",
+                                      "logInput": false,
+                                      "logOutput": false,
+                                      "name": "step_14",
+                                      "nextAction": {
+                                        "displayName": "respond (cancelled)",
+                                        "name": "step_15",
+                                        "settings": {
+                                          "actionName": "return_response",
+                                          "errorHandlingOptions": {
+                                            "continueOnFailure": {
+                                              "value": false
+                                            },
+                                            "retryOnFailure": {
+                                              "value": false
+                                            }
+                                          },
+                                          "input": {
+                                            "fields": {
+                                              "body": {
+                                                "error": "{{step_29['output'].error}}",
+                                                "eventId": "{{step_29['output'].eventId}}",
+                                                "mine": "{{step_29['output'].mine}}",
+                                                "ok": "{{step_29['output'].ok}}",
+                                                "outcome": "{{step_29['output'].outcome}}",
+                                                "reason": "{{step_29['output'].reason}}",
+                                                "text": "{{step_29['output'].text}}"
+                                              },
+                                              "headers": {},
+                                              "status": "{{step_29['output'].httpStatus}}"
+                                            },
+                                            "respond": "stop",
+                                            "responseType": "json"
+                                          },
+                                          "propertySettings": {},
+                                          "qadamName": "@aiqadam/qadam-webhook",
+                                          "qadamVersion": "0.1.35"
+                                        },
+                                        "type": "PIECE",
+                                        "valid": true
+                                      },
+                                      "settings": {
+                                        "actionName": "tables-upsert-records",
+                                        "errorHandlingOptions": {
+                                          "continueOnFailure": {
+                                            "value": false
+                                          },
+                                          "retryOnFailure": {
+                                            "value": false
+                                          }
+                                        },
+                                        "input": {
+                                          "key_columns": [
+                                            "qQPYl9c0ew6n8w2CGYZII",
+                                            "mVfpZFCwAZskWXNT7iCuI"
+                                          ],
+                                          "table_id": "SM8tMxfQuQCHRDdAiNJyQ",
+                                          "values": {
+                                            "values": [
+                                              {
+                                                "OlFAWgVQmrqhqxlraOPOZ": "{{step_2['output'].now}}",
+                                                "TZyqC63UAWrPbzxuf2q4w": "cancelled",
+                                                "mVfpZFCwAZskWXNT7iCuI": "{{step_2['output'].telegramId}}",
+                                                "qQPYl9c0ew6n8w2CGYZII": "{{step_29['output'].eventId}}"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "propertySettings": {},
+                                        "qadamName": "@aiqadam/qadam-tables",
+                                        "qadamVersion": "0.5.1"
+                                      },
+                                      "type": "PIECE",
+                                      "valid": true
+                                    },
+                                    {
+                                      "displayName": "create registration (with profile)",
+                                      "logInput": false,
+                                      "logOutput": false,
+                                      "name": "step_18",
+                                      "nextAction": {
+                                        "displayName": "respond (registered with profile)",
+                                        "logInput": false,
+                                        "logOutput": false,
+                                        "name": "step_20",
+                                        "settings": {
+                                          "actionName": "return_response",
+                                          "errorHandlingOptions": {
+                                            "continueOnFailure": {
+                                              "value": false
+                                            },
+                                            "retryOnFailure": {
+                                              "value": false
+                                            }
+                                          },
+                                          "input": {
+                                            "fields": {
+                                              "body": {
+                                                "consentMarketing": "{{step_29['output'].consentMarketing}}",
+                                                "error": "{{step_29['output'].error}}",
+                                                "eventId": "{{step_29['output'].eventId}}",
+                                                "mine": "{{step_29['output'].mine}}",
+                                                "ok": "{{step_29['output'].ok}}",
+                                                "outcome": "{{step_29['output'].outcome}}",
+                                                "pdnDone": "{{step_29['output'].pdnDone}}",
+                                                "profile": "{{step_29['output'].profile}}",
+                                                "reason": "{{step_29['output'].reason}}",
+                                                "text": "{{step_29['output'].text}}"
+                                              },
+                                              "headers": {},
+                                              "status": "{{step_29['output'].httpStatus}}"
+                                            },
+                                            "respond": "stop",
+                                            "responseType": "json"
+                                          },
+                                          "propertySettings": {},
+                                          "qadamName": "@aiqadam/qadam-webhook",
+                                          "qadamVersion": "0.1.35"
+                                        },
+                                        "type": "PIECE",
+                                        "valid": true
+                                      },
+                                      "settings": {
+                                        "actionName": "tables-upsert-records",
+                                        "errorHandlingOptions": {
+                                          "continueOnFailure": {
+                                            "value": false
+                                          },
+                                          "retryOnFailure": {
+                                            "value": false
+                                          }
+                                        },
+                                        "input": {
+                                          "key_columns": [
+                                            "qQPYl9c0ew6n8w2CGYZII",
+                                            "mVfpZFCwAZskWXNT7iCuI"
+                                          ],
+                                          "table_id": "SM8tMxfQuQCHRDdAiNJyQ",
+                                          "values": {
+                                            "values": [
+                                              {
+                                                "BGTxyxBZqagpqUB3UqXta": "{{step_29['output'].regId}}",
+                                                "RZYFhQBQbSfNzIVEvmYgd": "{{step_2['output'].now}}",
+                                                "TZyqC63UAWrPbzxuf2q4w": "registered",
+                                                "__clear": [
+                                                  "OlFAWgVQmrqhqxlraOPOZ"
+                                                ],
+                                                "mVfpZFCwAZskWXNT7iCuI": "{{step_2['output'].telegramId}}",
+                                                "qQPYl9c0ew6n8w2CGYZII": "{{step_29['output'].eventId}}"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "propertySettings": {},
+                                        "qadamName": "@aiqadam/qadam-tables",
+                                        "qadamVersion": "0.5.1"
+                                      },
+                                      "type": "PIECE",
+                                      "valid": true
+                                    },
+                                    {
+                                      "displayName": "respond (profile)",
+                                      "logInput": false,
+                                      "logOutput": false,
+                                      "name": "step_21",
+                                      "settings": {
+                                        "actionName": "return_response",
+                                        "errorHandlingOptions": {
+                                          "continueOnFailure": {
+                                            "value": false
+                                          },
+                                          "retryOnFailure": {
+                                            "value": false
+                                          }
+                                        },
+                                        "input": {
+                                          "fields": {
+                                            "body": {
+                                              "consentMarketing": "{{step_29['output'].consentMarketing}}",
+                                              "error": "{{step_29['output'].error}}",
+                                              "eventId": "{{step_29['output'].eventId}}",
+                                              "lang": "{{step_29['output'].lang}}",
+                                              "mine": "{{step_29['output'].mine}}",
+                                              "ok": "{{step_29['output'].ok}}",
+                                              "outcome": "{{step_29['output'].outcome}}",
+                                              "pdnDone": "{{step_29['output'].pdnDone}}",
+                                              "profile": "{{step_29['output'].profile}}",
+                                              "reason": "{{step_29['output'].reason}}",
+                                              "text": "{{step_29['output'].text}}"
+                                            },
+                                            "headers": {},
+                                            "status": "{{step_29['output'].httpStatus}}"
+                                          },
+                                          "respond": "stop",
+                                          "responseType": "json"
+                                        },
+                                        "propertySettings": {},
+                                        "qadamName": "@aiqadam/qadam-webhook",
+                                        "qadamVersion": "0.1.35"
+                                      },
+                                      "type": "PIECE",
+                                      "valid": true
+                                    },
+                                    {
+                                      "displayName": "save language (bot_contacts)",
+                                      "logInput": false,
+                                      "logOutput": false,
+                                      "name": "step_22",
+                                      "nextAction": {
+                                        "displayName": "respond (profile saved)",
+                                        "logInput": false,
+                                        "logOutput": false,
+                                        "name": "step_23",
+                                        "settings": {
+                                          "actionName": "return_response",
+                                          "errorHandlingOptions": {
+                                            "continueOnFailure": {
+                                              "value": false
+                                            },
+                                            "retryOnFailure": {
+                                              "value": false
+                                            }
+                                          },
+                                          "input": {
+                                            "fields": {
+                                              "body": {
+                                                "consentMarketing": "{{step_29['output'].consentMarketing}}",
+                                                "error": "{{step_29['output'].error}}",
+                                                "eventId": "{{step_29['output'].eventId}}",
+                                                "lang": "{{step_29['output'].lang}}",
+                                                "mine": "{{step_29['output'].mine}}",
+                                                "ok": "{{step_29['output'].ok}}",
+                                                "outcome": "{{step_29['output'].outcome}}",
+                                                "pdnDone": "{{step_29['output'].pdnDone}}",
+                                                "profile": "{{step_29['output'].profile}}",
+                                                "reason": "{{step_29['output'].reason}}",
+                                                "text": "{{step_29['output'].text}}"
+                                              },
+                                              "headers": {},
+                                              "status": "{{step_29['output'].httpStatus}}"
+                                            },
+                                            "respond": "stop",
+                                            "responseType": "json"
+                                          },
+                                          "propertySettings": {},
+                                          "qadamName": "@aiqadam/qadam-webhook",
+                                          "qadamVersion": "0.1.35"
+                                        },
+                                        "type": "PIECE",
+                                        "valid": true
+                                      },
+                                      "settings": {
+                                        "actionName": "tables-upsert-records",
+                                        "errorHandlingOptions": {
+                                          "continueOnFailure": {
+                                            "value": false
+                                          },
+                                          "retryOnFailure": {
+                                            "value": false
+                                          }
+                                        },
+                                        "input": {
+                                          "key_columns": [
+                                            "rN5Cjn1XGBsHvUKzeACwQ"
+                                          ],
+                                          "table_id": "JLPfHt5KW4PpanBBWX4V6",
+                                          "values": {
+                                            "key_columns": [
+                                              "rN5Cjn1XGBsHvUKzeACwQ"
+                                            ],
+                                            "table_id": "JLPfHt5KW4PpanBBWX4V6",
+                                            "values": [
+                                              {
+                                                "DnY9yMa61wvgvXH85kMlt": "{{step_29['output'].lang}}",
+                                                "rN5Cjn1XGBsHvUKzeACwQ": "{{step_2['output'].telegramId}}"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "propertySettings": {},
+                                        "qadamName": "@aiqadam/qadam-tables",
+                                        "qadamVersion": "0.5.1"
+                                      },
+                                      "type": "PIECE",
+                                      "valid": true
+                                    },
+                                    {
+                                      "displayName": "del: find authored events",
+                                      "logInput": false,
+                                      "logOutput": false,
+                                      "name": "step_30",
+                                      "nextAction": {
+                                        "displayName": "del: plan (author check)",
+                                        "logInput": false,
+                                        "logOutput": false,
+                                        "name": "step_31",
+                                        "nextAction": {
+                                          "displayName": "del: account-delete (0 or 1)",
+                                          "firstLoopAction": {
+                                            "displayName": "del: call ID account-delete",
+                                            "logInput": false,
+                                            "logOutput": false,
+                                            "name": "step_33",
+                                            "settings": {
+                                              "actionName": "callFlow",
+                                              "errorHandlingOptions": {
+                                                "continueOnFailure": {
+                                                  "value": false
+                                                },
+                                                "retryOnFailure": {
+                                                  "value": false
+                                                }
+                                              },
+                                              "input": {
+                                                "executionMode": "inline",
+                                                "flow": {
+                                                  "exampleData": {
+                                                    "sampleData": {}
+                                                  },
+                                                  "externalId": "4RfJjWReJ5hqBWAZtpOOY"
+                                                },
+                                                "flowProps": {
+                                                  "payload": {
+                                                    "api": "{{step_32['output'].item.api}}",
+                                                    "body": "{{step_32['output'].item.body}}"
+                                                  }
+                                                },
+                                                "mode": "simple",
+                                                "waitForResponse": true
+                                              },
+                                              "propertySettings": {},
+                                              "qadamName": "@aiqadam/qadam-subflows",
+                                              "qadamVersion": "0.4.17"
+                                            },
+                                            "type": "PIECE",
+                                            "valid": true
+                                          },
+                                          "logInput": false,
+                                          "logOutput": false,
+                                          "name": "step_32",
+                                          "nextAction": {
+                                            "displayName": "del: local delete only if ID did not fan out to events",
+                                            "logInput": false,
+                                            "logOutput": false,
+                                            "name": "step_34",
+                                            "nextAction": {
+                                              "displayName": "del: fn-delete-person (0 or 1)",
+                                              "firstLoopAction": {
+                                                "displayName": "del: fn-delete-person (local)",
+                                                "logInput": false,
+                                                "logOutput": false,
+                                                "name": "step_36",
+                                                "settings": {
+                                                  "actionName": "callFlow",
+                                                  "errorHandlingOptions": {
+                                                    "continueOnFailure": {
+                                                      "value": false
+                                                    },
+                                                    "retryOnFailure": {
+                                                      "value": false
+                                                    }
+                                                  },
+                                                  "input": {
+                                                    "executionMode": "inline",
+                                                    "flow": {
+                                                      "exampleData": {
+                                                        "sampleData": {
+                                                          "telegramId": "9000000000000901"
+                                                        }
+                                                      },
+                                                      "externalId": "fw93HfqLHPLC5gpllve1r"
+                                                    },
+                                                    "flowProps": {
+                                                      "payload": {
+                                                        "refuseIfAuthor": true,
+                                                        "telegramId": "{{step_35['output'].item.telegramId}}"
+                                                      }
+                                                    },
+                                                    "mode": "simple",
+                                                    "waitForResponse": true
+                                                  },
+                                                  "propertySettings": {},
+                                                  "qadamName": "@aiqadam/qadam-subflows",
+                                                  "qadamVersion": "0.4.17"
+                                                },
+                                                "type": "PIECE",
+                                                "valid": true
+                                              },
+                                              "logInput": false,
+                                              "logOutput": false,
+                                              "name": "step_35",
+                                              "nextAction": {
+                                                "displayName": "del: outcome",
+                                                "logInput": false,
+                                                "logOutput": false,
+                                                "name": "step_47",
+                                                "nextAction": {
+                                                  "displayName": "respond (delete account)",
+                                                  "name": "step_39",
+                                                  "settings": {
+                                                    "actionName": "return_response",
+                                                    "errorHandlingOptions": {
+                                                      "continueOnFailure": {
+                                                        "value": false
+                                                      },
+                                                      "retryOnFailure": {
+                                                        "value": false
+                                                      }
+                                                    },
+                                                    "input": {
+                                                      "fields": {
+                                                        "body": {
+                                                          "error": "{{step_47['output'].error}}",
+                                                          "eventId": "{{step_47['output'].eventId}}",
+                                                          "ok": "{{step_47['output'].ok}}",
+                                                          "outcome": "{{step_47['output'].outcome}}",
+                                                          "reason": "{{step_47['output'].reason}}",
+                                                          "text": "{{step_47['output'].text}}"
+                                                        },
+                                                        "headers": {},
+                                                        "status": "{{step_47['output'].httpStatus}}"
+                                                      },
+                                                      "respond": "stop",
+                                                      "responseType": "json"
+                                                    },
+                                                    "propertySettings": {},
+                                                    "qadamName": "@aiqadam/qadam-webhook",
+                                                    "qadamVersion": "0.1.37"
+                                                  },
+                                                  "type": "PIECE",
+                                                  "valid": true
+                                                },
+                                                "settings": {
+                                                  "errorHandlingOptions": {
+                                                    "continueOnFailure": {
+                                                      "value": false
+                                                    },
+                                                    "retryOnFailure": {
+                                                      "value": false
+                                                    }
+                                                  },
+                                                  "input": {
+                                                    "authorRows": "{{step_30['output']}}",
+                                                    "deleted": "",
+                                                    "done": "",
+                                                    "eventId": "{{step_29['output'].eventId}}",
+                                                    "httpStatus": "",
+                                                    "idCollected": "{{step_32['output'].collected}}",
+                                                    "localCollected": "{{step_35['output'].collected}}",
+                                                    "outcome": "",
+                                                    "reason": "",
+                                                    "stage": "result",
+                                                    "telegramId": "{{step_2['output'].telegramId}}",
+                                                    "textAuthor": "",
+                                                    "textDone": "",
+                                                    "texts": {
+                                                      "id.err.unavailable": "{{$t['id.err.unavailable']}}",
+                                                      "profile.delete.author": "{{$t['profile.delete.author']}}",
+                                                      "profile.delete.done": "{{$t['profile.delete.done']}}"
+                                                    }
+                                                  },
+                                                  "sourceCode": {
+                                                    "code": "// self-delete gate (ADR-0059 §4, ADR-0060 §4): author check, then ID account-delete; the bot's rows go via the\n// ID event, or here when ID had no consent of events to fan out to. Numbers and flags only; log off.\nexport const code = async (inputs) => {\n  const str = (v) => (v === undefined || v === null ? '' : String(v));\n  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);\n  const list = (v) => (Array.isArray(v) ? v : (isObj(v) && Array.isArray(v.records) ? v.records : []));\n  const tid = str(inputs.telegramId);\n  const tidOk = /^[1-9][0-9]{0,15}$/.test(tid);\n  const author = list(inputs.authorRows).length > 0;\n  const stage = str(inputs.stage);\n  if (stage === 'plan') {\n    return { author, items: !author && tidOk ? [{ api: 'account-delete', body: { telegram_id: tid } }] : [] };\n  }\n  const r = isObj(list(inputs.idCollected)[0]) ? list(inputs.idCollected)[0] : { ok: false, status: 0, body: {} };\n  const b = isObj(r.body) ? r.body : {};\n  const idOk = !author && tidOk && r.ok === true && r.status === 200 && b.ok === true && b.deleted === true;\n  const viaEvent = idOk && Array.isArray(b.modules) && b.modules.includes('events');\n  if (stage === 'local') {\n    return { idOk, viaEvent, items: idOk && !viaEvent ? [{ telegramId: tid }] : [] };\n  }\n  const texts = isObj(inputs.texts) ? inputs.texts : {};\n  const t = (k) => (texts[k] === undefined || texts[k] === null ? k : String(texts[k]));\n  const res = (http, ok, error, reason, key) => ({ httpStatus: http, ok, outcome: 'delete_account', error, reason, text: t(key), eventId: str(inputs.eventId) });\n  if (author) return res(409, false, 'author_of_events', 'author_of_events', 'profile.delete.author');\n  if (!idOk) return res(503, false, 'id_unavailable', 'id_unavailable', 'id.err.unavailable');\n  if (!viaEvent) {\n    const l = isObj(list(inputs.localCollected)[0]) ? list(inputs.localCollected)[0] : {};\n    if (!(l.done === true && l.deleted === true)) throw new Error('delete_incomplete');\n  }\n  return res(200, true, '', 'ok', 'profile.delete.done');\n};",
+                                                    "packageJson": "{}"
+                                                  }
+                                                },
+                                                "type": "CODE",
+                                                "valid": true
+                                              },
+                                              "settings": {
+                                                "collect": {
+                                                  "value": "{{ { done: step_36['output'].data.done, deleted: step_36['output'].data.deleted } }}"
+                                                },
+                                                "items": "{{step_34['output'].items}}",
+                                                "keepBodies": "NONE"
+                                              },
+                                              "type": "LOOP_ON_ITEMS",
+                                              "valid": true
+                                            },
+                                            "settings": {
+                                              "errorHandlingOptions": {
+                                                "continueOnFailure": {
+                                                  "value": false
+                                                },
+                                                "retryOnFailure": {
+                                                  "value": false
+                                                }
+                                              },
+                                              "input": {
+                                                "authorRows": "{{step_30['output']}}",
+                                                "idCollected": "{{step_32['output'].collected}}",
+                                                "stage": "local",
+                                                "telegramId": "{{step_2['output'].telegramId}}"
+                                              },
+                                              "sourceCode": {
+                                                "code": "// self-delete gate (ADR-0059 §4, ADR-0060 §4): author check, then ID account-delete; the bot's rows go via the\n// ID event, or here when ID had no consent of events to fan out to. Numbers and flags only; log off.\nexport const code = async (inputs) => {\n  const str = (v) => (v === undefined || v === null ? '' : String(v));\n  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);\n  const list = (v) => (Array.isArray(v) ? v : (isObj(v) && Array.isArray(v.records) ? v.records : []));\n  const tid = str(inputs.telegramId);\n  const tidOk = /^[1-9][0-9]{0,15}$/.test(tid);\n  const author = list(inputs.authorRows).length > 0;\n  const stage = str(inputs.stage);\n  if (stage === 'plan') {\n    return { author, items: !author && tidOk ? [{ api: 'account-delete', body: { telegram_id: tid } }] : [] };\n  }\n  const r = isObj(list(inputs.idCollected)[0]) ? list(inputs.idCollected)[0] : { ok: false, status: 0, body: {} };\n  const b = isObj(r.body) ? r.body : {};\n  const idOk = !author && tidOk && r.ok === true && r.status === 200 && b.ok === true && b.deleted === true;\n  const viaEvent = idOk && Array.isArray(b.modules) && b.modules.includes('events');\n  if (stage === 'local') {\n    return { idOk, viaEvent, items: idOk && !viaEvent ? [{ telegramId: tid }] : [] };\n  }\n  const texts = isObj(inputs.texts) ? inputs.texts : {};\n  const t = (k) => (texts[k] === undefined || texts[k] === null ? k : String(texts[k]));\n  const res = (http, ok, error, reason, key) => ({ httpStatus: http, ok, outcome: 'delete_account', error, reason, text: t(key), eventId: str(inputs.eventId) });\n  if (author) return res(409, false, 'author_of_events', 'author_of_events', 'profile.delete.author');\n  if (!idOk) return res(503, false, 'id_unavailable', 'id_unavailable', 'id.err.unavailable');\n  if (!viaEvent) {\n    const l = isObj(list(inputs.localCollected)[0]) ? list(inputs.localCollected)[0] : {};\n    if (!(l.done === true && l.deleted === true)) throw new Error('delete_incomplete');\n  }\n  return res(200, true, '', 'ok', 'profile.delete.done');\n};",
+                                                "packageJson": "{}"
+                                              }
+                                            },
+                                            "type": "CODE",
+                                            "valid": true
+                                          },
+                                          "settings": {
+                                            "collect": {
+                                              "value": "{{ { ok: step_33['output'].data.ok, status: step_33['output'].data.status, body: step_33['output'].data.body, reason: step_33['output'].data.reason } }}"
+                                            },
+                                            "items": "{{step_31['output'].items}}",
+                                            "keepBodies": "NONE"
+                                          },
+                                          "type": "LOOP_ON_ITEMS",
+                                          "valid": true
+                                        },
+                                        "settings": {
+                                          "errorHandlingOptions": {
+                                            "continueOnFailure": {
+                                              "value": false
+                                            },
+                                            "retryOnFailure": {
+                                              "value": false
+                                            }
+                                          },
+                                          "input": {
+                                            "authorRows": "{{step_30['output']}}",
+                                            "stage": "plan",
+                                            "telegramId": "{{step_2['output'].telegramId}}"
+                                          },
+                                          "sourceCode": {
+                                            "code": "// self-delete gate (ADR-0059 §4, ADR-0060 §4): author check, then ID account-delete; the bot's rows go via the\n// ID event, or here when ID had no consent of events to fan out to. Numbers and flags only; log off.\nexport const code = async (inputs) => {\n  const str = (v) => (v === undefined || v === null ? '' : String(v));\n  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);\n  const list = (v) => (Array.isArray(v) ? v : (isObj(v) && Array.isArray(v.records) ? v.records : []));\n  const tid = str(inputs.telegramId);\n  const tidOk = /^[1-9][0-9]{0,15}$/.test(tid);\n  const author = list(inputs.authorRows).length > 0;\n  const stage = str(inputs.stage);\n  if (stage === 'plan') {\n    return { author, items: !author && tidOk ? [{ api: 'account-delete', body: { telegram_id: tid } }] : [] };\n  }\n  const r = isObj(list(inputs.idCollected)[0]) ? list(inputs.idCollected)[0] : { ok: false, status: 0, body: {} };\n  const b = isObj(r.body) ? r.body : {};\n  const idOk = !author && tidOk && r.ok === true && r.status === 200 && b.ok === true && b.deleted === true;\n  const viaEvent = idOk && Array.isArray(b.modules) && b.modules.includes('events');\n  if (stage === 'local') {\n    return { idOk, viaEvent, items: idOk && !viaEvent ? [{ telegramId: tid }] : [] };\n  }\n  const texts = isObj(inputs.texts) ? inputs.texts : {};\n  const t = (k) => (texts[k] === undefined || texts[k] === null ? k : String(texts[k]));\n  const res = (http, ok, error, reason, key) => ({ httpStatus: http, ok, outcome: 'delete_account', error, reason, text: t(key), eventId: str(inputs.eventId) });\n  if (author) return res(409, false, 'author_of_events', 'author_of_events', 'profile.delete.author');\n  if (!idOk) return res(503, false, 'id_unavailable', 'id_unavailable', 'id.err.unavailable');\n  if (!viaEvent) {\n    const l = isObj(list(inputs.localCollected)[0]) ? list(inputs.localCollected)[0] : {};\n    if (!(l.done === true && l.deleted === true)) throw new Error('delete_incomplete');\n  }\n  return res(200, true, '', 'ok', 'profile.delete.done');\n};",
+                                            "packageJson": "{}"
+                                          }
+                                        },
+                                        "type": "CODE",
+                                        "valid": true
+                                      },
+                                      "settings": {
+                                        "actionName": "tables-find-records",
+                                        "errorHandlingOptions": {
+                                          "continueOnFailure": {
+                                            "value": false
+                                          },
+                                          "retryOnFailure": {
+                                            "value": false
+                                          }
+                                        },
+                                        "input": {
+                                          "columns": [
+                                            "6KqxIPre6r76ycWhCX8uU"
+                                          ],
+                                          "filters": {
+                                            "filters": [
+                                              {
+                                                "field": {
+                                                  "id": "6KqxIPre6r76ycWhCX8uU",
+                                                  "name": "staff_id",
+                                                  "type": "TEXT"
+                                                },
+                                                "operator": "eq",
+                                                "value": "{{step_2['output'].telegramId}}"
+                                              }
+                                            ]
+                                          },
+                                          "limit": 1,
+                                          "record_ids": [],
+                                          "table_id": "R4aSQpLZvw7d3u6DVOSjH"
+                                        },
+                                        "propertySettings": {},
+                                        "qadamName": "@aiqadam/qadam-tables",
+                                        "qadamVersion": "0.5.1"
+                                      },
+                                      "type": "PIECE",
+                                      "valid": true
+                                    },
+                                    {
+                                      "displayName": "respond (mine / отказы)",
+                                      "logInput": false,
+                                      "logOutput": false,
+                                      "name": "step_16",
+                                      "settings": {
+                                        "actionName": "return_response",
+                                        "errorHandlingOptions": {
+                                          "continueOnFailure": {
+                                            "value": false
+                                          },
+                                          "retryOnFailure": {
+                                            "value": false
+                                          }
+                                        },
+                                        "input": {
+                                          "fields": {
+                                            "body": {
+                                              "error": "{{step_29['output'].error}}",
+                                              "eventId": "{{step_29['output'].eventId}}",
+                                              "mine": "{{step_29['output'].mine}}",
+                                              "ok": "{{step_29['output'].ok}}",
+                                              "outcome": "{{step_29['output'].outcome}}",
+                                              "reason": "{{step_29['output'].reason}}",
+                                              "text": "{{step_29['output'].text}}"
+                                            },
+                                            "headers": {},
+                                            "status": "{{step_29['output'].httpStatus}}"
+                                          },
+                                          "respond": "stop",
+                                          "responseType": "json"
+                                        },
+                                        "propertySettings": {},
+                                        "qadamName": "@aiqadam/qadam-webhook",
+                                        "qadamVersion": "0.1.35"
+                                      },
+                                      "type": "PIECE",
+                                      "valid": true
+                                    }
+                                  ],
+                                  "displayName": "outcome",
+                                  "name": "step_10",
+                                  "settings": {
+                                    "branches": [
+                                      {
+                                        "branchName": "register",
+                                        "branchType": "CONDITION",
+                                        "conditions": [
+                                          [
+                                            {
+                                              "firstValue": "{{step_29['output'].outcome}}",
+                                              "operator": "TEXT_EXACTLY_MATCHES",
+                                              "secondValue": "registered"
+                                            }
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "branchName": "cancel",
+                                        "branchType": "CONDITION",
+                                        "conditions": [
+                                          [
+                                            {
+                                              "firstValue": "{{step_29['output'].outcome}}",
+                                              "operator": "TEXT_EXACTLY_MATCHES",
+                                              "secondValue": "cancelled"
+                                            }
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "branchName": "registered_profile",
+                                        "branchType": "CONDITION",
+                                        "conditions": [
+                                          [
+                                            {
+                                              "firstValue": "{{step_29['output'].outcome}}",
+                                              "operator": "TEXT_EXACTLY_MATCHES",
+                                              "secondValue": "registered_profile"
+                                            }
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "branchName": "profile",
+                                        "branchType": "CONDITION",
+                                        "conditions": [
+                                          [
+                                            {
+                                              "firstValue": "{{step_29['output'].outcome}}",
+                                              "operator": "TEXT_EXACTLY_MATCHES",
+                                              "secondValue": "profile"
+                                            }
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "branchName": "profile_saved",
+                                        "branchType": "CONDITION",
+                                        "conditions": [
+                                          [
+                                            {
+                                              "firstValue": "{{step_29['output'].outcome}}",
+                                              "operator": "TEXT_EXACTLY_MATCHES",
+                                              "secondValue": "profile_saved"
+                                            }
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "branchName": "delete_account",
+                                        "branchType": "CONDITION",
+                                        "conditions": [
+                                          [
+                                            {
+                                              "firstValue": "{{step_29['output'].outcome}}",
+                                              "operator": "TEXT_EXACTLY_MATCHES",
+                                              "secondValue": "delete_account"
+                                            }
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "branchName": "Otherwise",
+                                        "branchType": "FALLBACK"
+                                      }
+                                    ],
+                                    "executionType": "EXECUTE_FIRST_MATCH"
+                                  },
+                                  "type": "ROUTER",
+                                  "valid": true
+                                },
+                                "settings": {
+                                  "errorHandlingOptions": {
+                                    "continueOnFailure": {
+                                      "value": false
+                                    },
+                                    "retryOnFailure": {
+                                      "value": false
+                                    }
+                                  },
+                                  "input": {
+                                    "decision": "{{step_9['output']}}",
+                                    "mailingCollected": "{{step_27['output'].collected}}",
+                                    "stage": "final",
+                                    "texts": {
+                                      "id.err.base_required": "{{$t['id.err.base_required']}}",
+                                      "id.err.module_required": "{{$t['id.err.module_required']}}",
+                                      "id.err.unavailable": "{{$t['id.err.unavailable']}}",
+                                      "id.err.withdraw_pending": "{{$t['id.err.withdraw_pending']}}"
+                                    },
+                                    "upsertCollected": "{{step_24['output'].collected}}"
+                                  },
+                                  "sourceCode": {
+                                    "code": "// reg-api id gate (ADR-0060 §3, §6): after profile-upsert plan mailingItems; after consent-set give the final answer. Log off.\nexport const code = async (inputs) => {\n  const str = (v) => (v === undefined || v === null ? '' : String(v));\n  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);\n  const d = isObj(inputs.decision) ? inputs.decision : {};\n  const texts = isObj(inputs.texts) ? inputs.texts : {};\n  const t = (k) => (texts[k] === undefined || texts[k] === null ? k : String(texts[k]));\n  const list = (v) => (Array.isArray(v) ? v : []);\n  const first = (v) => (isObj(list(v)[0]) ? list(v)[0] : { ok: false, status: 0, body: {} });\n  const okAns = (r) => r.ok === true && r.status === 200 && isObj(r.body) && r.body.ok === true;\n  const needUpsert = list(d.upsertItems).length > 0;\n  const needMailing = list(d.mailingItems).length > 0;\n  const up = first(inputs.upsertCollected);\n  const upsertOk = !needUpsert || okAns(up);\n  const mailingItems = upsertOk ? list(d.mailingItems) : [];\n  const final = inputs.stage === 'final';\n  const mc = first(inputs.mailingCollected);\n  const mailingOk = !needMailing || okAns(mc);\n  const out = {\n    ok: d.ok === true, outcome: str(d.outcome), error: str(d.error), reason: str(d.reason), text: str(d.text),\n    eventId: str(d.eventId), mine: list(d.mine), regId: str(d.regId), consentMarketing: d.consentMarketing === true,\n    profile: isObj(d.profile) ? d.profile : {}, lang: str(d.lang), pdnDone: str(d.pdnDone),\n    httpStatus: Number.isInteger(d.httpStatus) ? d.httpStatus : 500\n  };\n  const trace = { upsert: needUpsert ? up.status : null, mailing: needMailing && final ? mc.status : null };\n  const fail = (reason, text, http) => Object.assign(out, {\n    ok: false, outcome: 'id_error', error: reason === 'id_unavailable' ? 'id_unavailable' : 'declined', reason, text, httpStatus: http,\n    mine: [], regId: '', profile: {}, pdnDone: ''\n  });\n  if (!upsertOk) fail('id_unavailable', t('id.err.unavailable'), 503);\n  else if (final && !mailingOk) {\n    const idReason = isObj(mc.body) ? str(mc.body.reason) : '';\n    const known = mc.status === 409 && ['base_required', 'module_required', 'withdraw_pending'].includes(idReason);\n    if (known) fail(idReason, t('id.err.' + idReason), 409);\n    else fail('id_unavailable', t('id.err.unavailable'), 503);\n  }\n  return Object.assign(out, { mailingItems, trace });\n};",
+                                    "packageJson": "{}"
+                                  }
+                                },
+                                "type": "CODE",
+                                "valid": true
+                              },
+                              "settings": {
+                                "collect": {
+                                  "value": "{{ { ok: step_28['output'].data.ok, status: step_28['output'].data.status, body: step_28['output'].data.body, reason: step_28['output'].data.reason } }}"
+                                },
+                                "items": "{{step_26['output'].mailingItems}}",
+                                "keepBodies": "NONE"
+                              },
+                              "type": "LOOP_ON_ITEMS",
+                              "valid": true
+                            },
                             "settings": {
-                              "actionName": "return_response",
                               "errorHandlingOptions": {
                                 "continueOnFailure": {
                                   "value": false
@@ -630,179 +1024,105 @@
                                 }
                               },
                               "input": {
-                                "fields": {
-                                  "body": {
-                                    "error": "{{step_9['output'].error}}",
-                                    "eventId": "{{step_9['output'].eventId}}",
-                                    "mine": "{{step_9['output'].mine}}",
-                                    "ok": "{{step_9['output'].ok}}",
-                                    "outcome": "{{step_9['output'].outcome}}",
-                                    "reason": "{{step_9['output'].reason}}",
-                                    "text": "{{step_9['output'].text}}"
-                                  },
-                                  "headers": {},
-                                  "status": "{{step_9['output'].httpStatus}}"
+                                "decision": "{{step_9['output']}}",
+                                "mailingCollected": "",
+                                "stage": "pre",
+                                "texts": {
+                                  "id.err.unavailable": "{{$t['id.err.unavailable']}}"
                                 },
-                                "respond": "stop",
-                                "responseType": "json"
+                                "upsertCollected": "{{step_24['output'].collected}}"
                               },
-                              "propertySettings": {},
-                              "qadamName": "@aiqadam/qadam-webhook",
-                              "qadamVersion": "0.1.35"
+                              "sourceCode": {
+                                "code": "// reg-api id gate (ADR-0060 §3, §6): after profile-upsert plan mailingItems; after consent-set give the final answer. Log off.\nexport const code = async (inputs) => {\n  const str = (v) => (v === undefined || v === null ? '' : String(v));\n  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);\n  const d = isObj(inputs.decision) ? inputs.decision : {};\n  const texts = isObj(inputs.texts) ? inputs.texts : {};\n  const t = (k) => (texts[k] === undefined || texts[k] === null ? k : String(texts[k]));\n  const list = (v) => (Array.isArray(v) ? v : []);\n  const first = (v) => (isObj(list(v)[0]) ? list(v)[0] : { ok: false, status: 0, body: {} });\n  const okAns = (r) => r.ok === true && r.status === 200 && isObj(r.body) && r.body.ok === true;\n  const needUpsert = list(d.upsertItems).length > 0;\n  const needMailing = list(d.mailingItems).length > 0;\n  const up = first(inputs.upsertCollected);\n  const upsertOk = !needUpsert || okAns(up);\n  const mailingItems = upsertOk ? list(d.mailingItems) : [];\n  const final = inputs.stage === 'final';\n  const mc = first(inputs.mailingCollected);\n  const mailingOk = !needMailing || okAns(mc);\n  const out = {\n    ok: d.ok === true, outcome: str(d.outcome), error: str(d.error), reason: str(d.reason), text: str(d.text),\n    eventId: str(d.eventId), mine: list(d.mine), regId: str(d.regId), consentMarketing: d.consentMarketing === true,\n    profile: isObj(d.profile) ? d.profile : {}, lang: str(d.lang), pdnDone: str(d.pdnDone),\n    httpStatus: Number.isInteger(d.httpStatus) ? d.httpStatus : 500\n  };\n  const trace = { upsert: needUpsert ? up.status : null, mailing: needMailing && final ? mc.status : null };\n  const fail = (reason, text, http) => Object.assign(out, {\n    ok: false, outcome: 'id_error', error: reason === 'id_unavailable' ? 'id_unavailable' : 'declined', reason, text, httpStatus: http,\n    mine: [], regId: '', profile: {}, pdnDone: ''\n  });\n  if (!upsertOk) fail('id_unavailable', t('id.err.unavailable'), 503);\n  else if (final && !mailingOk) {\n    const idReason = isObj(mc.body) ? str(mc.body.reason) : '';\n    const known = mc.status === 409 && ['base_required', 'module_required', 'withdraw_pending'].includes(idReason);\n    if (known) fail(idReason, t('id.err.' + idReason), 409);\n    else fail('id_unavailable', t('id.err.unavailable'), 503);\n  }\n  return Object.assign(out, { mailingItems, trace });\n};",
+                                "packageJson": "{}"
+                              }
                             },
-                            "type": "PIECE",
+                            "type": "CODE",
                             "valid": true
-                          }
-                        ],
-                        "displayName": "outcome",
-                        "name": "step_10",
-                        "settings": {
-                          "branches": [
-                            {
-                              "branchName": "register",
-                              "branchType": "CONDITION",
-                              "conditions": [
-                                [
-                                  {
-                                    "firstValue": "{{step_9['output'].outcome}}",
-                                    "operator": "TEXT_EXACTLY_MATCHES",
-                                    "secondValue": "registered"
-                                  }
-                                ]
-                              ]
+                          },
+                          "settings": {
+                            "collect": {
+                              "value": "{{ { ok: step_25['output'].data.ok, status: step_25['output'].data.status, body: step_25['output'].data.body, reason: step_25['output'].data.reason } }}"
                             },
-                            {
-                              "branchName": "cancel",
-                              "branchType": "CONDITION",
-                              "conditions": [
-                                [
-                                  {
-                                    "firstValue": "{{step_9['output'].outcome}}",
-                                    "operator": "TEXT_EXACTLY_MATCHES",
-                                    "secondValue": "cancelled"
-                                  }
-                                ]
-                              ]
-                            },
-                            {
-                              "branchName": "registered_profile",
-                              "branchType": "CONDITION",
-                              "conditions": [
-                                [
-                                  {
-                                    "firstValue": "{{step_9['output'].outcome}}",
-                                    "operator": "TEXT_EXACTLY_MATCHES",
-                                    "secondValue": "registered_profile"
-                                  }
-                                ]
-                              ]
-                            },
-                            {
-                              "branchName": "profile",
-                              "branchType": "CONDITION",
-                              "conditions": [
-                                [
-                                  {
-                                    "firstValue": "{{step_9['output'].outcome}}",
-                                    "operator": "TEXT_EXACTLY_MATCHES",
-                                    "secondValue": "profile"
-                                  }
-                                ]
-                              ]
-                            },
-                            {
-                              "branchName": "profile_saved",
-                              "branchType": "CONDITION",
-                              "conditions": [
-                                [
-                                  {
-                                    "firstValue": "{{step_9['output'].outcome}}",
-                                    "operator": "TEXT_EXACTLY_MATCHES",
-                                    "secondValue": "profile_saved"
-                                  }
-                                ]
-                              ]
-                            },
-                            {
-                              "branchName": "delete_account",
-                              "branchType": "CONDITION",
-                              "conditions": [
-                                [
-                                  {
-                                    "firstValue": "{{step_9['output'].outcome}}",
-                                    "operator": "TEXT_EXACTLY_MATCHES",
-                                    "secondValue": "delete_account"
-                                  }
-                                ]
-                              ]
-                            },
-                            {
-                              "branchName": "Otherwise",
-                              "branchType": "FALLBACK"
-                            }
-                          ],
-                          "executionType": "EXECUTE_FIRST_MATCH"
+                            "items": "{{step_9['output'].upsertItems}}",
+                            "keepBodies": "NONE"
+                          },
+                          "type": "LOOP_ON_ITEMS",
+                          "valid": true
                         },
-                        "type": "ROUTER",
+                        "settings": {
+                          "errorHandlingOptions": {
+                            "continueOnFailure": {
+                              "value": false
+                            },
+                            "retryOnFailure": {
+                              "value": false
+                            }
+                          },
+                          "input": {
+                            "action": "{{step_2['output'].action}}",
+                            "confirm": "{{step_2['output'].confirm}}",
+                            "consentMarketing": "{{step_2['output'].consentMarketing}}",
+                            "consentPdn": "",
+                            "contactRows": "{{step_12['output']}}",
+                            "eventId": "{{step_2['output'].eventId}}",
+                            "eventRecords": "{{step_8['output']}}",
+                            "eventRegs": "{{step_7['output']}}",
+                            "idRead": "{{step_17['output'].collected}}",
+                            "lang": "{{step_2['output'].lang}}",
+                            "myRegs": "{{step_6['output']}}",
+                            "now": "{{step_2['output'].now}}",
+                            "profileCity": "{{step_2['output'].profileCity}}",
+                            "profileCompany": "{{step_2['output'].profileCompany}}",
+                            "profileFirst": "{{step_2['output'].profileFirst}}",
+                            "profileLast": "{{step_2['output'].profileLast}}",
+                            "profilePosition": "{{step_2['output'].profilePosition}}",
+                            "targetTelegramId": "{{step_2['output'].targetTelegramId}}",
+                            "telegramId": "{{step_2['output'].telegramId}}",
+                            "texts": {
+                              "cancel.done": "{{$t['cancel.done']}}",
+                              "cancel.not_found": "{{$t['cancel.not_found']}}",
+                              "cancel.too_late": "{{$t['cancel.too_late']}}",
+                              "common.err.event_not_found": "{{$t['common.err.event_not_found']}}",
+                              "id.err.unavailable": "{{$t['id.err.unavailable']}}",
+                              "profile.delete.confirm_required": "{{$t['profile.delete.confirm_required']}}",
+                              "profile.delete.done": "{{$t['profile.delete.done']}}",
+                              "profile.delete.forbidden": "{{$t['profile.delete.forbidden']}}",
+                              "profile.err": "{{$t['profile.err']}}",
+                              "profile.pdn_done": "{{$t['profile.pdn_done']}}",
+                              "profile.pdn_in_id": "{{$t['profile.pdn_in_id']}}",
+                              "reg.already": "{{$t['reg.already']}}",
+                              "reg.already_online": "{{$t['reg.already_online']}}",
+                              "reg.deadline_passed": "{{$t['reg.deadline_passed']}}",
+                              "reg.done": "{{$t['reg.done']}}",
+                              "reg.err.bad_request": "{{$t['reg.err.bad_request']}}",
+                              "reg.err.pdn_required": "{{$t['reg.err.pdn_required']}}",
+                              "reg.err.profile_required": "{{$t['reg.err.profile_required']}}",
+                              "reg.event_cancelled": "{{$t['reg.event_cancelled']}}",
+                              "reg.event_finished": "{{$t['reg.event_finished']}}",
+                              "reg.no_seats": "{{$t['reg.no_seats']}}",
+                              "reg.not_published": "{{$t['reg.not_published']}}"
+                            },
+                            "userRows": "",
+                            "vMailing": "{{$t['_v.mailing.events']}}",
+                            "vWithdraw": "{{$t['_v.withdraw.mailing']}}"
+                          },
+                          "sourceCode": {
+                            "code": "// reg-api decide (ADR-0060 §3, §4, §6): the profile, consents and mailing come from ID (profile-get), the\n// language from bot_contacts; ID writes are planned here (upsertItems, mailingItems) and run after. Log off.\nexport const code = async (inputs) => {\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  const t = (key, vars) => {\n    let s = String(texts[key] === undefined || texts[key] === null ? key : texts[key]);\n    if (vars) Object.keys(vars).forEach((k) => { s = s.split('{' + k + '}').join(String(vars[k])); });\n    return s;\n  };\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const arr = (src) => Array.isArray(src) ? src : (src && Array.isArray(src.records) ? src.records : []);\n  const flat = (rec) => {\n    const out = {};\n    const cells = (rec && rec.cells) || {};\n    Object.keys(cells).forEach((fid) => {\n      const c = cells[fid];\n      if (c && typeof c === 'object' && typeof c.fieldName === 'string') out[c.fieldName] = c.value === undefined || c.value === null ? '' : String(c.value);\n    });\n    return out;\n  };\n  const parseIso = (s) => Date.parse(/[Zz]$/.test(s) || /[+-][0-9]{2}:?[0-9]{2}$/.test(s) ? s : s + 'Z');\n  const dateFmt = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Asia/Tashkent', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });\n  const fmt = (iso) => {\n    const ms = parseIso(iso);\n    return isFinite(ms) ? dateFmt.format(new Date(ms)) : '';\n  };\n\n  const telegramId = str(inputs.telegramId);\n  const action = str(inputs.action);\n  const eventId = str(inputs.eventId);\n  const consentMarketing = inputs.consentMarketing === true || str(inputs.consentMarketing) === 'true';\n  const now = str(inputs.now);\n  // W114: язык интерфейса из таба «Профиль» — сужаем до ru|uz|en (значение\n  // уедет в bot_contacts.lang; чужое не пишем).\n  const LANG_OK = ['ru', 'uz', 'en'];\n  const lang = LANG_OK.indexOf(str(inputs.lang)) >= 0 ? str(inputs.lang) : '';\n  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);\n  // W148: язык бота (bot_contacts.lang) — для версии текста рассылки; без него — ru, как $t (ADR-0045 §4).\n  const contact = arr(inputs.contactRows).map(flat).find((r) => str(r.telegram_id) === telegramId) || {};\n  const botLang = LANG_OK.indexOf(str(contact.lang)) >= 0 ? str(contact.lang) : '';\n  const verLang = botLang || 'ru';\n  const ver = (v) => (/^[1-9][0-9]{0,5}$/.test(str(v)) ? str(v) : '');\n  const vMailing = ver(inputs.vMailing);\n  const vWithdraw = ver(inputs.vWithdraw);\n  // W148: ответ profile-get (цикл 0/1, step_2.idReadItems). Нужен для profile_get, profile_save, register.\n  const NEEDS_ID = ['profile_get', 'profile_save', 'register'];\n  const idList = Array.isArray(inputs.idRead) ? inputs.idRead : [];\n  const idAns = isObj(idList[0]) ? idList[0] : {};\n  const idBody = isObj(idAns.body) ? idAns.body : {};\n  const idOk = idAns.ok === true && idAns.status === 200 && idBody.ok === true && typeof idBody.found === 'boolean';\n  const found = idOk && idBody.found === true;\n  const idProf = found && isObj(idBody.profile) ? idBody.profile : {};\n  const mailing = found && idBody.mailing === true;\n  const tidOk = /^[1-9][0-9]{0,15}$/.test(telegramId);\n  const reqProfile = {\n    first: str(inputs.profileFirst).trim(),\n    last: str(inputs.profileLast).trim(),\n    position: str(inputs.profilePosition).trim(),\n    company: str(inputs.profileCompany).trim(),\n    city: str(inputs.profileCity).trim()\n  };\n  const validProfile = (o) => {\n    if (o.first.length < 2 || o.last.length < 2) return false;\n    if ((o.first + ' ' + o.last).length > 80) return false;\n    if (o.position === '' || o.position.length > 200) return false;\n    if (o.city === '' || o.city.length > 100) return false;\n    return true;\n  };\n\n  // Постфильтры повторяют фильтры шагов — defense in depth (Q25).\n  const myRegs = arr(inputs.myRegs).map(flat).filter((r) => str(r.telegram_id) === telegramId);\n  const eventRegs = arr(inputs.eventRegs).map(flat).filter((r) => str(r.event_id) === eventId);\n  const ev = arr(inputs.eventRecords).map(flat).find((r) => str(r.id) === eventId);\n  const profileDone = str(idProf.profile_completed_at) !== '';\n  const storedProfile = {\n    first: str(idProf.profile_first_name),\n    last: str(idProf.profile_last_name),\n    position: str(idProf.position),\n    company: str(idProf.company),\n    city: str(idProf.city)\n  };\n  // Тело profile-upsert: пустое — «не трогать» (null); компанию, стёртую в табе, — через clear (ID ADR-0034).\n  const nul = (s) => (s === '' ? null : s.slice(0, 256));\n  const upsertOf = (p, completedAt) => {\n    const body = {\n      telegram_id: telegramId,\n      profile_first_name: nul(p.first), profile_last_name: nul(p.last),\n      position: nul(p.position), company: nul(p.company), city: nul(p.city),\n      profile_completed_at: completedAt\n    };\n    if (p.company === '' && storedProfile.company !== '') body.clear = ['company'];\n    return [{ api: 'profile-upsert', body: body }];\n  };\n  // Согласие на рассылку — своим действием (флажок таба или шита), версия по языку бота (ADR-0060 §3).\n  const mailingOf = (grant) => [{ api: 'consent-set', body: {\n    telegram_id: telegramId, purpose: 'mailing', module: 'events', action: grant ? 'grant' : 'withdraw',\n    text_version: grant ? 'mailing.events.v' + vMailing + '.' + verLang : 'withdraw.mailing.v' + vWithdraw + '.' + verLang\n  } }];\n  const title = ev ? str(ev.title) : '';\n\n  const base = { ok: false, outcome: '', error: '', reason: '', text: '', eventId: eventId, mine: [], regId: '', consentMarketing: false, profile: {}, lang: '', pdnDone: '', httpStatus: 200, upsertItems: [], mailingItems: [] };\n\n  // §6: ID не ответил (или ответ не разобрать) — отказ, ничего не пишем.\n  if (NEEDS_ID.indexOf(action) >= 0 && (!tidOk || !idOk)) {\n    return Object.assign(base, { httpStatus: 503, error: 'id_unavailable', reason: 'id_unavailable', outcome: 'id_error', text: t('id.err.unavailable') });\n  }\n\n  if (action === 'delete_account') {\n    // W73 (#125, ADR-0039): самоудаление аккаунта — GDPR. Удаляется только\n    // свой аккаунт: telegram_id берётся из проверенного initData (DAT-1).\n    // Чужой telegram_id в теле — это попытка IDOR, отказ 403 (не «тихо свой»),\n    // чтобы клиент не думал, что удалил другого. Явное подтверждение обязательно.\n    const target = str(inputs.targetTelegramId);\n    if (target !== '' && target !== telegramId) {\n      return Object.assign(base, { httpStatus: 403, error: 'forbidden', text: t('profile.delete.forbidden') });\n    }\n    if (!(inputs.confirm === true || str(inputs.confirm) === 'true')) {\n      return Object.assign(base, { httpStatus: 400, error: 'bad_request', text: t('profile.delete.confirm_required') });\n    }\n    // Само удаление — ветка `delete_account`: автор, затем account-delete ID (self-delete-gate).\n    return Object.assign(base, { httpStatus: 200, ok: true, outcome: 'delete_account', text: t('profile.delete.done') });\n  }\n\n  if (action === 'mine') {\n    // «Мои билеты»: только регистрации вызывающего, только живые (W43, PAR-4).\n    const mine = myRegs\n      .filter((r) => str(r.status) === 'registered' || str(r.status) === 'checked_in')\n      .map((r) => ({\n        eventId: str(r.event_id),\n        status: str(r.status),\n        registeredAt: str(r.registered_at),\n        checkedInAt: str(r.checked_in_at)\n      }));\n    return Object.assign(base, { httpStatus: 200, ok: true, outcome: 'mine', mine: mine });\n  }\n\n  if (action === 'profile_get') {\n    // W50 / PAR-8: таб «Профиль» — поля и отметка согласия (согласие залочено).\n    // W60: и текущее состояние согласия на рассылку — таб даёт его переключить.\n    // W114: и выбранный язык (переключатель таба).\n    // W148: всё из ID (found:false — пусто), язык — из bot_contacts.\n    return Object.assign(base, {\n      httpStatus: 200, ok: true, outcome: 'profile', profile: storedProfile,\n      consentMarketing: mailing,\n      lang: botLang,\n      pdnDone: found ? t('profile.pdn_in_id') : ''\n    });\n  }\n\n  if (action === 'set_lang') {\n    // W114: переключатель языка таба «Профиль» — ветка `profile_saved`.\n    // W148: язык живёт в bot_contacts (ADR-0060 §4), ID не нужен; профиль не требуется.\n    if (lang === '') {\n      return Object.assign(base, { httpStatus: 400, error: 'bad_request', text: t('reg.err.bad_request') });\n    }\n    return Object.assign(base, { httpStatus: 200, ok: true, outcome: 'profile_saved', lang: lang });\n  }\n\n  if (action === 'profile_save') {\n    // W50 / PAR-8: правка профиля табом; валидация та же, что в шите.\n    // PAR-1 (ревью W50 круг 1): без данного согласия табом не пишем.\n    // W148: согласия в силе — это found:true у profile-get (ID ADR-0025).\n    if (!found) {\n      return Object.assign(base, { httpStatus: 400, error: 'pdn_required', text: t('reg.err.pdn_required') });\n    }\n    if (!validProfile(reqProfile)) {\n      return Object.assign(base, { httpStatus: 400, error: 'validation', text: t('profile.err') });\n    }\n    // W60: таб «Профиль» — единственное место переключить согласие на\n    // рассылку без новой регистрации (владелец: «один раз отказал —\n    // больше не спрашивать, включит сам»).\n    // W148: consent-set только при изменении (grant или withdraw, ADR-0060 §3).\n    const toggled = consentMarketing !== mailing;\n    if (toggled && (consentMarketing ? vMailing : vWithdraw) === '') {\n      return Object.assign(base, { httpStatus: 503, error: 'id_unavailable', reason: 'bad_version', outcome: 'id_error', text: t('id.err.unavailable') });\n    }\n    return Object.assign(base, {\n      httpStatus: 200, ok: true, outcome: 'profile_saved', profile: reqProfile,\n      consentMarketing: consentMarketing,\n      pdnDone: t('profile.pdn_in_id'),\n      upsertItems: upsertOf(reqProfile, profileDone ? null : now),\n      mailingItems: toggled ? mailingOf(consentMarketing) : []\n    });\n  }\n\n  if (action === 'register') {\n    // W148: согласия даются только в чате, экранами ID (ADR-0060 §2); без них\n    // (found:false) каталог не регистрирует — тот же отказ pdn_required.\n    if (!found) {\n      return Object.assign(base, { httpStatus: 400, error: 'pdn_required', text: t('reg.err.pdn_required') });\n    }\n    if (eventId === '') {\n      return Object.assign(base, { httpStatus: 400, error: 'bad_request', text: t('reg.err.bad_request') });\n    }\n    const mineRow = eventRegs.find((r) => str(r.telegram_id) === telegramId);\n    const mineStatus = mineRow ? str(mineRow.status) : '';\n    if (mineStatus === 'registered' || mineStatus === 'checked_in') {\n      // IDM-1: повтор — та же регистрация, второго подтверждения нет.\n      // Стоит раньше профильного гейта (ревью W50 круг 1): уже\n      // зарегистрированный получает existing с QR, а не profile_required.\n      // W131 (ADR-0053): текст зависит от формата — на онлайне QR не обещаем.\n      return Object.assign(base, { httpStatus: 200, ok: true, outcome: 'existing', text: t(str(ev.format) === 'online' ? 'reg.already_online' : 'reg.already', { title: title }) });\n    }\n    // W50 / PAR-8: каталог регистрирует только заполненный профиль; первое\n    // касание идёт чатом (онбординг), шит профиля в каталоге — срез 6.\n    // Профиль из запроса (шит) тоже годится: валиден — пишем вместе с регистрацией.\n    let profile = storedProfile;\n    let writeProfile = false;\n    if (!profileDone) {\n      if (!validProfile(reqProfile)) {\n        return Object.assign(base, { httpStatus: 400, error: 'profile_required', text: t('reg.err.profile_required') });\n      }\n      profile = reqProfile;\n      writeProfile = true;\n    }\n    if (!ev) {\n      return Object.assign(base, { httpStatus: 404, error: 'not_found', reason: 'event_not_found', text: t('common.err.event_not_found') });\n    }\n    const evStatus = str(ev.status);\n    if (evStatus === 'cancelled') {\n      return Object.assign(base, { httpStatus: 409, error: 'declined', reason: 'event_cancelled', text: t('reg.event_cancelled') });\n    }\n    if (evStatus === 'finished') {\n      return Object.assign(base, { httpStatus: 409, error: 'declined', reason: 'event_finished', text: t('reg.event_finished') });\n    }\n    if (evStatus !== 'published') {\n      return Object.assign(base, { httpStatus: 409, error: 'declined', reason: 'not_published', text: t('reg.not_published') });\n    }\n    const deadlineIso = str(ev.reg_deadline_at);\n    const deadlineMs = deadlineIso ? parseIso(deadlineIso) : NaN;\n    if (isFinite(deadlineMs) && Date.now() > deadlineMs) {\n      return Object.assign(base, { httpStatus: 409, error: 'declined', reason: 'deadline_passed', text: t('reg.deadline_passed', { when: fmt(deadlineIso) }) });\n    }\n    // Лимит мест — capacity × (1 + overbook_pct/100), округление вверх; пустой overbook_pct = 40 (OWN-15).\n    const capacityRaw = str(ev.capacity);\n    const capacity = capacityRaw === '' ? NaN : Number(capacityRaw);\n    const overbookRaw = str(ev.overbook_pct);\n    const overbook = (overbookRaw === '' || !isFinite(Number(overbookRaw))) ? 40 : Number(overbookRaw);\n    const registeredCount = eventRegs.filter((r) => str(r.status) === 'registered').length;\n    if (isFinite(capacity)) {\n      const limit = Math.ceil(capacity * (1 + overbook / 100));\n      if (registeredCount >= limit) {\n        return Object.assign(base, { httpStatus: 409, error: 'declined', reason: 'no_seats', text: t('reg.no_seats') });\n      }\n    }\n    // W148: флажок рассылки в шите только даёт согласие (снятый флажок не отзывает:\n    // отзыв — в табе); profile-upsert — до регистрации, сбой ID её отменяет (§6).\n    const grantMailing = consentMarketing && !mailing && vMailing !== '';\n    return Object.assign(base, {\n      httpStatus: 200, ok: true, outcome: writeProfile ? 'registered_profile' : 'registered',\n      text: t('reg.done', { title: title }),\n      regId: eventId + '-' + telegramId,\n      consentMarketing: mailing || grantMailing,\n      profile: profile, writeProfile: writeProfile,\n      upsertItems: writeProfile ? upsertOf(profile, now) : [],\n      mailingItems: grantMailing ? mailingOf(true) : []\n    });\n  }\n\n  if (action === 'cancel') {\n    if (eventId === '') {\n      return Object.assign(base, { httpStatus: 400, error: 'bad_request', text: t('reg.err.bad_request') });\n    }\n    const active = eventRegs.find((r) => str(r.telegram_id) === telegramId && str(r.status) === 'registered');\n    if (!ev || !active) {\n      return Object.assign(base, { httpStatus: 404, error: 'not_found', reason: 'not_registered', text: t('cancel.not_found') });\n    }\n    // PAR-5: сервер перепроверяет срок — опоздавший запрос получает отказ, а не отмену.\n    const startMs = parseIso(str(ev.starts_at));\n    if (isFinite(startMs) && Date.now() >= startMs) {\n      return Object.assign(base, { httpStatus: 409, error: 'declined', reason: 'too_late', text: t('cancel.too_late') });\n    }\n    return Object.assign(base, { httpStatus: 200, ok: true, outcome: 'cancelled', text: t('cancel.done', { title: title }) });\n  }\n\n  return Object.assign(base, { httpStatus: 400, error: 'bad_request', text: t('reg.err.bad_request') });\n};",
+                            "packageJson": "{}"
+                          }
+                        },
+                        "type": "CODE",
                         "valid": true
                       },
                       "settings": {
-                        "errorHandlingOptions": {
-                          "continueOnFailure": {
-                            "value": false
-                          },
-                          "retryOnFailure": {
-                            "value": false
-                          }
+                        "collect": {
+                          "value": "{{ { ok: step_19['output'].data.ok, status: step_19['output'].data.status, body: step_19['output'].data.body, reason: step_19['output'].data.reason } }}"
                         },
-                        "input": {
-                          "action": "{{step_2['output'].action}}",
-                          "confirm": "{{step_2['output'].confirm}}",
-                          "consentMarketing": "{{step_2['output'].consentMarketing}}",
-                          "consentPdn": "{{step_2['output'].consentPdn}}",
-                          "eventId": "{{step_2['output'].eventId}}",
-                          "eventRecords": "{{step_8['output']}}",
-                          "eventRegs": "{{step_7['output']}}",
-                          "lang": "{{step_2['output'].lang}}",
-                          "myRegs": "{{step_6['output']}}",
-                          "now": "{{step_2['output'].now}}",
-                          "profileCity": "{{step_2['output'].profileCity}}",
-                          "profileCompany": "{{step_2['output'].profileCompany}}",
-                          "profileFirst": "{{step_2['output'].profileFirst}}",
-                          "profileLast": "{{step_2['output'].profileLast}}",
-                          "profilePosition": "{{step_2['output'].profilePosition}}",
-                          "targetTelegramId": "{{step_2['output'].targetTelegramId}}",
-                          "telegramId": "{{step_2['output'].telegramId}}",
-                          "texts": {
-                            "cancel.done": "{{$t['cancel.done']}}",
-                            "cancel.not_found": "{{$t['cancel.not_found']}}",
-                            "cancel.too_late": "{{$t['cancel.too_late']}}",
-                            "common.err.event_not_found": "{{$t['common.err.event_not_found']}}",
-                            "profile.delete.confirm_required": "{{$t['profile.delete.confirm_required']}}",
-                            "profile.delete.done": "{{$t['profile.delete.done']}}",
-                            "profile.delete.forbidden": "{{$t['profile.delete.forbidden']}}",
-                            "profile.err": "{{$t['profile.err']}}",
-                            "profile.pdn_done": "{{$t['profile.pdn_done']}}",
-                            "reg.already": "{{$t['reg.already']}}",
-                            "reg.already_online": "{{$t['reg.already_online']}}",
-                            "reg.deadline_passed": "{{$t['reg.deadline_passed']}}",
-                            "reg.done": "{{$t['reg.done']}}",
-                            "reg.err.bad_request": "{{$t['reg.err.bad_request']}}",
-                            "reg.err.pdn_required": "{{$t['reg.err.pdn_required']}}",
-                            "reg.err.profile_required": "{{$t['reg.err.profile_required']}}",
-                            "reg.event_cancelled": "{{$t['reg.event_cancelled']}}",
-                            "reg.event_finished": "{{$t['reg.event_finished']}}",
-                            "reg.no_seats": "{{$t['reg.no_seats']}}",
-                            "reg.not_published": "{{$t['reg.not_published']}}"
-                          },
-                          "userRows": "{{step_17['output']}}"
-                        },
-                        "sourceCode": {
-                          "code": "export const code = async (inputs) => {\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  const t = (key, vars) => {\n    let s = String(texts[key] === undefined || texts[key] === null ? key : texts[key]);\n    if (vars) Object.keys(vars).forEach((k) => { s = s.split('{' + k + '}').join(String(vars[k])); });\n    return s;\n  };\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const arr = (src) => Array.isArray(src) ? src : (src && Array.isArray(src.records) ? src.records : []);\n  const flat = (rec) => {\n    const out = {};\n    const cells = (rec && rec.cells) || {};\n    Object.keys(cells).forEach((fid) => {\n      const c = cells[fid];\n      if (c && typeof c === 'object' && typeof c.fieldName === 'string') out[c.fieldName] = c.value === undefined || c.value === null ? '' : String(c.value);\n    });\n    return out;\n  };\n  const parseIso = (s) => Date.parse(/[Zz]$/.test(s) || /[+-][0-9]{2}:?[0-9]{2}$/.test(s) ? s : s + 'Z');\n  const dateFmt = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Asia/Tashkent', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });\n  const fmt = (iso) => {\n    const ms = parseIso(iso);\n    return isFinite(ms) ? dateFmt.format(new Date(ms)) : '';\n  };\n\n  const telegramId = str(inputs.telegramId);\n  const action = str(inputs.action);\n  const eventId = str(inputs.eventId);\n  const consentPdn = inputs.consentPdn === true || str(inputs.consentPdn) === 'true';\n  const consentMarketing = inputs.consentMarketing === true || str(inputs.consentMarketing) === 'true';\n  const now = str(inputs.now);\n  // W114: язык интерфейса из таба «Профиль» — сужаем до ru|uz|en (значение\n  // уедет в users.lang; чужое не пишем).\n  const LANG_OK = ['ru', 'uz', 'en'];\n  const lang = LANG_OK.indexOf(str(inputs.lang)) >= 0 ? str(inputs.lang) : '';\n  const reqProfile = {\n    first: str(inputs.profileFirst).trim(),\n    last: str(inputs.profileLast).trim(),\n    position: str(inputs.profilePosition).trim(),\n    company: str(inputs.profileCompany).trim(),\n    city: str(inputs.profileCity).trim()\n  };\n  const validProfile = (o) => {\n    if (o.first.length < 2 || o.last.length < 2) return false;\n    if ((o.first + ' ' + o.last).length > 80) return false;\n    if (o.position === '' || o.position.length > 200) return false;\n    if (o.city === '' || o.city.length > 100) return false;\n    return true;\n  };\n\n  // Постфильтры повторяют фильтры шагов — defense in depth (Q25).\n  const myRegs = arr(inputs.myRegs).map(flat).filter((r) => str(r.telegram_id) === telegramId);\n  const eventRegs = arr(inputs.eventRegs).map(flat).filter((r) => str(r.event_id) === eventId);\n  const ev = arr(inputs.eventRecords).map(flat).find((r) => str(r.id) === eventId);\n  const userRow = arr(inputs.userRows).map(flat).find((r) => str(r.telegram_id) === telegramId) || {};\n  const profileDone = str(userRow.profile_completed_at) !== '';\n  const alreadyConsentedPdn = str(userRow.consent_pdn) === 'true';\n  const storedProfile = {\n    first: str(userRow.profile_first_name),\n    last: str(userRow.profile_last_name),\n    position: str(userRow.position),\n    company: str(userRow.company),\n    city: str(userRow.city)\n  };\n  const title = ev ? str(ev.title) : '';\n\n  // profileCompletedAt/consentMarketingAt: для profile_save — сейчас (как\n  // раньше); для set_lang — сохранённые метки, чтобы смена языка не двигала\n  // profile_completed_at и consent_marketing_at (PAR-2). step_22 пишет их.\n  const base = { ok: false, outcome: '', error: '', reason: '', text: '', eventId: eventId, mine: [], regId: '', consentValue: 'false', consentMarketing: false, profile: {}, lang: '', profileCompletedAt: now, consentMarketingAt: now, httpStatus: 200 };\n\n  if (action === 'delete_account') {\n    // W73 (#125, ADR-0039): самоудаление аккаунта — GDPR. Удаляется только\n    // свой аккаунт: telegram_id берётся из проверенного initData (DAT-1).\n    // Чужой telegram_id в теле — это попытка IDOR, отказ 403 (не «тихо свой»),\n    // чтобы клиент не думал, что удалил другого. Явное подтверждение обязательно.\n    const target = str(inputs.targetTelegramId);\n    if (target !== '' && target !== telegramId) {\n      return Object.assign(base, { httpStatus: 403, error: 'forbidden', text: t('profile.delete.forbidden') });\n    }\n    if (!(inputs.confirm === true || str(inputs.confirm) === 'true')) {\n      return Object.assign(base, { httpStatus: 400, error: 'bad_request', text: t('profile.delete.confirm_required') });\n    }\n    // Само удаление — отдельная цепочка find→loop→delete в ветке\n    // `delete_account` (гоча 18: удаление только по внутреннему id).\n    return Object.assign(base, { httpStatus: 200, ok: true, outcome: 'delete_account', text: t('profile.delete.done') });\n  }\n\n  if (action === 'mine') {\n    // «Мои билеты»: только регистрации вызывающего, только живые (W43, PAR-4).\n    const mine = myRegs\n      .filter((r) => str(r.status) === 'registered' || str(r.status) === 'checked_in')\n      .map((r) => ({\n        eventId: str(r.event_id),\n        status: str(r.status),\n        registeredAt: str(r.registered_at),\n        checkedInAt: str(r.checked_in_at)\n      }));\n    return Object.assign(base, { httpStatus: 200, ok: true, outcome: 'mine', mine: mine });\n  }\n\n  if (action === 'profile_get') {\n    // W50 / PAR-8: таб «Профиль» — поля и отметка согласия (согласие залочено).\n    // W60: и текущее состояние согласия на рассылку — таб даёт его переключить.\n    // W114: и выбранный язык (переключатель таба).\n    return Object.assign(base, {\n      httpStatus: 200, ok: true, outcome: 'profile', profile: storedProfile,\n      consentMarketing: str(userRow.consent_marketing) === 'true',\n      lang: str(userRow.lang),\n      pdnDone: t('profile.pdn_done', { when: str(userRow.consent_pdn_at) })\n    });\n  }\n\n  if (action === 'set_lang') {\n    // W114: переключатель языка таба «Профиль». Отдельного табличного шага нет\n    // (платформа не даёт создавать steps на tables 0.4.6 через MCP), поэтому\n    // действие идёт существующей веткой `profile_saved`: step_22 перезапишет\n    // тот же профиль и согласие и добавит users.lang. Метки\n    // profile_completed_at/consent_marketing_at берём сохранённые — смена языка\n    // не должна их двигать (PAR-2). Требуется заполненный профиль.\n    if (!profileDone) {\n      return Object.assign(base, { httpStatus: 400, error: 'profile_required', text: t('reg.err.profile_required') });\n    }\n    if (lang === '') {\n      return Object.assign(base, { httpStatus: 400, error: 'bad_request', text: t('reg.err.bad_request') });\n    }\n    return Object.assign(base, {\n      httpStatus: 200, ok: true, outcome: 'profile_saved', profile: storedProfile,\n      consentValue: str(userRow.consent_marketing) === 'true' ? 'true' : 'false',\n      consentMarketing: str(userRow.consent_marketing) === 'true',\n      lang: lang,\n      profileCompletedAt: str(userRow.profile_completed_at) || now,\n      consentMarketingAt: str(userRow.consent_marketing_at) || now\n    });\n  }\n\n  if (action === 'profile_save') {\n    // W50 / PAR-8: правка профиля табом; валидация та же, что в шите.\n    // PAR-1 (ревью W50 круг 1): без данного согласия табом не пишем и\n    // completed_at не взводим — иначе учёт согласия для хранимых ПД дырявый.\n    if (str(userRow.consent_pdn) !== 'true') {\n      return Object.assign(base, { httpStatus: 400, error: 'pdn_required', text: t('reg.err.pdn_required') });\n    }\n    if (!validProfile(reqProfile)) {\n      return Object.assign(base, { httpStatus: 400, error: 'validation', text: t('profile.err') });\n    }\n    // W60: таб «Профиль» — единственное место переключить согласие на\n    // рассылку без новой регистрации (владелец: «один раз отказал —\n    // больше не спрашивать, включит сам»). Пишем всегда, как и везде\n    // с PAR-2 (`consent_marketing_at` — со временем, а не только при `true`).\n    return Object.assign(base, {\n      httpStatus: 200, ok: true, outcome: 'profile_saved', profile: reqProfile,\n      consentValue: consentMarketing ? 'true' : 'false', consentMarketing: consentMarketing\n    });\n  }\n\n  if (action === 'register') {\n    // W60 (ревью после того же фикса в чате): PDN уже дан раньше — не\n    // требуем его заново от клиента при повторной регистрации. Первое\n    // согласие (alreadyConsentedPdn === false) по-прежнему обязательно.\n    if (!consentPdn && !alreadyConsentedPdn) {\n      return Object.assign(base, { httpStatus: 400, error: 'pdn_required', text: t('reg.err.pdn_required') });\n    }\n    if (eventId === '') {\n      return Object.assign(base, { httpStatus: 400, error: 'bad_request', text: t('reg.err.bad_request') });\n    }\n    const mineRow = eventRegs.find((r) => str(r.telegram_id) === telegramId);\n    const mineStatus = mineRow ? str(mineRow.status) : '';\n    if (mineStatus === 'registered' || mineStatus === 'checked_in') {\n      // IDM-1: повтор — та же регистрация, второго подтверждения нет.\n      // Стоит раньше профильного гейта (ревью W50 круг 1): уже\n      // зарегистрированный получает existing с QR, а не profile_required.\n      // W131 (ADR-0053): текст зависит от формата — на онлайне QR не обещаем.\n      return Object.assign(base, { httpStatus: 200, ok: true, outcome: 'existing', text: t(str(ev.format) === 'online' ? 'reg.already_online' : 'reg.already', { title: title }) });\n    }\n    // W50 / PAR-8: каталог регистрирует только заполненный профиль; первое\n    // касание идёт чатом (онбординг), шит профиля в каталоге — срез 6.\n    // Профиль из запроса (шит) тоже годится: валиден — пишем вместе с регистрацией.\n    let profile = storedProfile;\n    let writeProfile = false;\n    if (!profileDone) {\n      if (!validProfile(reqProfile)) {\n        return Object.assign(base, { httpStatus: 400, error: 'profile_required', text: t('reg.err.profile_required') });\n      }\n      profile = reqProfile;\n      writeProfile = true;\n    }\n    if (!ev) {\n      return Object.assign(base, { httpStatus: 404, error: 'not_found', reason: 'event_not_found', text: t('common.err.event_not_found') });\n    }\n    const evStatus = str(ev.status);\n    if (evStatus === 'cancelled') {\n      return Object.assign(base, { httpStatus: 409, error: 'declined', reason: 'event_cancelled', text: t('reg.event_cancelled') });\n    }\n    if (evStatus === 'finished') {\n      return Object.assign(base, { httpStatus: 409, error: 'declined', reason: 'event_finished', text: t('reg.event_finished') });\n    }\n    if (evStatus !== 'published') {\n      return Object.assign(base, { httpStatus: 409, error: 'declined', reason: 'not_published', text: t('reg.not_published') });\n    }\n    const deadlineIso = str(ev.reg_deadline_at);\n    const deadlineMs = deadlineIso ? parseIso(deadlineIso) : NaN;\n    if (isFinite(deadlineMs) && Date.now() > deadlineMs) {\n      return Object.assign(base, { httpStatus: 409, error: 'declined', reason: 'deadline_passed', text: t('reg.deadline_passed', { when: fmt(deadlineIso) }) });\n    }\n    // Лимит мест — capacity × (1 + overbook_pct/100), округление вверх; пустой overbook_pct = 40 (OWN-15).\n    const capacityRaw = str(ev.capacity);\n    const capacity = capacityRaw === '' ? NaN : Number(capacityRaw);\n    const overbookRaw = str(ev.overbook_pct);\n    const overbook = (overbookRaw === '' || !isFinite(Number(overbookRaw))) ? 40 : Number(overbookRaw);\n    const registeredCount = eventRegs.filter((r) => str(r.status) === 'registered').length;\n    if (isFinite(capacity)) {\n      const limit = Math.ceil(capacity * (1 + overbook / 100));\n      if (registeredCount >= limit) {\n        return Object.assign(base, { httpStatus: 409, error: 'declined', reason: 'no_seats', text: t('reg.no_seats') });\n      }\n    }\n    return Object.assign(base, {\n      httpStatus: 200, ok: true, outcome: writeProfile ? 'registered_profile' : 'registered',\n      text: t('reg.done', { title: title }),\n      regId: eventId + '-' + telegramId,\n      consentValue: consentMarketing ? 'true' : 'false',\n      consentMarketing: writeProfile ? consentMarketing : (str(userRow.consent_marketing) === 'true'),\n      profile: profile, writeProfile: writeProfile\n    });\n  }\n\n  if (action === 'cancel') {\n    if (eventId === '') {\n      return Object.assign(base, { httpStatus: 400, error: 'bad_request', text: t('reg.err.bad_request') });\n    }\n    const active = eventRegs.find((r) => str(r.telegram_id) === telegramId && str(r.status) === 'registered');\n    if (!ev || !active) {\n      return Object.assign(base, { httpStatus: 404, error: 'not_found', reason: 'not_registered', text: t('cancel.not_found') });\n    }\n    // PAR-5: сервер перепроверяет срок — опоздавший запрос получает отказ, а не отмену.\n    const startMs = parseIso(str(ev.starts_at));\n    if (isFinite(startMs) && Date.now() >= startMs) {\n      return Object.assign(base, { httpStatus: 409, error: 'declined', reason: 'too_late', text: t('cancel.too_late') });\n    }\n    return Object.assign(base, { httpStatus: 200, ok: true, outcome: 'cancelled', text: t('cancel.done', { title: title }) });\n  }\n\n  return Object.assign(base, { httpStatus: 400, error: 'bad_request', text: t('reg.err.bad_request') });\n};\n",
-                          "packageJson": "{}"
-                        }
+                        "items": "{{step_2['output'].idReadItems}}",
+                        "keepBodies": "NONE"
                       },
-                      "type": "CODE",
+                      "type": "LOOP_ON_ITEMS",
                       "valid": true
                     },
                     "settings": {
@@ -817,24 +1137,14 @@
                       },
                       "input": {
                         "columns": [
-                          "JtylZU291K7TuMn9c9F2t",
-                          "EAlXy4XsXGAeM7UrS0TIQ",
-                          "em7af2g9kyaNXC2tPNvXF",
-                          "KsKN4eTmjZN2IxrZxm5qZ",
-                          "p5TNNHUYCrHv3L6SWCRWb",
-                          "wz2jSqAxfldiP8b0YOokJ",
-                          "t89wutkSapoK3QKmZ0Vb8",
-                          "LeY6BeUOzWIyEtUFfKNbI",
-                          "KtdV8plfevjdnKlLko08q",
-                          "FpWznk9Fgl8wUXXUKolRu",
-                          "wW12TT5X2kFgLryWbnnm5",
-                          "3t75byELQCZ1ejfTADsvp"
+                          "rN5Cjn1XGBsHvUKzeACwQ",
+                          "DnY9yMa61wvgvXH85kMlt"
                         ],
                         "filters": {
                           "filters": [
                             {
                               "field": {
-                                "id": "JtylZU291K7TuMn9c9F2t",
+                                "id": "rN5Cjn1XGBsHvUKzeACwQ",
                                 "name": "telegram_id",
                                 "type": "TEXT"
                               },
@@ -845,7 +1155,7 @@
                         },
                         "limit": 1,
                         "record_ids": [],
-                        "table_id": "xHhYjhwqKdONkrYJGcBsz"
+                        "table_id": "JLPfHt5KW4PpanBBWX4V6"
                       },
                       "propertySettings": {},
                       "qadamName": "@aiqadam/qadam-tables",
@@ -1096,7 +1406,7 @@
             "targetTelegramId": "{{trigger['output'].body.telegramId}}"
           },
           "sourceCode": {
-            "code": "export const code = async (inputs) => {\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const bool = (v) => v === true || str(v).toLowerCase() === 'true';\n  const hmac = (inputs.hmac && typeof inputs.hmac === 'object') ? inputs.hmac : {};\n  const eventId = str(inputs.eventId).trim();\n  return {\n    valid: hmac.valid === true || str(hmac.valid) === 'true',\n    telegramId: str(hmac.telegramId),\n    action: str(inputs.action).trim().toLowerCase(),\n    eventId: eventId,\n    // W101: tables-find-records fail-closed на пустом значении eq. step_7/step_8\n    // фильтруют по eventIdOrNone: непустой sentinel для mine, profile_* и\n    // delete_account, где события нет; для register/cancel равен eventId.\n    eventIdOrNone: eventId !== '' ? eventId : '__none__',\n    consentPdn: bool(inputs.consentPdn),\n    consentMarketing: bool(inputs.consentMarketing),\n    profileFirst: str(inputs.profileFirst).trim(),\n    profileLast: str(inputs.profileLast).trim(),\n    profilePosition: str(inputs.profilePosition).trim(),\n    profileCompany: str(inputs.profileCompany).trim(),\n    profileCity: str(inputs.profileCity).trim(),\n    // W114: язык интерфейса из таба «Профиль». Сужение до ru|uz|en — в step_9\n    // (чужое значение станет locale прогона и записью users.lang).\n    lang: str(inputs.lang).trim().toLowerCase(),\n    // W73 (#125, ADR-0039): самоудаление аккаунта. `confirm` — явное\n    // подтверждение из шита; `targetTelegramId` — то, что пришло в теле\n    // (нормализация его не доверяет: решение в step_9, IDOR-гейт).\n    confirm: bool(inputs.confirm),\n    targetTelegramId: str(inputs.targetTelegramId).trim(),\n    now: new Date().toISOString()\n  };\n};\n",
+            "code": "export const code = async (inputs) => {\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const bool = (v) => v === true || str(v).toLowerCase() === 'true';\n  const hmac = (inputs.hmac && typeof inputs.hmac === 'object') ? inputs.hmac : {};\n  const eventId = str(inputs.eventId).trim();\n  const valid = hmac.valid === true || str(hmac.valid) === 'true';\n  const tid = str(hmac.telegramId);\n  const act = str(inputs.action).trim().toLowerCase();\n  // W148 (ADR-0060 §4): profile-get (цикл 0/1) только для действий, которым нужен ID.\n  const idReadItems = valid && /^[1-9][0-9]{0,15}$/.test(tid) && ['profile_get', 'profile_save', 'register'].indexOf(act) >= 0\n    ? [{ api: 'profile-get', body: { telegram_id: tid, fields: ['profile_first_name', 'profile_last_name', 'position', 'company', 'city', 'profile_completed_at'] } }]\n    : [];\n  return {\n    valid: hmac.valid === true || str(hmac.valid) === 'true',\n    telegramId: str(hmac.telegramId),\n    action: str(inputs.action).trim().toLowerCase(),\n    eventId: eventId,\n    // W101: tables-find-records fail-closed на пустом значении eq. step_7/step_8\n    // фильтруют по eventIdOrNone: непустой sentinel для mine, profile_* и\n    // delete_account, где события нет; для register/cancel равен eventId.\n    eventIdOrNone: eventId !== '' ? eventId : '__none__',\n    consentPdn: bool(inputs.consentPdn),\n    consentMarketing: bool(inputs.consentMarketing),\n    profileFirst: str(inputs.profileFirst).trim(),\n    profileLast: str(inputs.profileLast).trim(),\n    profilePosition: str(inputs.profilePosition).trim(),\n    profileCompany: str(inputs.profileCompany).trim(),\n    profileCity: str(inputs.profileCity).trim(),\n    // W114: язык интерфейса из таба «Профиль». Сужение до ru|uz|en — в step_9\n    // (чужое значение станет locale прогона и записью users.lang).\n    lang: str(inputs.lang).trim().toLowerCase(),\n    // W73 (#125, ADR-0039): самоудаление аккаунта. `confirm` — явное\n    // подтверждение из шита; `targetTelegramId` — то, что пришло в теле\n    // (нормализация его не доверяет: решение в step_9, IDOR-гейт).\n    confirm: bool(inputs.confirm),\n    targetTelegramId: str(inputs.targetTelegramId).trim(),\n    now: new Date().toISOString(),\n    idReadItems: idReadItems\n  };\n};",
             "packageJson": "{}"
           }
         },

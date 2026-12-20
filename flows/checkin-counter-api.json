@@ -162,7 +162,8 @@
                           "name": "revoked_at",
                           "type": "DATE"
                         },
-                        "operator": "not_exists"
+                        "operator": "not_exists",
+                        "value": ""
                       }
                     ]
                   },

@@ -475,6 +475,7 @@
               "input": {
                 "fields": {
                   "body": {
+                    "comment": "",
                     "error": "invalid_init_data",
                     "given": false,
                     "ok": false,

@@ -42,6 +42,7 @@
                           }
                         },
                         "input": {
+                          "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                           "chat_id": "{{trigger['output'].data.chatId}}",
                           "disable_notification": false,
                           "format": "None",
@@ -73,6 +74,7 @@
                             }
                           },
                           "input": {
+                            "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                             "chat_id": "{{trigger['output'].data.chatId}}",
                             "disable_notification": false,
                             "format": "None",

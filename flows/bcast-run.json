@@ -30,123 +30,78 @@
                   "displayName": "read segment regs",
                   "name": "step_9",
                   "nextAction": {
-                    "displayName": "read consent base",
+                    "displayName": "subscribers: mailing page slots",
+                    "logInput": false,
+                    "logOutput": false,
                     "name": "step_10",
                     "nextAction": {
-                      "displayName": "member csv",
-                      "name": "step_11",
-                      "nextAction": {
-                        "displayName": "read members blocked",
-                        "name": "step_12",
+                      "displayName": "subscribers: mailing pages",
+                      "firstLoopAction": {
+                        "displayName": "subscribers: read cursor",
+                        "logInput": false,
+                        "logOutput": false,
+                        "name": "step_56",
                         "nextAction": {
-                          "displayName": "assemble members",
-                          "name": "step_13",
+                          "displayName": "subscribers: page plan",
+                          "logInput": false,
+                          "logOutput": false,
+                          "name": "step_57",
                           "nextAction": {
-                            "children": [
-                              {
-                                "displayName": "close empty broadcast",
-                                "name": "step_15",
-                                "nextAction": {
-                                  "displayName": "read event for report",
-                                  "name": "step_16",
-                                  "nextAction": {
-                                    "displayName": "empty report",
-                                    "name": "step_17",
-                                    "nextAction": {
-                                      "displayName": "send empty report",
-                                      "name": "step_18",
-                                      "settings": {
-                                        "actionName": "send_text_message",
-                                        "errorHandlingOptions": {
-                                          "continueOnFailure": {
-                                            "value": false
-                                          },
-                                          "retryOnFailure": {
-                                            "value": false
-                                          }
-                                        },
-                                        "input": {
-                                          "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
-                                          "chat_id": "{{step_17['output'].authorChat}}",
-                                          "disable_notification": false,
-                                          "format": "None",
-                                          "message": "{{step_17['output'].text}}",
-                                          "protect_content": false,
-                                          "web_page_preview": false
-                                        },
-                                        "propertySettings": {},
-                                        "qadamName": "@aiqadam/qadam-telegram-bot",
-                                        "qadamVersion": "0.9.0"
-                                      },
-                                      "type": "PIECE",
-                                      "valid": true
-                                    },
-                                    "settings": {
-                                      "errorHandlingOptions": {
-                                        "continueOnFailure": {
-                                          "value": false
-                                        },
-                                        "retryOnFailure": {
-                                          "value": false
-                                        }
-                                      },
-                                      "input": {
-                                        "eventId": "{{step_4['output'].eventId}}",
-                                        "eventRecords": "{{step_16['output']}}",
-                                        "failed": 0,
-                                        "fallbackChat": "{{trigger['output'].data.chatId}}",
-                                        "sent": 0,
-                                        "texts": {
-                                          "bcast.empty_segment": "{{$t['bcast.empty_segment']}}",
-                                          "bcast.finished": "{{$t['bcast.finished']}}"
-                                        },
-                                        "total": 0
-                                      },
-                                      "sourceCode": {
-                                        "code": "export const code = async (inputs) => {\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const arr = (src) => Array.isArray(src) ? src : (src && Array.isArray(src.records) ? src.records : []);\n  const flat = (rec) => {\n    const out = {};\n    const cells = (rec && rec.cells) || {};\n    Object.keys(cells).forEach((fid) => {\n      const c = cells[fid];\n      if (c && typeof c === 'object' && typeof c.fieldName === 'string') out[c.fieldName] = c.value === undefined || c.value === null ? '' : String(c.value);\n    });\n    return out;\n  };\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  const t = (k, vars) => {\n    let s = String(texts[k] || k);\n    if (vars) Object.keys(vars).forEach((key) => { s = s.split('{' + key + '}').join(String(vars[key])); });\n    return s;\n  };\n  const ev = arr(inputs.eventRecords).map(flat).filter((e) => str(e.id) === str(inputs.eventId))[0];\n  const authorChat = ev ? str(ev.staff_id) : '';\n  const total = Number(inputs.total) || 0;\n  const text = total === 0\n    ? t('bcast.empty_segment')\n    : t('bcast.finished', { sent: Number(inputs.sent) || 0, failed: Number(inputs.failed) || 0 });\n  return { text: text, authorChat: authorChat !== '' ? authorChat : str(inputs.fallbackChat) };\n};",
-                                        "packageJson": "{}"
-                                      }
-                                    },
-                                    "type": "CODE",
-                                    "valid": true
+                            "displayName": "subscribers: profile-batch mailing (0 or 1)",
+                            "firstLoopAction": {
+                              "displayName": "subscribers: call ID profile-batch",
+                              "logInput": false,
+                              "logOutput": false,
+                              "name": "step_59",
+                              "settings": {
+                                "actionName": "callFlow",
+                                "errorHandlingOptions": {
+                                  "continueOnFailure": {
+                                    "value": false
                                   },
-                                  "settings": {
-                                    "actionName": "tables-find-records",
-                                    "errorHandlingOptions": {
-                                      "continueOnFailure": {
-                                        "value": false
-                                      },
-                                      "retryOnFailure": {
-                                        "value": false
-                                      }
-                                    },
-                                    "input": {
-                                      "columns": [
-                                        "39qJ4o2MYyNYsT2VtxfcK",
-                                        "6KqxIPre6r76ycWhCX8uU"
-                                      ],
-                                      "filters": {
-                                        "filters": [
-                                          {
-                                            "field": "id",
-                                            "operator": "eq",
-                                            "value": "{{step_2['output'].eventIdOrNone}}"
-                                          }
-                                        ]
-                                      },
-                                      "limit": 1,
-                                      "record_ids": [],
-                                      "table_id": "R4aSQpLZvw7d3u6DVOSjH"
-                                    },
-                                    "propertySettings": {},
-                                    "qadamName": "@aiqadam/qadam-tables",
-                                    "qadamVersion": "0.5.1"
-                                  },
-                                  "type": "PIECE",
-                                  "valid": true
+                                  "retryOnFailure": {
+                                    "value": false
+                                  }
                                 },
+                                "input": {
+                                  "executionMode": "inline",
+                                  "flow": {
+                                    "exampleData": {
+                                      "sampleData": {}
+                                    },
+                                    "externalId": "4RfJjWReJ5hqBWAZtpOOY"
+                                  },
+                                  "flowProps": {
+                                    "payload": {
+                                      "api": "{{step_58['output'].item.api}}",
+                                      "body": "{{step_58['output'].item.body}}"
+                                    }
+                                  },
+                                  "mode": "simple",
+                                  "waitForResponse": true
+                                },
+                                "propertySettings": {},
+                                "qadamName": "@aiqadam/qadam-subflows",
+                                "qadamVersion": "0.4.17"
+                              },
+                              "type": "PIECE",
+                              "valid": true
+                            },
+                            "logInput": false,
+                            "logOutput": false,
+                            "name": "step_58",
+                            "nextAction": {
+                              "displayName": "subscribers: next cursor",
+                              "logInput": false,
+                              "logOutput": false,
+                              "name": "step_60",
+                              "nextAction": {
+                                "displayName": "subscribers: save cursor",
+                                "logInput": false,
+                                "logOutput": false,
+                                "name": "step_61",
                                 "settings": {
-                                  "actionName": "tables-upsert-records",
+                                  "actionName": "put",
                                   "errorHandlingOptions": {
                                     "continueOnFailure": {
                                       "value": false
@@ -156,207 +111,48 @@
                                     }
                                   },
                                   "input": {
-                                    "key_columns": [
-                                      "AXQRMe7knv8NFDCckziRD"
-                                    ],
-                                    "table_id": "XrygYF5Q4EUOKkaBFallb",
-                                    "values": {
-                                      "values": [
-                                        {
-                                          "6ITY7K1B8OgqL0lm2Idbg": "done",
-                                          "AXQRMe7knv8NFDCckziRD": "{{step_4['output'].bid}}",
-                                          "YGr4kZEcE1b8zdZE3eqcV": 0,
-                                          "ltKozKZzGOMZegnWFHmPU": 0,
-                                          "yevE4jElXPvczO4LTt2Yj": "{{step_13['output'].nowIso}}",
-                                          "zSTccFLKPqYSbEqrEL2Gl": 0
-                                        }
-                                      ]
-                                    }
+                                    "key": "mlc",
+                                    "store_scope": "RUN",
+                                    "value": "{{step_60['output'].next}}"
                                   },
                                   "propertySettings": {},
-                                  "qadamName": "@aiqadam/qadam-tables",
-                                  "qadamVersion": "0.5.1"
+                                  "qadamName": "@aiqadam/qadam-store",
+                                  "qadamVersion": "0.7.0"
                                 },
                                 "type": "PIECE",
                                 "valid": true
                               },
-                              {
-                                "displayName": "open running",
-                                "name": "step_19",
-                                "nextAction": {
-                                  "displayName": "fill targets",
-                                  "firstLoopAction": {
-                                    "displayName": "upsert pending target",
-                                    "name": "step_21",
-                                    "settings": {
-                                      "actionName": "tables-upsert-records",
-                                      "errorHandlingOptions": {
-                                        "continueOnFailure": {
-                                          "value": false
-                                        },
-                                        "retryOnFailure": {
-                                          "value": false
-                                        }
-                                      },
-                                      "input": {
-                                        "key_columns": [
-                                          "P9k6Pfcwfn67JQHQHQBle",
-                                          "vzeXDhJwTFpXrbt04g5HY"
-                                        ],
-                                        "table_id": "PAH81WchbaOixGXSdFBK1",
-                                        "values": {
-                                          "values": [
-                                            {
-                                              "Lb9mpTnwSeth8eDRp0zpU": "pending",
-                                              "P9k6Pfcwfn67JQHQHQBle": "{{step_4['output'].bid}}",
-                                              "vzeXDhJwTFpXrbt04g5HY": "{{step_20['output'].item.telegramId}}"
-                                            }
-                                          ]
-                                        }
-                                      },
-                                      "propertySettings": {},
-                                      "qadamName": "@aiqadam/qadam-tables",
-                                      "qadamVersion": "0.5.1"
-                                    },
-                                    "type": "PIECE",
-                                    "valid": true
+                              "settings": {
+                                "errorHandlingOptions": {
+                                  "continueOnFailure": {
+                                    "value": false
                                   },
-                                  "name": "step_20",
-                                  "nextAction": {
-                                    "displayName": "send started",
-                                    "name": "step_22",
-                                    "nextAction": {
-                                      "displayName": "call send phase",
-                                      "name": "step_23",
-                                      "settings": {
-                                        "actionName": "callFlow",
-                                        "errorHandlingOptions": {
-                                          "continueOnFailure": {
-                                            "value": false
-                                          },
-                                          "retryOnFailure": {
-                                            "value": false
-                                          }
-                                        },
-                                        "input": {
-                                          "executionMode": "queue",
-                                          "flow": {
-                                            "exampleData": {
-                                              "broadcastId": "abc",
-                                              "chatId": "322876545",
-                                              "phase": "start",
-                                              "telegramId": "322876545"
-                                            },
-                                            "externalId": "0yVrF1tXfvdPTqSnCNFL4"
-                                          },
-                                          "flowProps": {
-                                            "payload": {
-                                              "broadcastId": "{{step_4['output'].bid}}",
-                                              "chatId": "{{trigger['output'].data.chatId}}",
-                                              "phase": "send",
-                                              "telegramId": "{{trigger['output'].data.telegramId}}"
-                                            }
-                                          },
-                                          "mode": "simple",
-                                          "waitForResponse": false
-                                        },
-                                        "propertySettings": {},
-                                        "qadamName": "@aiqadam/qadam-subflows",
-                                        "qadamVersion": "0.4.17"
-                                      },
-                                      "type": "PIECE",
-                                      "valid": true
-                                    },
-                                    "settings": {
-                                      "actionName": "send_text_message",
-                                      "errorHandlingOptions": {
-                                        "continueOnFailure": {
-                                          "value": false
-                                        },
-                                        "retryOnFailure": {
-                                          "value": false
-                                        }
-                                      },
-                                      "input": {
-                                        "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
-                                        "chat_id": "{{trigger['output'].data.chatId}}",
-                                        "disable_notification": false,
-                                        "format": "None",
-                                        "message": "{{step_13['output'].startedText}}",
-                                        "protect_content": false,
-                                        "web_page_preview": false
-                                      },
-                                      "propertySettings": {},
-                                      "qadamName": "@aiqadam/qadam-telegram-bot",
-                                      "qadamVersion": "0.9.0"
-                                    },
-                                    "type": "PIECE",
-                                    "valid": true
-                                  },
-                                  "settings": {
-                                    "items": "{{step_13['output'].members}}"
-                                  },
-                                  "type": "LOOP_ON_ITEMS",
-                                  "valid": true
+                                  "retryOnFailure": {
+                                    "value": false
+                                  }
                                 },
-                                "settings": {
-                                  "actionName": "tables-upsert-records",
-                                  "errorHandlingOptions": {
-                                    "continueOnFailure": {
-                                      "value": false
-                                    },
-                                    "retryOnFailure": {
-                                      "value": false
-                                    }
-                                  },
-                                  "input": {
-                                    "key_columns": [
-                                      "AXQRMe7knv8NFDCckziRD"
-                                    ],
-                                    "table_id": "XrygYF5Q4EUOKkaBFallb",
-                                    "values": {
-                                      "values": [
-                                        {
-                                          "6ITY7K1B8OgqL0lm2Idbg": "running",
-                                          "AXQRMe7knv8NFDCckziRD": "{{step_4['output'].bid}}",
-                                          "GEb4WuGSUofCWNtAz8uBs": "{{step_13['output'].nowIso}}",
-                                          "YGr4kZEcE1b8zdZE3eqcV": "{{step_13['output'].total}}"
-                                        }
-                                      ]
-                                    }
-                                  },
-                                  "propertySettings": {},
-                                  "qadamName": "@aiqadam/qadam-tables",
-                                  "qadamVersion": "0.5.1"
+                                "input": {
+                                  "collected": "{{step_58['output'].collected}}",
+                                  "index": "{{step_55['output'].item}}",
+                                  "stage": "next",
+                                  "stored": "{{step_56['output']}}"
                                 },
-                                "type": "PIECE",
-                                "valid": true
-                              }
-                            ],
-                            "displayName": "empty segment?",
-                            "name": "step_14",
-                            "settings": {
-                              "branches": [
-                                {
-                                  "branchName": "empty",
-                                  "branchType": "CONDITION",
-                                  "conditions": [
-                                    [
-                                      {
-                                        "firstValue": "{{step_13['output'].empty}}",
-                                        "operator": "BOOLEAN_IS_TRUE"
-                                      }
-                                    ]
-                                  ]
-                                },
-                                {
-                                  "branchName": "Otherwise",
-                                  "branchType": "FALLBACK"
+                                "sourceCode": {
+                                  "code": "// id-mailing-pages (ADR-0060 §4): the mailing audience by profile-batch mailing, page by page; the cursor lives in\n// Store (scope RUN) between iterations of a slot loop. Ids are PD: log off.\nexport const code = async (inputs) => {\n  const str = (v) => (v === undefined || v === null ? '' : String(v));\n  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);\n  const ID = /^[1-9][0-9]{0,15}$/;\n  const DONE = '<done>';\n  const ERR = '<err>';\n  const stage = str(inputs.stage);\n  if (stage === 'slots') {\n    const n = Number(inputs.maxPages);\n    const max = Number.isInteger(n) && n >= 1 && n <= 100 ? n : 40;\n    return { slots: Array.from({ length: max }, (_, i) => i) };\n  }\n  const index = Number(inputs.index);\n  const stored = str(inputs.stored);\n  if (stage === 'page') {\n    let cursor = null;\n    if (index === 0 && stored === '') cursor = '';\n    else if (index > 0 && ID.test(stored)) cursor = stored;\n    return { items: cursor === null ? [] : [{ api: 'profile-batch', body: { mode: 'mailing', fields: [], cursor } }] };\n  }\n  if (stage === 'next') {\n    const called = (index === 0 && stored === '') || (index > 0 && ID.test(stored));\n    if (!called) return { next: stored === DONE ? DONE : ERR, ids: [] };\n    const list = Array.isArray(inputs.collected) ? inputs.collected : [];\n    const r = isObj(list[0]) ? list[0] : {};\n    const b = isObj(r.body) ? r.body : {};\n    if (!(r.ok === true && r.status === 200 && b.ok === true && Array.isArray(b.profiles))) return { next: ERR, ids: [] };\n    const ids = b.profiles.map((p) => (isObj(p) ? str(p.telegram_id) : '')).filter((id) => ID.test(id));\n    const nc = str(b.next_cursor);\n    return { next: nc === '' ? DONE : (ID.test(nc) && nc > stored ? nc : ERR), ids };\n  }\n  // stage merge: every slot answered, none failed, the last one reached the end — else refuse (§6).\n  const pages = Array.isArray(inputs.pages) ? inputs.pages : [];\n  if (pages.length === 0 || pages.some((p) => !isObj(p) || p.next === ERR) || pages[pages.length - 1].next !== DONE) throw new Error('id_unavailable');\n  const blocked = new Set();\n  const rows = Array.isArray(inputs.blockedRows) ? inputs.blockedRows : (isObj(inputs.blockedRows) && Array.isArray(inputs.blockedRows.records) ? inputs.blockedRows.records : []);\n  rows.forEach((rec) => {\n    const out = {};\n    Object.values((rec && rec.cells) || {}).forEach((c) => { if (isObj(c) && typeof c.fieldName === 'string') out[c.fieldName] = str(c.value); });\n    if (out.blocked_bot === 'true' && ID.test(out.telegram_id)) blocked.add(out.telegram_id);\n  });\n  const seen = new Set();\n  const ids = [];\n  pages.forEach((p) => (Array.isArray(p.ids) ? p.ids : []).forEach((id) => { if (ID.test(str(id)) && !seen.has(id)) { seen.add(id); ids.push(id); } }));\n  const reachable = ids.filter((id) => !blocked.has(id));\n  const records = ids.map((id) => ({ cells: {\n    telegram_id: { fieldName: 'telegram_id', value: id },\n    consent_marketing: { fieldName: 'consent_marketing', value: 'true' },\n    blocked_bot: { fieldName: 'blocked_bot', value: blocked.has(id) ? 'true' : '' }\n  } }));\n  return { ids, reachable, count: reachable.length, records };\n};",
+                                  "packageJson": "{}"
                                 }
-                              ],
-                              "executionType": "EXECUTE_FIRST_MATCH"
+                              },
+                              "type": "CODE",
+                              "valid": true
                             },
-                            "type": "ROUTER",
+                            "settings": {
+                              "collect": {
+                                "value": "{{ { ok: step_59['output'].data.ok, status: step_59['output'].data.status, body: step_59['output'].data.body, reason: step_59['output'].data.reason } }}"
+                              },
+                              "items": "{{step_57['output'].items}}",
+                              "keepBodies": "NONE"
+                            },
+                            "type": "LOOP_ON_ITEMS",
                             "valid": true
                           },
                           "settings": {
@@ -369,18 +165,485 @@
                               }
                             },
                             "input": {
-                              "consentRecords": "{{step_10['output']}}",
-                              "eventId": "{{step_4['output'].eventId}}",
-                              "nowIso": "unused",
-                              "regRecords": "{{step_9['output']}}",
-                              "segment": "{{step_4['output'].segment}}",
-                              "texts": {
-                                "bcast.started": "{{$t['bcast.started']}}"
-                              },
-                              "usersByIdsRecords": "{{step_12['output']}}"
+                              "index": "{{step_55['output'].item}}",
+                              "stage": "page",
+                              "stored": "{{step_56['output']}}"
                             },
                             "sourceCode": {
-                              "code": "export const code = async (inputs) => {\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const arr = (src) => Array.isArray(src) ? src : (src && Array.isArray(src.records) ? src.records : []);\n  const flat = (rec) => {\n    const out = {};\n    const cells = (rec && rec.cells) || {};\n    Object.keys(cells).forEach((fid) => {\n      const c = cells[fid];\n      if (c && typeof c === 'object' && typeof c.fieldName === 'string') out[c.fieldName] = c.value === undefined || c.value === null ? '' : String(c.value);\n    });\n    return out;\n  };\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  const t = (k, vars) => {\n    let s = String(texts[k] || k);\n    if (vars) Object.keys(vars).forEach((key) => { s = s.split('{' + key + '}').join(String(vars[key])); });\n    return s;\n  };\n  const seg = str(inputs.segment);\n  const blocked = {};\n  arr(inputs.usersByIdsRecords).map(flat).forEach((u) => {\n    if (str(u.blocked_bot) === 'true') blocked[str(u.telegram_id)] = true;\n  });\n  arr(inputs.consentRecords).map(flat).forEach((u) => {\n    if (str(u.blocked_bot) === 'true') blocked[str(u.telegram_id)] = true;\n  });\n  let ids = [];\n  if (seg === 'all_consent') {\n    ids = arr(inputs.consentRecords).map(flat)\n      .filter((u) => str(u.consent_marketing) === 'true' && str(u.telegram_id) !== '' && !blocked[str(u.telegram_id)])\n      .map((u) => str(u.telegram_id));\n  } else {\n    const regs = arr(inputs.regRecords).map(flat)\n      .filter((r) => str(r.event_id) === str(inputs.eventId) && str(r.status) === 'registered');\n    const registeredIds = {};\n    const attended = {};\n    regs.forEach((r) => {\n      registeredIds[str(r.telegram_id)] = true;\n      if (str(r.checked_in_at) !== '') attended[str(r.telegram_id)] = true;\n    });\n    if (seg === 'no_reg') {\n      // OWN-9 п.5 (ADR-0057): consent-база минус зарегистрированные на событие.\n      ids = arr(inputs.consentRecords).map(flat)\n        .filter((u) => str(u.consent_marketing) === 'true' && str(u.telegram_id) !== '' && registeredIds[str(u.telegram_id)] !== true && !blocked[str(u.telegram_id)])\n        .map((u) => str(u.telegram_id));\n    } else if (seg === 'attended') {\n      ids = Object.keys(attended);\n    } else if (seg === 'no_show') {\n      ids = regs.filter((r) => str(r.checked_in_at) === '' && !attended[str(r.telegram_id)]).map((r) => str(r.telegram_id));\n    } else {\n      ids = regs.map((r) => str(r.telegram_id));\n    }\n    ids = ids.filter((id) => id !== '' && !blocked[id]);\n  }\n  const seen = {};\n  ids = ids.filter((id) => { if (seen[id]) return false; seen[id] = true; return true; });\n  const members = ids.map((id) => ({ telegramId: id }));\n  return {\n    members: members, total: members.length, empty: members.length === 0,\n    startedText: t('bcast.started', { count: members.length }),\n    nowIso: new Date().toISOString(),\n  };\n};",
+                              "code": "// id-mailing-pages (ADR-0060 §4): the mailing audience by profile-batch mailing, page by page; the cursor lives in\n// Store (scope RUN) between iterations of a slot loop. Ids are PD: log off.\nexport const code = async (inputs) => {\n  const str = (v) => (v === undefined || v === null ? '' : String(v));\n  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);\n  const ID = /^[1-9][0-9]{0,15}$/;\n  const DONE = '<done>';\n  const ERR = '<err>';\n  const stage = str(inputs.stage);\n  if (stage === 'slots') {\n    const n = Number(inputs.maxPages);\n    const max = Number.isInteger(n) && n >= 1 && n <= 100 ? n : 40;\n    return { slots: Array.from({ length: max }, (_, i) => i) };\n  }\n  const index = Number(inputs.index);\n  const stored = str(inputs.stored);\n  if (stage === 'page') {\n    let cursor = null;\n    if (index === 0 && stored === '') cursor = '';\n    else if (index > 0 && ID.test(stored)) cursor = stored;\n    return { items: cursor === null ? [] : [{ api: 'profile-batch', body: { mode: 'mailing', fields: [], cursor } }] };\n  }\n  if (stage === 'next') {\n    const called = (index === 0 && stored === '') || (index > 0 && ID.test(stored));\n    if (!called) return { next: stored === DONE ? DONE : ERR, ids: [] };\n    const list = Array.isArray(inputs.collected) ? inputs.collected : [];\n    const r = isObj(list[0]) ? list[0] : {};\n    const b = isObj(r.body) ? r.body : {};\n    if (!(r.ok === true && r.status === 200 && b.ok === true && Array.isArray(b.profiles))) return { next: ERR, ids: [] };\n    const ids = b.profiles.map((p) => (isObj(p) ? str(p.telegram_id) : '')).filter((id) => ID.test(id));\n    const nc = str(b.next_cursor);\n    return { next: nc === '' ? DONE : (ID.test(nc) && nc > stored ? nc : ERR), ids };\n  }\n  // stage merge: every slot answered, none failed, the last one reached the end — else refuse (§6).\n  const pages = Array.isArray(inputs.pages) ? inputs.pages : [];\n  if (pages.length === 0 || pages.some((p) => !isObj(p) || p.next === ERR) || pages[pages.length - 1].next !== DONE) throw new Error('id_unavailable');\n  const blocked = new Set();\n  const rows = Array.isArray(inputs.blockedRows) ? inputs.blockedRows : (isObj(inputs.blockedRows) && Array.isArray(inputs.blockedRows.records) ? inputs.blockedRows.records : []);\n  rows.forEach((rec) => {\n    const out = {};\n    Object.values((rec && rec.cells) || {}).forEach((c) => { if (isObj(c) && typeof c.fieldName === 'string') out[c.fieldName] = str(c.value); });\n    if (out.blocked_bot === 'true' && ID.test(out.telegram_id)) blocked.add(out.telegram_id);\n  });\n  const seen = new Set();\n  const ids = [];\n  pages.forEach((p) => (Array.isArray(p.ids) ? p.ids : []).forEach((id) => { if (ID.test(str(id)) && !seen.has(id)) { seen.add(id); ids.push(id); } }));\n  const reachable = ids.filter((id) => !blocked.has(id));\n  const records = ids.map((id) => ({ cells: {\n    telegram_id: { fieldName: 'telegram_id', value: id },\n    consent_marketing: { fieldName: 'consent_marketing', value: 'true' },\n    blocked_bot: { fieldName: 'blocked_bot', value: blocked.has(id) ? 'true' : '' }\n  } }));\n  return { ids, reachable, count: reachable.length, records };\n};",
+                              "packageJson": "{}"
+                            }
+                          },
+                          "type": "CODE",
+                          "valid": true
+                        },
+                        "settings": {
+                          "actionName": "get",
+                          "errorHandlingOptions": {
+                            "continueOnFailure": {
+                              "value": false
+                            },
+                            "retryOnFailure": {
+                              "value": false
+                            }
+                          },
+                          "input": {
+                            "defaultValue": "",
+                            "key": "mlc",
+                            "store_scope": "RUN"
+                          },
+                          "propertySettings": {},
+                          "qadamName": "@aiqadam/qadam-store",
+                          "qadamVersion": "0.7.0"
+                        },
+                        "type": "PIECE",
+                        "valid": true
+                      },
+                      "logInput": false,
+                      "logOutput": false,
+                      "name": "step_55",
+                      "nextAction": {
+                        "displayName": "subscribers: read blocked (bot_contacts)",
+                        "logInput": false,
+                        "logOutput": false,
+                        "name": "step_62",
+                        "nextAction": {
+                          "displayName": "subscribers: merge pages minus blocked",
+                          "logInput": false,
+                          "logOutput": false,
+                          "name": "step_63",
+                          "nextAction": {
+                            "displayName": "member csv",
+                            "logOutput": false,
+                            "name": "step_11",
+                            "nextAction": {
+                              "displayName": "read members blocked (bot_contacts)",
+                              "logInput": false,
+                              "logOutput": false,
+                              "name": "step_12",
+                              "nextAction": {
+                                "displayName": "assemble members",
+                                "logInput": false,
+                                "logOutput": false,
+                                "name": "step_13",
+                                "nextAction": {
+                                  "children": [
+                                    {
+                                      "displayName": "close empty broadcast",
+                                      "name": "step_15",
+                                      "nextAction": {
+                                        "displayName": "read event for report",
+                                        "name": "step_16",
+                                        "nextAction": {
+                                          "displayName": "empty report",
+                                          "name": "step_17",
+                                          "nextAction": {
+                                            "displayName": "send empty report",
+                                            "name": "step_18",
+                                            "settings": {
+                                              "actionName": "send_text_message",
+                                              "errorHandlingOptions": {
+                                                "continueOnFailure": {
+                                                  "value": false
+                                                },
+                                                "retryOnFailure": {
+                                                  "value": false
+                                                }
+                                              },
+                                              "input": {
+                                                "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
+                                                "chat_id": "{{step_17['output'].authorChat}}",
+                                                "disable_notification": false,
+                                                "format": "None",
+                                                "message": "{{step_17['output'].text}}",
+                                                "protect_content": false,
+                                                "web_page_preview": false
+                                              },
+                                              "propertySettings": {},
+                                              "qadamName": "@aiqadam/qadam-telegram-bot",
+                                              "qadamVersion": "0.9.0"
+                                            },
+                                            "type": "PIECE",
+                                            "valid": true
+                                          },
+                                          "settings": {
+                                            "errorHandlingOptions": {
+                                              "continueOnFailure": {
+                                                "value": false
+                                              },
+                                              "retryOnFailure": {
+                                                "value": false
+                                              }
+                                            },
+                                            "input": {
+                                              "eventId": "{{step_4['output'].eventId}}",
+                                              "eventRecords": "{{step_16['output']}}",
+                                              "failed": 0,
+                                              "fallbackChat": "{{trigger['output'].data.chatId}}",
+                                              "sent": 0,
+                                              "texts": {
+                                                "bcast.empty_segment": "{{$t['bcast.empty_segment']}}",
+                                                "bcast.finished": "{{$t['bcast.finished']}}"
+                                              },
+                                              "total": 0
+                                            },
+                                            "sourceCode": {
+                                              "code": "export const code = async (inputs) => {\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const arr = (src) => Array.isArray(src) ? src : (src && Array.isArray(src.records) ? src.records : []);\n  const flat = (rec) => {\n    const out = {};\n    const cells = (rec && rec.cells) || {};\n    Object.keys(cells).forEach((fid) => {\n      const c = cells[fid];\n      if (c && typeof c === 'object' && typeof c.fieldName === 'string') out[c.fieldName] = c.value === undefined || c.value === null ? '' : String(c.value);\n    });\n    return out;\n  };\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  const t = (k, vars) => {\n    let s = String(texts[k] || k);\n    if (vars) Object.keys(vars).forEach((key) => { s = s.split('{' + key + '}').join(String(vars[key])); });\n    return s;\n  };\n  const ev = arr(inputs.eventRecords).map(flat).filter((e) => str(e.id) === str(inputs.eventId))[0];\n  const authorChat = ev ? str(ev.staff_id) : '';\n  const total = Number(inputs.total) || 0;\n  const text = total === 0\n    ? t('bcast.empty_segment')\n    : t('bcast.finished', { sent: Number(inputs.sent) || 0, failed: Number(inputs.failed) || 0 });\n  return { text: text, authorChat: authorChat !== '' ? authorChat : str(inputs.fallbackChat) };\n};",
+                                              "packageJson": "{}"
+                                            }
+                                          },
+                                          "type": "CODE",
+                                          "valid": true
+                                        },
+                                        "settings": {
+                                          "actionName": "tables-find-records",
+                                          "errorHandlingOptions": {
+                                            "continueOnFailure": {
+                                              "value": false
+                                            },
+                                            "retryOnFailure": {
+                                              "value": false
+                                            }
+                                          },
+                                          "input": {
+                                            "columns": [
+                                              "39qJ4o2MYyNYsT2VtxfcK",
+                                              "6KqxIPre6r76ycWhCX8uU"
+                                            ],
+                                            "filters": {
+                                              "filters": [
+                                                {
+                                                  "field": "id",
+                                                  "operator": "eq",
+                                                  "value": "{{step_2['output'].eventIdOrNone}}"
+                                                }
+                                              ]
+                                            },
+                                            "limit": 1,
+                                            "record_ids": [],
+                                            "table_id": "R4aSQpLZvw7d3u6DVOSjH"
+                                          },
+                                          "propertySettings": {},
+                                          "qadamName": "@aiqadam/qadam-tables",
+                                          "qadamVersion": "0.5.1"
+                                        },
+                                        "type": "PIECE",
+                                        "valid": true
+                                      },
+                                      "settings": {
+                                        "actionName": "tables-upsert-records",
+                                        "errorHandlingOptions": {
+                                          "continueOnFailure": {
+                                            "value": false
+                                          },
+                                          "retryOnFailure": {
+                                            "value": false
+                                          }
+                                        },
+                                        "input": {
+                                          "key_columns": [
+                                            "AXQRMe7knv8NFDCckziRD"
+                                          ],
+                                          "table_id": "XrygYF5Q4EUOKkaBFallb",
+                                          "values": {
+                                            "values": [
+                                              {
+                                                "6ITY7K1B8OgqL0lm2Idbg": "done",
+                                                "AXQRMe7knv8NFDCckziRD": "{{step_4['output'].bid}}",
+                                                "YGr4kZEcE1b8zdZE3eqcV": 0,
+                                                "ltKozKZzGOMZegnWFHmPU": 0,
+                                                "yevE4jElXPvczO4LTt2Yj": "{{step_13['output'].nowIso}}",
+                                                "zSTccFLKPqYSbEqrEL2Gl": 0
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "propertySettings": {},
+                                        "qadamName": "@aiqadam/qadam-tables",
+                                        "qadamVersion": "0.5.1"
+                                      },
+                                      "type": "PIECE",
+                                      "valid": true
+                                    },
+                                    {
+                                      "displayName": "open running",
+                                      "name": "step_19",
+                                      "nextAction": {
+                                        "displayName": "fill targets",
+                                        "firstLoopAction": {
+                                          "displayName": "upsert pending target",
+                                          "name": "step_21",
+                                          "settings": {
+                                            "actionName": "tables-upsert-records",
+                                            "errorHandlingOptions": {
+                                              "continueOnFailure": {
+                                                "value": false
+                                              },
+                                              "retryOnFailure": {
+                                                "value": false
+                                              }
+                                            },
+                                            "input": {
+                                              "key_columns": [
+                                                "P9k6Pfcwfn67JQHQHQBle",
+                                                "vzeXDhJwTFpXrbt04g5HY"
+                                              ],
+                                              "table_id": "PAH81WchbaOixGXSdFBK1",
+                                              "values": {
+                                                "values": [
+                                                  {
+                                                    "Lb9mpTnwSeth8eDRp0zpU": "pending",
+                                                    "P9k6Pfcwfn67JQHQHQBle": "{{step_4['output'].bid}}",
+                                                    "vzeXDhJwTFpXrbt04g5HY": "{{step_20['output'].item.telegramId}}"
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            "propertySettings": {},
+                                            "qadamName": "@aiqadam/qadam-tables",
+                                            "qadamVersion": "0.5.1"
+                                          },
+                                          "type": "PIECE",
+                                          "valid": true
+                                        },
+                                        "name": "step_20",
+                                        "nextAction": {
+                                          "displayName": "send started",
+                                          "name": "step_22",
+                                          "nextAction": {
+                                            "displayName": "call send phase",
+                                            "name": "step_23",
+                                            "settings": {
+                                              "actionName": "callFlow",
+                                              "errorHandlingOptions": {
+                                                "continueOnFailure": {
+                                                  "value": false
+                                                },
+                                                "retryOnFailure": {
+                                                  "value": false
+                                                }
+                                              },
+                                              "input": {
+                                                "executionMode": "queue",
+                                                "flow": {
+                                                  "exampleData": {
+                                                    "broadcastId": "abc",
+                                                    "chatId": "322876545",
+                                                    "phase": "start",
+                                                    "telegramId": "322876545"
+                                                  },
+                                                  "externalId": "0yVrF1tXfvdPTqSnCNFL4"
+                                                },
+                                                "flowProps": {
+                                                  "payload": {
+                                                    "broadcastId": "{{step_4['output'].bid}}",
+                                                    "chatId": "{{trigger['output'].data.chatId}}",
+                                                    "phase": "send",
+                                                    "telegramId": "{{trigger['output'].data.telegramId}}"
+                                                  }
+                                                },
+                                                "mode": "simple",
+                                                "waitForResponse": false
+                                              },
+                                              "propertySettings": {},
+                                              "qadamName": "@aiqadam/qadam-subflows",
+                                              "qadamVersion": "0.4.17"
+                                            },
+                                            "type": "PIECE",
+                                            "valid": true
+                                          },
+                                          "settings": {
+                                            "actionName": "send_text_message",
+                                            "errorHandlingOptions": {
+                                              "continueOnFailure": {
+                                                "value": false
+                                              },
+                                              "retryOnFailure": {
+                                                "value": false
+                                              }
+                                            },
+                                            "input": {
+                                              "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
+                                              "chat_id": "{{trigger['output'].data.chatId}}",
+                                              "disable_notification": false,
+                                              "format": "None",
+                                              "message": "{{step_13['output'].startedText}}",
+                                              "protect_content": false,
+                                              "web_page_preview": false
+                                            },
+                                            "propertySettings": {},
+                                            "qadamName": "@aiqadam/qadam-telegram-bot",
+                                            "qadamVersion": "0.9.0"
+                                          },
+                                          "type": "PIECE",
+                                          "valid": true
+                                        },
+                                        "settings": {
+                                          "items": "{{step_13['output'].members}}"
+                                        },
+                                        "type": "LOOP_ON_ITEMS",
+                                        "valid": true
+                                      },
+                                      "settings": {
+                                        "actionName": "tables-upsert-records",
+                                        "errorHandlingOptions": {
+                                          "continueOnFailure": {
+                                            "value": false
+                                          },
+                                          "retryOnFailure": {
+                                            "value": false
+                                          }
+                                        },
+                                        "input": {
+                                          "key_columns": [
+                                            "AXQRMe7knv8NFDCckziRD"
+                                          ],
+                                          "table_id": "XrygYF5Q4EUOKkaBFallb",
+                                          "values": {
+                                            "values": [
+                                              {
+                                                "6ITY7K1B8OgqL0lm2Idbg": "running",
+                                                "AXQRMe7knv8NFDCckziRD": "{{step_4['output'].bid}}",
+                                                "GEb4WuGSUofCWNtAz8uBs": "{{step_13['output'].nowIso}}",
+                                                "YGr4kZEcE1b8zdZE3eqcV": "{{step_13['output'].total}}"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "propertySettings": {},
+                                        "qadamName": "@aiqadam/qadam-tables",
+                                        "qadamVersion": "0.5.1"
+                                      },
+                                      "type": "PIECE",
+                                      "valid": true
+                                    }
+                                  ],
+                                  "displayName": "empty segment?",
+                                  "name": "step_14",
+                                  "settings": {
+                                    "branches": [
+                                      {
+                                        "branchName": "empty",
+                                        "branchType": "CONDITION",
+                                        "conditions": [
+                                          [
+                                            {
+                                              "firstValue": "{{step_13['output'].empty}}",
+                                              "operator": "BOOLEAN_IS_TRUE"
+                                            }
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "branchName": "Otherwise",
+                                        "branchType": "FALLBACK"
+                                      }
+                                    ],
+                                    "executionType": "EXECUTE_FIRST_MATCH"
+                                  },
+                                  "type": "ROUTER",
+                                  "valid": true
+                                },
+                                "settings": {
+                                  "errorHandlingOptions": {
+                                    "continueOnFailure": {
+                                      "value": false
+                                    },
+                                    "retryOnFailure": {
+                                      "value": false
+                                    }
+                                  },
+                                  "input": {
+                                    "consentRecords": "{{step_63['output']}}",
+                                    "eventId": "{{step_4['output'].eventId}}",
+                                    "nowIso": "unused",
+                                    "regRecords": "{{step_9['output']}}",
+                                    "segment": "{{step_4['output'].segment}}",
+                                    "texts": {
+                                      "bcast.started": "{{$t['bcast.started']}}"
+                                    },
+                                    "usersByIdsRecords": "{{step_12['output']}}"
+                                  },
+                                  "sourceCode": {
+                                    "code": "export const code = async (inputs) => {\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const arr = (src) => Array.isArray(src) ? src : (src && Array.isArray(src.records) ? src.records : []);\n  const flat = (rec) => {\n    const out = {};\n    const cells = (rec && rec.cells) || {};\n    Object.keys(cells).forEach((fid) => {\n      const c = cells[fid];\n      if (c && typeof c === 'object' && typeof c.fieldName === 'string') out[c.fieldName] = c.value === undefined || c.value === null ? '' : String(c.value);\n    });\n    return out;\n  };\n  const texts = (inputs.texts && typeof inputs.texts === 'object') ? inputs.texts : {};\n  const t = (k, vars) => {\n    let s = String(texts[k] || k);\n    if (vars) Object.keys(vars).forEach((key) => { s = s.split('{' + key + '}').join(String(vars[key])); });\n    return s;\n  };\n  const seg = str(inputs.segment);\n  const blocked = {};\n  arr(inputs.usersByIdsRecords).map(flat).forEach((u) => {\n    if (str(u.blocked_bot) === 'true') blocked[str(u.telegram_id)] = true;\n  });\n  arr(inputs.consentRecords).map(flat).forEach((u) => {\n    if (str(u.blocked_bot) === 'true') blocked[str(u.telegram_id)] = true;\n  });\n  // W148 (ADR-0060 §4): аудитория любого сегмента — только подписчики рассылки по ID (profile-batch mailing).\n  const consentIds = {};\n  arr(inputs.consentRecords).map(flat).forEach((u) => {\n    if (str(u.consent_marketing) === 'true' && str(u.telegram_id) !== '') consentIds[str(u.telegram_id)] = true;\n  });\n  let ids = [];\n  if (seg === 'all_consent') {\n    ids = arr(inputs.consentRecords).map(flat)\n      .filter((u) => str(u.consent_marketing) === 'true' && str(u.telegram_id) !== '' && !blocked[str(u.telegram_id)])\n      .map((u) => str(u.telegram_id));\n  } else {\n    const regs = arr(inputs.regRecords).map(flat)\n      .filter((r) => str(r.event_id) === str(inputs.eventId) && str(r.status) === 'registered');\n    const registeredIds = {};\n    const attended = {};\n    regs.forEach((r) => {\n      registeredIds[str(r.telegram_id)] = true;\n      if (str(r.checked_in_at) !== '') attended[str(r.telegram_id)] = true;\n    });\n    if (seg === 'no_reg') {\n      // OWN-9 п.5 (ADR-0057): consent-база минус зарегистрированные на событие.\n      ids = arr(inputs.consentRecords).map(flat)\n        .filter((u) => str(u.consent_marketing) === 'true' && str(u.telegram_id) !== '' && registeredIds[str(u.telegram_id)] !== true && !blocked[str(u.telegram_id)])\n        .map((u) => str(u.telegram_id));\n    } else if (seg === 'attended') {\n      ids = Object.keys(attended);\n    } else if (seg === 'no_show') {\n      ids = regs.filter((r) => str(r.checked_in_at) === '' && !attended[str(r.telegram_id)]).map((r) => str(r.telegram_id));\n    } else {\n      ids = regs.map((r) => str(r.telegram_id));\n    }\n    ids = ids.filter((id) => id !== '' && !blocked[id] && consentIds[id] === true);\n  }\n  const seen = {};\n  ids = ids.filter((id) => { if (seen[id]) return false; seen[id] = true; return true; });\n  const members = ids.map((id) => ({ telegramId: id }));\n  return {\n    members: members, total: members.length, empty: members.length === 0,\n    startedText: t('bcast.started', { count: members.length }),\n    nowIso: new Date().toISOString(),\n  };\n};",
+                                    "packageJson": "{}"
+                                  }
+                                },
+                                "type": "CODE",
+                                "valid": true
+                              },
+                              "settings": {
+                                "actionName": "tables-find-records",
+                                "errorHandlingOptions": {
+                                  "continueOnFailure": {
+                                    "value": false
+                                  },
+                                  "retryOnFailure": {
+                                    "value": false
+                                  }
+                                },
+                                "input": {
+                                  "columns": [
+                                    "rN5Cjn1XGBsHvUKzeACwQ",
+                                    "IgTi6gAA3SR3iyGnKIQ9c"
+                                  ],
+                                  "filters": {
+                                    "filters": [
+                                      {
+                                        "field": "telegram_id",
+                                        "operator": "in",
+                                        "value": "{{step_11['output'].memberCsv}}"
+                                      }
+                                    ]
+                                  },
+                                  "limit": 500,
+                                  "record_ids": [],
+                                  "table_id": "JLPfHt5KW4PpanBBWX4V6"
+                                },
+                                "propertySettings": {},
+                                "qadamName": "@aiqadam/qadam-tables",
+                                "qadamVersion": "0.5.1"
+                              },
+                              "type": "PIECE",
+                              "valid": true
+                            },
+                            "settings": {
+                              "errorHandlingOptions": {
+                                "continueOnFailure": {
+                                  "value": false
+                                },
+                                "retryOnFailure": {
+                                  "value": false
+                                }
+                              },
+                              "input": {
+                                "eventId": "{{step_4['output'].eventId}}",
+                                "regRecords": "{{step_9['output']}}"
+                              },
+                              "sourceCode": {
+                                "code": "export const code = async (inputs) => {\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const arr = (src) => Array.isArray(src) ? src : (src && Array.isArray(src.records) ? src.records : []);\n  const flat = (rec) => {\n    const out = {};\n    const cells = (rec && rec.cells) || {};\n    Object.keys(cells).forEach((fid) => {\n      const c = cells[fid];\n      if (c && typeof c === 'object' && typeof c.fieldName === 'string') out[c.fieldName] = c.value === undefined || c.value === null ? '' : String(c.value);\n    });\n    return out;\n  };\n  const seen = {};\n  const ids = arr(inputs.regRecords).map(flat)\n    .filter((r) => str(r.event_id) === str(inputs.eventId) && str(r.status) === 'registered')\n    .map((r) => str(r.telegram_id))\n    .filter((id) => { if (id === '' || seen[id]) return false; seen[id] = true; return true; });\n  return { memberCsv: ids.length ? ids.join(',') : '__none__' };\n};",
+                                "packageJson": "{}"
+                              }
+                            },
+                            "type": "CODE",
+                            "valid": true
+                          },
+                          "settings": {
+                            "errorHandlingOptions": {
+                              "continueOnFailure": {
+                                "value": false
+                              },
+                              "retryOnFailure": {
+                                "value": false
+                              }
+                            },
+                            "input": {
+                              "blockedRows": "{{step_62['output']}}",
+                              "pages": "{{step_55['output'].collected}}",
+                              "stage": "merge"
+                            },
+                            "sourceCode": {
+                              "code": "// id-mailing-pages (ADR-0060 §4): the mailing audience by profile-batch mailing, page by page; the cursor lives in\n// Store (scope RUN) between iterations of a slot loop. Ids are PD: log off.\nexport const code = async (inputs) => {\n  const str = (v) => (v === undefined || v === null ? '' : String(v));\n  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);\n  const ID = /^[1-9][0-9]{0,15}$/;\n  const DONE = '<done>';\n  const ERR = '<err>';\n  const stage = str(inputs.stage);\n  if (stage === 'slots') {\n    const n = Number(inputs.maxPages);\n    const max = Number.isInteger(n) && n >= 1 && n <= 100 ? n : 40;\n    return { slots: Array.from({ length: max }, (_, i) => i) };\n  }\n  const index = Number(inputs.index);\n  const stored = str(inputs.stored);\n  if (stage === 'page') {\n    let cursor = null;\n    if (index === 0 && stored === '') cursor = '';\n    else if (index > 0 && ID.test(stored)) cursor = stored;\n    return { items: cursor === null ? [] : [{ api: 'profile-batch', body: { mode: 'mailing', fields: [], cursor } }] };\n  }\n  if (stage === 'next') {\n    const called = (index === 0 && stored === '') || (index > 0 && ID.test(stored));\n    if (!called) return { next: stored === DONE ? DONE : ERR, ids: [] };\n    const list = Array.isArray(inputs.collected) ? inputs.collected : [];\n    const r = isObj(list[0]) ? list[0] : {};\n    const b = isObj(r.body) ? r.body : {};\n    if (!(r.ok === true && r.status === 200 && b.ok === true && Array.isArray(b.profiles))) return { next: ERR, ids: [] };\n    const ids = b.profiles.map((p) => (isObj(p) ? str(p.telegram_id) : '')).filter((id) => ID.test(id));\n    const nc = str(b.next_cursor);\n    return { next: nc === '' ? DONE : (ID.test(nc) && nc > stored ? nc : ERR), ids };\n  }\n  // stage merge: every slot answered, none failed, the last one reached the end — else refuse (§6).\n  const pages = Array.isArray(inputs.pages) ? inputs.pages : [];\n  if (pages.length === 0 || pages.some((p) => !isObj(p) || p.next === ERR) || pages[pages.length - 1].next !== DONE) throw new Error('id_unavailable');\n  const blocked = new Set();\n  const rows = Array.isArray(inputs.blockedRows) ? inputs.blockedRows : (isObj(inputs.blockedRows) && Array.isArray(inputs.blockedRows.records) ? inputs.blockedRows.records : []);\n  rows.forEach((rec) => {\n    const out = {};\n    Object.values((rec && rec.cells) || {}).forEach((c) => { if (isObj(c) && typeof c.fieldName === 'string') out[c.fieldName] = str(c.value); });\n    if (out.blocked_bot === 'true' && ID.test(out.telegram_id)) blocked.add(out.telegram_id);\n  });\n  const seen = new Set();\n  const ids = [];\n  pages.forEach((p) => (Array.isArray(p.ids) ? p.ids : []).forEach((id) => { if (ID.test(str(id)) && !seen.has(id)) { seen.add(id); ids.push(id); } }));\n  const reachable = ids.filter((id) => !blocked.has(id));\n  const records = ids.map((id) => ({ cells: {\n    telegram_id: { fieldName: 'telegram_id', value: id },\n    consent_marketing: { fieldName: 'consent_marketing', value: 'true' },\n    blocked_bot: { fieldName: 'blocked_bot', value: blocked.has(id) ? 'true' : '' }\n  } }));\n  return { ids, reachable, count: reachable.length, records };\n};",
                               "packageJson": "{}"
                             }
                           },
@@ -399,21 +662,21 @@
                           },
                           "input": {
                             "columns": [
-                              "JtylZU291K7TuMn9c9F2t",
-                              "ja2S7DwVun5AKs3Jk7jK6"
+                              "rN5Cjn1XGBsHvUKzeACwQ",
+                              "IgTi6gAA3SR3iyGnKIQ9c"
                             ],
                             "filters": {
                               "filters": [
                                 {
-                                  "field": "telegram_id",
-                                  "operator": "in",
-                                  "value": "{{step_11['output'].memberCsv}}"
+                                  "field": "blocked_bot",
+                                  "operator": "eq",
+                                  "value": "true"
                                 }
                               ]
                             },
-                            "limit": 500,
+                            "limit": 10000,
                             "record_ids": [],
-                            "table_id": "xHhYjhwqKdONkrYJGcBsz"
+                            "table_id": "JLPfHt5KW4PpanBBWX4V6"
                           },
                           "propertySettings": {},
                           "qadamName": "@aiqadam/qadam-tables",
@@ -423,28 +686,16 @@
                         "valid": true
                       },
                       "settings": {
-                        "errorHandlingOptions": {
-                          "continueOnFailure": {
-                            "value": false
-                          },
-                          "retryOnFailure": {
-                            "value": false
-                          }
+                        "collect": {
+                          "value": "{{ { next: step_60['output'].next, ids: step_60['output'].ids } }}"
                         },
-                        "input": {
-                          "eventId": "{{step_4['output'].eventId}}",
-                          "regRecords": "{{step_9['output']}}"
-                        },
-                        "sourceCode": {
-                          "code": "export const code = async (inputs) => {\n  const str = (v) => String(v === undefined || v === null ? '' : v);\n  const arr = (src) => Array.isArray(src) ? src : (src && Array.isArray(src.records) ? src.records : []);\n  const flat = (rec) => {\n    const out = {};\n    const cells = (rec && rec.cells) || {};\n    Object.keys(cells).forEach((fid) => {\n      const c = cells[fid];\n      if (c && typeof c === 'object' && typeof c.fieldName === 'string') out[c.fieldName] = c.value === undefined || c.value === null ? '' : String(c.value);\n    });\n    return out;\n  };\n  const seen = {};\n  const ids = arr(inputs.regRecords).map(flat)\n    .filter((r) => str(r.event_id) === str(inputs.eventId) && str(r.status) === 'registered')\n    .map((r) => str(r.telegram_id))\n    .filter((id) => { if (id === '' || seen[id]) return false; seen[id] = true; return true; });\n  return { memberCsv: ids.length ? ids.join(',') : '__none__' };\n};",
-                          "packageJson": "{}"
-                        }
+                        "items": "{{step_10['output'].slots}}",
+                        "keepBodies": "NONE"
                       },
-                      "type": "CODE",
+                      "type": "LOOP_ON_ITEMS",
                       "valid": true
                     },
                     "settings": {
-                      "actionName": "tables-find-records",
                       "errorHandlingOptions": {
                         "continueOnFailure": {
                           "value": false
@@ -454,29 +705,15 @@
                         }
                       },
                       "input": {
-                        "columns": [
-                          "JtylZU291K7TuMn9c9F2t",
-                          "FpWznk9Fgl8wUXXUKolRu",
-                          "ja2S7DwVun5AKs3Jk7jK6"
-                        ],
-                        "filters": {
-                          "filters": [
-                            {
-                              "field": "consent_marketing",
-                              "operator": "eq",
-                              "value": "true"
-                            }
-                          ]
-                        },
-                        "limit": 500,
-                        "record_ids": [],
-                        "table_id": "xHhYjhwqKdONkrYJGcBsz"
+                        "maxPages": 40,
+                        "stage": "slots"
                       },
-                      "propertySettings": {},
-                      "qadamName": "@aiqadam/qadam-tables",
-                      "qadamVersion": "0.5.1"
+                      "sourceCode": {
+                        "code": "// id-mailing-pages (ADR-0060 §4): the mailing audience by profile-batch mailing, page by page; the cursor lives in\n// Store (scope RUN) between iterations of a slot loop. Ids are PD: log off.\nexport const code = async (inputs) => {\n  const str = (v) => (v === undefined || v === null ? '' : String(v));\n  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);\n  const ID = /^[1-9][0-9]{0,15}$/;\n  const DONE = '<done>';\n  const ERR = '<err>';\n  const stage = str(inputs.stage);\n  if (stage === 'slots') {\n    const n = Number(inputs.maxPages);\n    const max = Number.isInteger(n) && n >= 1 && n <= 100 ? n : 40;\n    return { slots: Array.from({ length: max }, (_, i) => i) };\n  }\n  const index = Number(inputs.index);\n  const stored = str(inputs.stored);\n  if (stage === 'page') {\n    let cursor = null;\n    if (index === 0 && stored === '') cursor = '';\n    else if (index > 0 && ID.test(stored)) cursor = stored;\n    return { items: cursor === null ? [] : [{ api: 'profile-batch', body: { mode: 'mailing', fields: [], cursor } }] };\n  }\n  if (stage === 'next') {\n    const called = (index === 0 && stored === '') || (index > 0 && ID.test(stored));\n    if (!called) return { next: stored === DONE ? DONE : ERR, ids: [] };\n    const list = Array.isArray(inputs.collected) ? inputs.collected : [];\n    const r = isObj(list[0]) ? list[0] : {};\n    const b = isObj(r.body) ? r.body : {};\n    if (!(r.ok === true && r.status === 200 && b.ok === true && Array.isArray(b.profiles))) return { next: ERR, ids: [] };\n    const ids = b.profiles.map((p) => (isObj(p) ? str(p.telegram_id) : '')).filter((id) => ID.test(id));\n    const nc = str(b.next_cursor);\n    return { next: nc === '' ? DONE : (ID.test(nc) && nc > stored ? nc : ERR), ids };\n  }\n  // stage merge: every slot answered, none failed, the last one reached the end — else refuse (§6).\n  const pages = Array.isArray(inputs.pages) ? inputs.pages : [];\n  if (pages.length === 0 || pages.some((p) => !isObj(p) || p.next === ERR) || pages[pages.length - 1].next !== DONE) throw new Error('id_unavailable');\n  const blocked = new Set();\n  const rows = Array.isArray(inputs.blockedRows) ? inputs.blockedRows : (isObj(inputs.blockedRows) && Array.isArray(inputs.blockedRows.records) ? inputs.blockedRows.records : []);\n  rows.forEach((rec) => {\n    const out = {};\n    Object.values((rec && rec.cells) || {}).forEach((c) => { if (isObj(c) && typeof c.fieldName === 'string') out[c.fieldName] = str(c.value); });\n    if (out.blocked_bot === 'true' && ID.test(out.telegram_id)) blocked.add(out.telegram_id);\n  });\n  const seen = new Set();\n  const ids = [];\n  pages.forEach((p) => (Array.isArray(p.ids) ? p.ids : []).forEach((id) => { if (ID.test(str(id)) && !seen.has(id)) { seen.add(id); ids.push(id); } }));\n  const reachable = ids.filter((id) => !blocked.has(id));\n  const records = ids.map((id) => ({ cells: {\n    telegram_id: { fieldName: 'telegram_id', value: id },\n    consent_marketing: { fieldName: 'consent_marketing', value: 'true' },\n    blocked_bot: { fieldName: 'blocked_bot', value: blocked.has(id) ? 'true' : '' }\n  } }));\n  return { ids, reachable, count: reachable.length, records };\n};",
+                        "packageJson": "{}"
+                      }
                     },
-                    "type": "PIECE",
+                    "type": "CODE",
                     "valid": true
                   },
                   "settings": {
@@ -577,7 +814,8 @@
                                       "valid": true
                                     },
                                     {
-                                      "displayName": "stamp blocked_bot",
+                                      "displayName": "stamp blocked_bot (bot_contacts)",
+                                      "logInput": false,
                                       "logOutput": false,
                                       "name": "step_32",
                                       "nextAction": {
@@ -621,14 +859,14 @@
                                         },
                                         "input": {
                                           "key_columns": [
-                                            "JtylZU291K7TuMn9c9F2t"
+                                            "rN5Cjn1XGBsHvUKzeACwQ"
                                           ],
-                                          "table_id": "xHhYjhwqKdONkrYJGcBsz",
+                                          "table_id": "JLPfHt5KW4PpanBBWX4V6",
                                           "values": {
                                             "values": [
                                               {
-                                                "JtylZU291K7TuMn9c9F2t": "{{step_26['output'].item.telegramId}}",
-                                                "ja2S7DwVun5AKs3Jk7jK6": "true"
+                                                "IgTi6gAA3SR3iyGnKIQ9c": true,
+                                                "rN5Cjn1XGBsHvUKzeACwQ": "{{step_26['output'].item.telegramId}}"
                                               }
                                             ]
                                           }
@@ -710,7 +948,8 @@
                                                 "valid": true
                                               },
                                               {
-                                                "displayName": "stamp blocked2",
+                                                "displayName": "stamp blocked2 (bot_contacts)",
+                                                "logInput": false,
                                                 "logOutput": false,
                                                 "name": "step_40",
                                                 "nextAction": {
@@ -754,14 +993,14 @@
                                                   },
                                                   "input": {
                                                     "key_columns": [
-                                                      "JtylZU291K7TuMn9c9F2t"
+                                                      "rN5Cjn1XGBsHvUKzeACwQ"
                                                     ],
-                                                    "table_id": "xHhYjhwqKdONkrYJGcBsz",
+                                                    "table_id": "JLPfHt5KW4PpanBBWX4V6",
                                                     "values": {
                                                       "values": [
                                                         {
-                                                          "JtylZU291K7TuMn9c9F2t": "{{step_26['output'].item.telegramId}}",
-                                                          "ja2S7DwVun5AKs3Jk7jK6": "true"
+                                                          "IgTi6gAA3SR3iyGnKIQ9c": true,
+                                                          "rN5Cjn1XGBsHvUKzeACwQ": "{{step_26['output'].item.telegramId}}"
                                                         }
                                                       ]
                                                     }

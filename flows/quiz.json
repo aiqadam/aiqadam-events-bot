@@ -49,6 +49,7 @@
                             }
                           },
                           "input": {
+                            "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                             "chat_id": "{{trigger['output'].data.chatId}}",
                             "disable_notification": false,
                             "format": "None",
@@ -144,6 +145,7 @@
                         }
                       },
                       "input": {
+                        "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                         "chat_id": "{{trigger['output'].data.chatId}}",
                         "disable_notification": false,
                         "format": "None",
@@ -363,6 +365,7 @@
           }
         },
         "input": {
+          "filters": {},
           "limit": 10,
           "record_ids": [],
           "table_id": "RA6NwbSZw7rGtcYW7dB9x"

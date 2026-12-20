@@ -255,13 +255,45 @@
                                                   },
                                                   "name": "step_24",
                                                   "nextAction": {
-                                                    "displayName": "result",
-                                                    "name": "step_26",
+                                                    "displayName": "remove ID refresh key idr (W148)",
+                                                    "logInput": false,
+                                                    "logOutput": false,
+                                                    "name": "step_31",
                                                     "nextAction": {
-                                                      "displayName": "return",
-                                                      "name": "step_27",
+                                                      "displayName": "result",
+                                                      "name": "step_26",
+                                                      "nextAction": {
+                                                        "displayName": "return",
+                                                        "name": "step_27",
+                                                        "settings": {
+                                                          "actionName": "returnResponse",
+                                                          "errorHandlingOptions": {
+                                                            "continueOnFailure": {
+                                                              "value": false
+                                                            },
+                                                            "retryOnFailure": {
+                                                              "value": false
+                                                            }
+                                                          },
+                                                          "input": {
+                                                            "mode": "simple",
+                                                            "response": {
+                                                              "response": {
+                                                                "counts": "{{step_26['output'].counts}}",
+                                                                "deleted": "{{step_26['output'].deleted}}",
+                                                                "done": "{{step_26['output'].done}}",
+                                                                "reason": "{{step_26['output'].reason}}"
+                                                              }
+                                                            }
+                                                          },
+                                                          "propertySettings": {},
+                                                          "qadamName": "@aiqadam/qadam-subflows",
+                                                          "qadamVersion": "0.4.17"
+                                                        },
+                                                        "type": "PIECE",
+                                                        "valid": true
+                                                      },
                                                       "settings": {
-                                                        "actionName": "returnResponse",
                                                         "errorHandlingOptions": {
                                                           "continueOnFailure": {
                                                             "value": false
@@ -271,24 +303,20 @@
                                                           }
                                                         },
                                                         "input": {
-                                                          "mode": "simple",
-                                                          "response": {
-                                                            "response": {
-                                                              "counts": "{{step_26['output'].counts}}",
-                                                              "deleted": "{{step_26['output'].deleted}}",
-                                                              "done": "{{step_26['output'].done}}",
-                                                              "reason": "{{step_26['output'].reason}}"
-                                                            }
-                                                          }
+                                                          "author": "{{step_19['output'].author}}",
+                                                          "counts": "{{step_19['output'].counts}}",
+                                                          "refused": "{{step_19['output'].refused}}"
                                                         },
-                                                        "propertySettings": {},
-                                                        "qadamName": "@aiqadam/qadam-subflows",
-                                                        "qadamVersion": "0.4.17"
+                                                        "sourceCode": {
+                                                          "code": "// fn-delete-person result (ADR-0059 §1, §4): done only without authored events. Numbers only.\nexport const code = async (inputs) => {\n  const author = inputs.author === true || inputs.author === 'true';\n  const refused = inputs.refused === true || inputs.refused === 'true';\n  return { done: !author, deleted: !refused, reason: author ? 'author_of_events' : 'ok', counts: inputs.counts || {} };\n};",
+                                                          "packageJson": "{}"
+                                                        }
                                                       },
-                                                      "type": "PIECE",
+                                                      "type": "CODE",
                                                       "valid": true
                                                     },
                                                     "settings": {
+                                                      "actionName": "remove_value",
                                                       "errorHandlingOptions": {
                                                         "continueOnFailure": {
                                                           "value": false
@@ -298,16 +326,14 @@
                                                         }
                                                       },
                                                       "input": {
-                                                        "author": "{{step_19['output'].author}}",
-                                                        "counts": "{{step_19['output'].counts}}",
-                                                        "refused": "{{step_19['output'].refused}}"
+                                                        "key": "idr:{{step_1['output'].telegramId}}",
+                                                        "store_scope": "COLLECTION"
                                                       },
-                                                      "sourceCode": {
-                                                        "code": "// fn-delete-person result (ADR-0059 §1, §4): done only without authored events. Numbers only.\nexport const code = async (inputs) => {\n  const author = inputs.author === true || inputs.author === 'true';\n  const refused = inputs.refused === true || inputs.refused === 'true';\n  return { done: !author, deleted: !refused, reason: author ? 'author_of_events' : 'ok', counts: inputs.counts || {} };\n};",
-                                                        "packageJson": "{}"
-                                                      }
+                                                      "propertySettings": {},
+                                                      "qadamName": "@aiqadam/qadam-store",
+                                                      "qadamVersion": "0.7.0"
                                                     },
-                                                    "type": "CODE",
+                                                    "type": "PIECE",
                                                     "valid": true
                                                   },
                                                   "settings": {

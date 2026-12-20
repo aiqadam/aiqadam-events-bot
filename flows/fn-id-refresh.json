@@ -140,6 +140,7 @@
         "exampleData": {
           "sampleData": {
             "firstName": "Test963",
+            "lastName": "",
             "telegramId": "9000000000000963",
             "username": "test_963"
           }

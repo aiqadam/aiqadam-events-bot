@@ -48,6 +48,7 @@
                             }
                           },
                           "input": {
+                            "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                             "chat_id": "{{step_5['output'].item.telegramId}}",
                             "disable_notification": false,
                             "format": "None",

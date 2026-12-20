@@ -2,208 +2,176 @@
   {
     "flow": "bcast-draft",
     "flowId": "PuhLvYoJSe4FglAOumCIP",
-    "publishedVersionId": "BtP5oagrpBz73IoTaVgeW",
-    "source": "mcp"
+    "publishedVersionId": "BtP5oagrpBz73IoTaVgeW"
   },
   {
     "flow": "bcast-run",
     "flowId": "By03Fpx1pPqJTdaQlhYsQ",
-    "publishedVersionId": "Yw9lr8FCAHcc094hdUemB"
+    "publishedVersionId": "pAGGivvu0M6J2LBAV1r79"
   },
   {
     "flow": "bcast-step",
     "flowId": "uQDds2PUMYH8Kc1mLhN15",
-    "publishedVersionId": "MWZxHingtJEfmNalgNYot"
+    "publishedVersionId": "GP36nWWj0quAsdIRzxt16"
   },
   {
     "flow": "checkin-api",
     "flowId": "fcz4H9JeR2rdLm797nBH8",
-    "publishedVersionId": "1G98728JnABfJHY67jLTc",
-    "source": "mcp"
+    "publishedVersionId": "Ucfy1698EYDimwevkNDPE"
   },
   {
     "flow": "checkin-counter-api",
     "flowId": "c0amTex7C25ESzgvYvzAM",
-    "publishedVersionId": "ew8N1niStKW7zpoE8Nu42",
-    "source": "mcp"
+    "publishedVersionId": "ew8N1niStKW7zpoE8Nu42"
   },
   {
     "flow": "events-api",
     "flowId": "7MSsiJX1OJM9jcvZoU7g5",
-    "publishedVersionId": "I9vmSqh5E9rzJ7QNbkxhE",
-    "source": "mcp"
+    "publishedVersionId": "I9vmSqh5E9rzJ7QNbkxhE"
   },
   {
     "flow": "feedback-api",
     "flowId": "2Ixa3uGUnKgYO4Lrg317n",
-    "publishedVersionId": "MHNOMHf7BGMr7SPapfufL",
-    "source": "mcp"
+    "publishedVersionId": "MHNOMHf7BGMr7SPapfufL"
   },
   {
     "flow": "fn-delete-person",
     "flowId": "7jtl15LMRI0bnxxRFCMeq",
-    "publishedVersionId": "P2uFC8YDe5X9uQmirANWa",
-    "source": "mcp"
+    "publishedVersionId": "r3rE2kcw5vmTpEcaLgNo3"
   },
   {
     "flow": "fn-find-registration",
     "flowId": "2tUdR4D92NJB4f0kVgtAf",
-    "publishedVersionId": "6cXVlA2F6m4Ts7Shb7YuK",
-    "source": "mcp"
+    "publishedVersionId": "6cXVlA2F6m4Ts7Shb7YuK"
   },
   {
     "flow": "fn-hmac-init-data",
     "flowId": "mawpUb9tmADug7oASMiL3",
-    "publishedVersionId": "TSOL49zA4h39jtvIR84Ud",
-    "source": "mcp"
+    "publishedVersionId": "TSOL49zA4h39jtvIR84Ud"
   },
   {
     "flow": "fn-id-call",
     "flowId": "91jUjK1KZAQajF4uVkNoc",
-    "publishedVersionId": "i6E4iTXb2Hgck0Lbs7eWw",
-    "source": "mcp"
+    "publishedVersionId": "i6E4iTXb2Hgck0Lbs7eWw"
   },
   {
     "flow": "fn-id-refresh",
     "flowId": "uzlehhnJBmtUCcyQ7k4ML",
-    "publishedVersionId": "p307KydSHM33LPaCJSULt",
-    "source": "mcp"
+    "publishedVersionId": "p307KydSHM33LPaCJSULt"
   },
   {
     "flow": "fn-parse-start",
     "flowId": "zD4fmNoj9GHvuzz6Sd2sB",
-    "publishedVersionId": "9l4qXrfzxlV6fcAQAJKnm",
-    "source": "mcp"
+    "publishedVersionId": "9l4qXrfzxlV6fcAQAJKnm"
   },
   {
     "flow": "fn-sign-qr",
     "flowId": "SS91uEqPxhpn0yzBct6M4",
-    "publishedVersionId": "eT1rVN1cO2I00NN3HAxLR",
-    "source": "mcp"
+    "publishedVersionId": "eT1rVN1cO2I00NN3HAxLR"
   },
   {
     "flow": "fn-verify-qr",
     "flowId": "JdHEzDO816Tc1bqYWLASQ",
-    "publishedVersionId": "T80Fj7epvRxWhpgzU0Fz7",
-    "source": "mcp"
+    "publishedVersionId": "T80Fj7epvRxWhpgzU0Fz7"
   },
   {
     "flow": "id-member-deleted",
     "flowId": "DnYhfp9irbV993MtLbIsh",
-    "publishedVersionId": "tJo8vdCZqHUkktyN0Ekoa",
-    "source": "mcp"
+    "publishedVersionId": "tJo8vdCZqHUkktyN0Ekoa"
   },
   {
     "flow": "id-migrate",
     "flowId": "raJocIqi0OWCm9MrnIDTo",
-    "publishedVersionId": "tV1Ej9rg4bMwq21NfY4Vh",
-    "source": "mcp"
+    "publishedVersionId": "tV1Ej9rg4bMwq21NfY4Vh"
   },
   {
     "flow": "lifecycle",
     "flowId": "EJMVNrNdyM6b46uKXHOaS",
-    "publishedVersionId": "SUOItEhQuAptW37vTmzo5",
-    "source": "mcp"
+    "publishedVersionId": "SUOItEhQuAptW37vTmzo5"
   },
   {
     "flow": "manage-api",
     "flowId": "pFtbgOP3U8sNFvP86Szli",
-    "publishedVersionId": "jFYwwKlM25d7xBjxIXiH5",
-    "source": "mcp"
+    "publishedVersionId": "OoNp14TrwEplVmpaleBUu"
   },
   {
     "flow": "menu",
     "flowId": "rV2ymkl6ET11uMjbywU4D",
-    "publishedVersionId": "2RpYk8NvhOVt9hjXz1k5i",
-    "source": "mcp"
+    "publishedVersionId": "oOwuSDy0vkcbFop1xirGD"
   },
   {
     "flow": "my-qr-api",
     "flowId": "wRV7Iho1yaxJ7VnsS49P4",
-    "publishedVersionId": "95ZZX5jVTFfQm0ny82yCr",
-    "source": "mcp"
+    "publishedVersionId": "95ZZX5jVTFfQm0ny82yCr"
   },
   {
     "flow": "quiz",
     "flowId": "xVU5q7M4lrSNCvBgv8qRC",
-    "publishedVersionId": "g5NCiBWDwJVnsSyVtzU5p",
-    "source": "mcp"
+    "publishedVersionId": "g5NCiBWDwJVnsSyVtzU5p"
   },
   {
     "flow": "quiz-answer",
     "flowId": "b0nkyupS5h93Kgq8ApYkV",
-    "publishedVersionId": "kOefk2v5zTa22lAROH0nZ",
-    "source": "mcp"
+    "publishedVersionId": "kOefk2v5zTa22lAROH0nZ"
   },
   {
     "flow": "reg-afterword",
     "flowId": "X0C3WuHIYoH21ID3EUZbS",
-    "publishedVersionId": "54hdhE4KsLGsZEfLz0Oc1",
-    "source": "mcp"
+    "publishedVersionId": "54hdhE4KsLGsZEfLz0Oc1"
   },
   {
     "flow": "reg-api",
     "flowId": "SmutybV5qJQjQASJGY9vi",
-    "publishedVersionId": "xp52IqjKk9gqrroRbEt5J",
-    "source": "mcp"
+    "publishedVersionId": "whfO5f6XYOWnF3OKSvjMY"
   },
   {
     "flow": "reg-consent-mkt",
     "flowId": "uOKODGfZjyhNbED320cjz",
-    "publishedVersionId": "5joj19sbhNC5n0x8BMjh9",
-    "source": "mcp"
+    "publishedVersionId": "L7I9jnZ0XRL43tqubEhQ5"
   },
   {
     "flow": "reg-consent-pdn",
     "flowId": "UgAeyhpI29ndjM4EM3gxf",
-    "publishedVersionId": "UjzctDErA8CNeeSBVPdq9",
-    "source": "mcp"
+    "publishedVersionId": "C8xWjYMEhsxyqdBzR3tED"
   },
   {
     "flow": "reg-profile",
     "flowId": "bEz2bKyL82zlIwckxqvxc",
-    "publishedVersionId": "9nt2kvnlwxdho7SNohDh7",
-    "source": "mcp"
+    "publishedVersionId": "9bDw11INh8ehyUe483uIY"
   },
   {
     "flow": "reg-start",
     "flowId": "furNEp5R3KFZ2jdSni2Eu",
-    "publishedVersionId": "zWdd4ERjAv2gDygSgM7Vn",
-    "source": "mcp"
+    "publishedVersionId": "YNuBR8D4tRLAZDsZYOiz1"
   },
   {
     "flow": "reminders",
     "flowId": "5JiN4gJgdh8ItkzUqVnTf",
-    "publishedVersionId": "7H0yBWWPQxtrnaMqmZA6c",
-    "source": "mcp"
+    "publishedVersionId": "7H0yBWWPQxtrnaMqmZA6c"
   },
   {
     "flow": "report-api",
     "flowId": "R8GgSVXgHsmLSKdEdzygp",
-    "publishedVersionId": "3A3si9TIZvocvebeTqDYa",
-    "source": "mcp"
+    "publishedVersionId": "3A3si9TIZvocvebeTqDYa"
   },
   {
     "flow": "staff-accept",
     "flowId": "AaeNjEGoYC7vQOL57OLx0",
-    "publishedVersionId": "vUmZTiTV9cqbyCD84dzDR",
-    "source": "mcp"
+    "publishedVersionId": "vUmZTiTV9cqbyCD84dzDR"
   },
   {
     "flow": "staff-events-api",
     "flowId": "MprrZ1vNdeLhoMKZg5kTA",
-    "publishedVersionId": "1jJTKiicvLUj7GN73Fm6K",
-    "source": "mcp"
+    "publishedVersionId": "1jJTKiicvLUj7GN73Fm6K"
   },
   {
     "flow": "staff-invite",
     "flowId": "S1DNFpjCsKyFTWN0T3u31",
-    "publishedVersionId": "qRm4WCFCzNgcOofCeooof",
-    "source": "mcp"
+    "publishedVersionId": "qRm4WCFCzNgcOofCeooof"
   },
   {
     "flow": "tg-router",
     "flowId": "5rpOArwaUifCX6IYF4IEQ",
-    "publishedVersionId": "0f9RiqZ2LjcYwJ27sl6QY"
+    "publishedVersionId": "mCuSBhBwEjzVr7uUNGT6T"
   }
 ]

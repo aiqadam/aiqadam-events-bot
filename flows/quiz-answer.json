@@ -49,6 +49,7 @@
                             }
                           },
                           "input": {
+                            "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                             "chat_id": "{{trigger['output'].data.chatId}}",
                             "disable_notification": false,
                             "format": "None",
@@ -159,6 +160,7 @@
                               }
                             },
                             "input": {
+                              "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                               "chat_id": "{{trigger['output'].data.chatId}}",
                               "disable_notification": false,
                               "format": "None",
@@ -296,6 +298,7 @@
                           }
                         },
                         "input": {
+                          "auth": "{{connections['Oct3laLPiavfizCJagLcM']}}",
                           "chat_id": "{{trigger['output'].data.chatId}}",
                           "disable_notification": false,
                           "format": "None",
@@ -586,6 +589,8 @@
     "settings": {
       "input": {
         "exampleData": {
+          "callbackData": "",
+          "callbackQueryId": "",
           "chatId": "322876545",
           "firstName": "Тест",
           "lastName": "Тестов",
