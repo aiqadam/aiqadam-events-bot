@@ -513,5 +513,6 @@
   "id.err.module_required": "First give the consent for the service itself.",
   "id.err.withdraw_pending": "The service is still deleting your data after the earlier withdrawal. Try again in a few minutes.",
   "id.qa_banner": "DRAFT · test environment (QA). The texts are drafts: not in force and not reviewed by a lawyer. Use test accounts only.",
-  "id.err.unavailable": "The service is temporarily unavailable. Please try again later."
+  "id.err.unavailable": "The service is temporarily unavailable. Please try again later.",
+  "checkin.id_unavailable": "ID is unavailable, please scan again."
 }
