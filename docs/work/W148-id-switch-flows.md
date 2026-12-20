@@ -218,11 +218,33 @@ Prod не трогаем (владелец, 2026-12-08).
 - **2026-12-20** — логи: выключены ввод и вывод у циклов, через которые идут тела вызовов ID
   (`reg-profile` `step_18`, `reg-consent-pdn` `step_4`, `reg-consent-mkt` `step_3`). Перепроверены флаги всех
   шагов вызова ID и шагов-гейтов в семи черновиках.
+- **2026-12-20** — `reg-api`, черновик: `users` не читается и не пишется (удалены `step_17`, `step_12`, `step_19`).
+  - Чтение: `step_2` даёт `idReadItems` (только для `profile_get`, `profile_save`, `register`) → `step_12`
+    `bot_contacts` (язык) → цикл `step_17` → `step_19` `fn-id-call` `profile-get` (6 полей профиля).
+  - `step_9` — эталон [`reg-api-decide`](../../catalog/snippets/reg-api-decide.md): сбой ID — `id_error`, `503`,
+    `id.err.unavailable`; согласия — `found`; `pdnDone` — новый текст `profile.pdn_in_id` (дат согласий ID не
+    отдаёт); `set_lang` без требования профиля; флажок шита только даёт рассылку, отзыв — только в табе.
+  - Записи: цикл `step_24` → `step_25` `profile-upsert` → `step_26` гейт `pre` → цикл `step_27` → `step_28`
+    `consent-set` (`grant` `mailing.events.v1.<lang>` / `withdraw` `withdraw.mailing.v1.<lang>`, `<lang>` —
+    `bot_contacts.lang`, без него `ru`) → `step_29` гейт `final` (эталон
+    [`reg-api-id-gate`](../../catalog/snippets/reg-api-id-gate.md)). Роутер `step_10` и все ответы смотрят на
+    `step_29`; регистрация создаётся только после успешных записей в ID.
+  - `step_22` пишет язык в `bot_contacts` (пустой — «не трогать»).
+  - Самоудаление (эталон [`self-delete-gate`](../../catalog/snippets/self-delete-gate.md), 3 шага одним кодом):
+    `step_30` поиск `events.staff_id` → `step_31` план → цикл `step_32`/`step_33` `account-delete` → `step_34` →
+    цикл `step_35`/`step_36` `fn-delete-person`, только если в `modules` ответа ID нет `events` → `step_47` ответ.
+    Автор — `409`, ID не вызывается; сбой ID — `503`.
+  - Тесты трёх эталонов — `tests/reg-api.test.mjs`, 55. Все шаги с ПД и вызовы ID — логи выключены. Код всех
+    Code steps сверен с эталонами байт в байт; ссылок на `users` нет; валидация без ошибок.
 
 ## Ревью
 
 ## Хвосты и блокеры
 
+- **Подпись флажка рассылки в Mini App.** Таб «Профиль» и шит регистрации показывают `reg.mkt.label` («Присылать
+  анонсы других событий»), а `reg-api` записывает версию текста ID `mailing.events.v1.<lang>`. По §2 записанная
+  версия должна быть тем текстом, что видел человек. Нужна правка Mini App (показать `mailing.events.text`) —
+  вне 11 флоу; решение владельца до prod. На QA тексты ID — черновики.
 - **Пустой язык прогона.** `tg-router` `step_27` отдаёт `lang = ''`, если нет ни `bot_contacts.lang`, ни языка в
   черновике, а язык Telegram не `ru|uz|en`; `$t` тогда берёт `ru` (ADR-0045 §4), а `consent-screen-plan`,
   `mailing-consent` и `id-consent-card` считают такой язык неверным (закрыто при сбое: отказ, а не согласие

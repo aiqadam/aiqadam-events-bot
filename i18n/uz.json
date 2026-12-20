@@ -514,5 +514,6 @@
   "id.err.withdraw_pending": "Xizmat avvalgi qaytarib olişdan keyin maʼlumotlaringizni hali öçiryapti. Bir necça daqiqadan söng qayta urinib köring.",
   "id.qa_banner": "QORALAMA · test muhiti (QA). Matnlar qoralama: kuçga kirmagan va yurist tekşirmagan. Faqat test hisoblari uçun.",
   "id.err.unavailable": "Xizmat vaqtincha ishlamayapti, keyinroq urinib koʻring.",
-  "checkin.id_unavailable": "ID ishlamayapti, skanerlashni takrorlang."
+  "checkin.id_unavailable": "ID ishlamayapti, skanerlashni takrorlang.",
+  "profile.pdn_in_id": "Maʼlumotlarni qayta ishlashga rozilik berilgan va AI Qadam ID da saqlanadi."
 }
