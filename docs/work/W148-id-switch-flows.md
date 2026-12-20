@@ -33,6 +33,44 @@ Prod не трогаем (владелец, 2026-12-08).
    отзыв модуля на странице ID, удаление аккаунта; замер `checkin-api` p50 ≤ 10 с.
 6. Откат (шаг 6) — публикация экспортированных версий, если проверка не прошла.
 
+## Схема онбординга после переключения (ADR-0060 §2, §4, §6)
+
+Состояние диалога — как раньше, в `sessions.draft.step`; маршрут — `tg-router` по `ob:`.
+
+- **`reg-start`, `menu`** (вход): `profile-get` (`fields`: имя и фамилия профиля, должность,
+  `profile_completed_at`) + язык из `bot_contacts`. Сбой ID (§6) → текст `id.err.unavailable`.
+  - `found:true` и профиль заполнен → регистрация в один тап, как было.
+  - `found:true`, профиль не заполнен (перенесённые без профиля) → входная карточка «зачем» + кнопка
+    «Дальше» (`ob:agree`, шаг `ob_continue`): согласий не спрашиваем, они в ID есть.
+  - `found:false` → входная карточка «зачем» + `age.text` + `[age.yes ob:age:yes] [age.no ob:age:no]`,
+    шаг `ob_age`. При пустом языке сначала карточка языка (`ob_lang`), как было; в черновик сессии
+    кладётся `consented`, чтобы после выбора языка показать нужную карточку.
+- **`reg-consent-pdn`** — экраны согласий (эталоны [consent-screen-plan](../../catalog/snippets/consent-screen-plan.md),
+  [consent-screen-outcome](../../catalog/snippets/consent-screen-outcome.md), карточка —
+  [id-consent-card](../../catalog/snippets/id-consent-card.md)); `tg-router` ведёт сюда `ob:age:*`, `ob:base:*`,
+  `ob:mod:*`, старый `reg:pdn:*` — никуда:
+  - `ob:age:no` → `age.no_result`, сессия закрыта. `ob:age:yes` → карточка `base.text` с
+    `[base.yes ob:base:yes] [base.no ob:base:no]`, шаг `ob_base`.
+  - `ob:base:yes` → `consent-set` `base`/`id` `grant` `base.id.v<_v>.<lang>` → карточка
+    `module.events.text` с `[module.events.yes ob:mod:yes] [module.events.no ob:mod:no]`, шаг `ob_module`.
+    `ob:base:no` → `base.no_result`, сессия закрыта.
+  - `ob:mod:yes` → `consent-set` `module`/`events` `grant` → шаг `ob_continue` и сразу вызов `reg-profile`
+    с `ob:agree`: дальше как прежний «Согласен» (имя по эвристике → работа → город).
+    `ob:mod:no` → `module.events.no_result`, сессия закрыта.
+  - Кнопка работает только на своём шаге; ошибка `consent-set` → текст по §6, шаг сессии не меняется
+    (человек жмёт ту же кнопку снова). Язык `text_version` — язык прогона из `tg-router` (`step_27`),
+    тот же, что выбрал `$t` для показанного текста.
+- **`reg-profile`**:
+  - `ob:agree` на `ob_continue` → имя/работа, ничего не пишется (согласия уже в ID).
+  - Финал (`finish`, `finish_no_event`): `profile-upsert` (имена Telegram, поля профиля,
+    `profile_completed_at`); только при `ok` — регистрация и сессия `await_marketing` (цикл по 0/1
+    элементу: ветки ROUTER не сходятся, а `continueOnFailure` зависимых шагов не гейтит). Язык —
+    в `bot_contacts`.
+- **`reg-consent-mkt`**: «Да» → `consent-set` `mailing`/`events` `grant`; ошибка → текст §6, сессия
+  остаётся; «Нет» — без вызова.
+- Карточки «Подробнее» (`ob:details`) и старый текст согласия `onb.consent` больше не показываются:
+  полный текст согласия — сама карточка ID.
+
 ## Что построено
 
 | Артефакт | ID / имя | Каталог |
@@ -104,6 +142,22 @@ Prod не трогаем (владелец, 2026-12-08).
     `LOOP_ON_ITEMS` по 0 или 1 элементу → `step_33` `callFlow fn-id-refresh` (`queue`, без ожидания,
     `qadam-subflows` 0.4.17 — версия с токеном, ввод и вывод выключены) → `step_7`. Цикл вместо ROUTER:
     ветки ROUTER не сходятся, а цепочка после вызова должна идти дальше.
+- **2026-12-20** — экраны согласий ID:
+  - Тело `consent-set` сверено с кодом ID (`consent-set` `step_2`): `telegram_id`, `purpose`, `module`,
+    `action`, `text_version`; `request_id` — не поле тела, его ставит подпись `fn-id-call`. `base` — только
+    с `module: 'id'`, `module`/`mailing` — только со своим модулем, иначе `403 module_not_allowed`.
+  - Новый ключ `id.err.unavailable` (§6: любой сбой ID, кроме трёх `409` с текстом из ID) — в
+    `i18n/*.json` и в платформенных переводах.
+  - `reg-consent-pdn`, черновик: старые шаги `users.consent_pdn` / регистрации / рассылки удалены (путь
+    `await_pdn` снят W50 и не достижим). Новая цепочка: `step_2` plan (эталон `consent-screen-plan`) →
+    ROUTER `act`/`ignore` → `step_4` цикл 0/1 с `collect` → `step_5` `callFlow fn-id-call` (inline, ждёт,
+    ввод и вывод выключены) → `step_6` outcome (эталон `consent-screen-outcome`) → `step_7` апсерт
+    `sessions` → `step_8` цикл 0/1 → `step_9` `id-consent-card` → `step_10` отправка → `step_11` цикл 0/1 →
+    `step_12` `callFlow reg-profile` (`ob:agree`, без ожидания). Валидация без ошибок; предупреждения
+    о пинах `trigger`/`step_1` — те же, что у опубликованной версии.
+  - `tg-router`, тот же черновик: `step_10` ведёт `ob:age:*|ob:base:*|ob:mod:*` в `reg_pdn`, `reg:pdn:*` —
+    в `none`; `step_13` передаёт ещё `firstName`, `lastName`, `lang` (`step_27`), ввод в лог выключен.
+  - Код трёх CODE-шагов `reg-consent-pdn` и `tg-router` `step_10` сверен REST `GET` с эталонами байт в байт.
 
 ## Ревью
 

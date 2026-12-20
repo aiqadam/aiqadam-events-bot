@@ -512,5 +512,6 @@
   "id.err.base_required": "Avval AI Qadam ID profili uçun rozilik bering.",
   "id.err.module_required": "Avval xizmatning özi uçun rozilik bering.",
   "id.err.withdraw_pending": "Xizmat avvalgi qaytarib olişdan keyin maʼlumotlaringizni hali öçiryapti. Bir necça daqiqadan söng qayta urinib köring.",
-  "id.qa_banner": "QORALAMA · test muhiti (QA). Matnlar qoralama: kuçga kirmagan va yurist tekşirmagan. Faqat test hisoblari uçun."
+  "id.qa_banner": "QORALAMA · test muhiti (QA). Matnlar qoralama: kuçga kirmagan va yurist tekşirmagan. Faqat test hisoblari uçun.",
+  "id.err.unavailable": "Xizmat vaqtincha ishlamayapti, keyinroq urinib koʻring."
 }
