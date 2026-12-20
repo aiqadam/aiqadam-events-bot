@@ -192,10 +192,27 @@ Prod не трогаем (владелец, 2026-12-08).
   - Ссылок на `users` нет (в `step_22`/`step_35` перезаписаны и вложенные `values.table_id`/`key_columns`:
     MCP сливает подполя и старые не удаляет); валидация без ошибок; код `step_17`, `step_21` сверен с
     эталонами байт в байт.
+  - Экран рассылки — текст ID (§2 п. 5: версия в `consent-set` — та, что показана): финальная карточка
+    `step_4` теперь только подтверждение, а `mailing.events.text` с кнопками `mailing.events.yes|no`
+    (`reg:mkt:yes|no`) идёт вторым сообщением: `step_10`/`step_11` `id-consent-card` → `step_13`/`step_14`
+    отправка, в ветках `finish` и `finish_no_event`. `reg.consent_marketing.*` больше не показываются.
+- **2026-12-20** — `reg-consent-mkt`, черновик `L7I9jnZ0XRL43tqubEhQ5`: `step_2` plan (эталон
+  [`mailing-consent`](../../catalog/snippets/mailing-consent.md): «Да» только на `await_marketing`) → `step_3`
+  цикл 0/1 с `collect` → `step_7` `fn-id-call` `consent-set` `mailing`/`events` → `step_8` гейт (эталон
+  [`mailing-consent-gate`](../../catalog/snippets/mailing-consent-gate.md), 28 тестов на оба) → `step_6`
+  сессия: закрыть или, при сбое ID, оставить `await_marketing` → … → `step_5` при `idError` вместо билета
+  `id.err.unavailable`. Старый `step_3` (запись `users.consent_marketing`) удалён; `continueOnFailure` у
+  записи согласия больше нет. `tg-router` `step_14` и `step_20` передают `lang`. Ссылок на `users` нет;
+  валидация трёх флоу без ошибок.
 
 ## Ревью
 
 ## Хвосты и блокеры
 
+- **Пустой язык прогона.** `tg-router` `step_27` отдаёт `lang = ''`, если нет ни `bot_contacts.lang`, ни языка в
+  черновике, а язык Telegram не `ru|uz|en`; `$t` тогда берёт `ru` (ADR-0045 §4), а `consent-screen-plan`,
+  `mailing-consent` и `id-consent-card` считают такой язык неверным (закрыто при сбое: отказ, а не согласие
+  с чужой версией). На практике не достижимо: без `bot_contacts.lang` первой идёт карточка языка, и выбранный
+  язык лежит в черновике. Проверить в E2E (шаг 5); если достижимо — подставлять `ru` в `step_27`.
 - **Узбекский алфавит.** Тексты согласий ID на новом алфавите, остальной бот — на старом. Решается
   вместе с ID-20 (ID), не в этом пакете.
