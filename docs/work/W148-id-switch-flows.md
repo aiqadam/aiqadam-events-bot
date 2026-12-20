@@ -158,6 +158,15 @@ Prod не трогаем (владелец, 2026-12-08).
   - `tg-router`, тот же черновик: `step_10` ведёт `ob:age:*|ob:base:*|ob:mod:*` в `reg_pdn`, `reg:pdn:*` —
     в `none`; `step_13` передаёт ещё `firstName`, `lastName`, `lang` (`step_27`), ввод в лог выключен.
   - Код трёх CODE-шагов `reg-consent-pdn` и `tg-router` `step_10` сверен REST `GET` с эталонами байт в байт.
+- **2026-12-20** — `reg-start`, черновик: `step_12` читает `bot_contacts` (`lang`) вместо `users`;
+  `step_23` `callFlow fn-id-call` `profile-get` (поля профиля для строки подтверждения и
+  `profile_completed_at`; ввод и вывод выключены) → `step_24` «id profile state» (эталон
+  [`id-profile-state`](../../catalog/snippets/id-profile-state.md), 25 тестов) → `step_3` решение (вывод
+  выключен: в нём строка профиля). Сбой ID → отказ `id_unavailable` (`step_5` → `id.err.unavailable`,
+  обычный текст). `found:true` + заполнен → регистрация как была (`register_direct` больше не ждёт
+  `consent_pdn`: `found` уже значит оба согласия). Иначе `step_9`: язык (`ob_lang`), «Дальше»
+  (`ob:agree`, `ob_continue`) при `found:true` или «Мне 18 лет» (`ob:age:*`, `ob_age`); `step_15` кладёт в
+  черновик сессии `consented`. Ссылок на `users` в черновике нет; валидация без ошибок.
 
 ## Ревью
 
