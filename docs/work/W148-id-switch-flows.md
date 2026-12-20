@@ -90,12 +90,24 @@ Prod не трогаем (владелец, 2026-12-08).
     `bot_contacts.lang`): тот же язык, на котором `$t` показал текст.
   - Узбекские тексты ID — на новом алфавите (ID-20), а тексты бота — на старой латинице: на экранах
     согласий алфавит сменится. Тексты — копия ID, не правим; см. «Хвосты».
+- **2026-12-20** — `events-dev`: переменные `id_legal_url` (`https://id-qa.aiqadam.org/legal.html`) и
+  `id_texts_draft` (`true`) созданы через MCP (владелец передал пакет агенту целиком, 2026-12-20);
+  23 ключа импортированы в платформенные переводы (`ap_upsert_translations`), сверка REST `GET` — 23 из
+  23 равны `i18n/*.json`.
+- **2026-12-20** — `tg-router`, черновик `mCuSBhBwEjzVr7uUNGT6T`:
+  - `step_6` «upsert bot_contacts»: апсерт `bot_contacts` по `telegram_id` (`last_contact_at`,
+    `blocked_bot = false`) вместо `users`; `logOutput` выключен, как был. `step_27` не менялся: он берёт
+    `lang` из вывода апсерта, а у `bot_contacts` поле называется так же.
+  - Дневное обновление (§5): `step_29` «idr key» (эталон [`idr-key`](../../catalog/snippets/idr-key.md)) →
+    `step_30` `put_if_absent` `idr:<id>` с TTL до полуночи UTC (`continueOnFailure`) → `step_31` «idr gate»
+    (эталон [`idr-gate`](../../catalog/snippets/idr-gate.md), ввод и вывод выключены) → `step_32`
+    `LOOP_ON_ITEMS` по 0 или 1 элементу → `step_33` `callFlow fn-id-refresh` (`queue`, без ожидания,
+    `qadam-subflows` 0.4.17 — версия с токеном, ввод и вывод выключены) → `step_7`. Цикл вместо ROUTER:
+    ветки ROUTER не сходятся, а цепочка после вызова должна идти дальше.
 
 ## Ревью
 
 ## Хвосты и блокеры
 
-- **Переменные `id_legal_url` и `id_texts_draft` (`true` — показывать пометку черновика) на `events-dev`** — нужны до публикации; задаёт
-  агент через MCP только с разрешения владельца (как адреса `id_url_*` в W146).
 - **Узбекский алфавит.** Тексты согласий ID на новом алфавите, остальной бот — на старом. Решается
   вместе с ID-20 (ID), не в этом пакете.
