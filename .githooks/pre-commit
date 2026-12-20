@@ -34,6 +34,7 @@ if [[ "$flows_changed" -ne 0 || "$i18n_changed" -ne 0 ]]; then
   tools/check-export-secrets.sh || status=1
   tools/check-texts.py i18n/ru.json flows/*.json || status=1
   tools/check-commands.py i18n/*.json flows/*.json || status=1
+  tools/check-id-texts.py || status=1
 fi
 
 if [[ "$agents_changed" -ne 0 ]]; then

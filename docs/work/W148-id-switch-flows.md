@@ -58,7 +58,44 @@ Prod не трогаем (владелец, 2026-12-08).
 ## Журнал
 
 - **2026-12-20** — пакет взят после мержа W147 (events-bot PR #231).
+- **2026-12-20** — точка отката. REST `GET` по 12 флоу (11 из §4 и `fn-delete-person`): у каждого
+  последняя версия равна опубликованной (`LOCKED`) и совпадает с `flows/_manifest.json`; чужих
+  черновиков нет. Экспорт опубликованных версий — `flows/*.json` в `main` на `98b2a67`:
+  `tg-router` `0f9RiqZ2LjcYwJ27sl6QY`, `reg-start` `zWdd4ERjAv2gDygSgM7Vn`, `menu`
+  `2RpYk8NvhOVt9hjXz1k5i`, `reg-consent-pdn` `UjzctDErA8CNeeSBVPdq9`, `reg-profile`
+  `9nt2kvnlwxdho7SNohDh7`, `reg-consent-mkt` `5joj19sbhNC5n0x8BMjh9`, `reg-api` `xp52IqjKk9gqrroRbEt5J`,
+  `checkin-api` `1G98728JnABfJHY67jLTc`, `manage-api` `jFYwwKlM25d7xBjxIXiH5`, `bcast-step`
+  `MWZxHingtJEfmNalgNYot`, `bcast-run` `Yw9lr8FCAHcc094hdUemB`, `fn-delete-person` `P2uFC8YDe5X9uQmirANWa`.
+- **2026-12-20** — опись по экспорту: шаги, которые читают или пишут `users` (таблица
+  `xHhYjhwqKdONkrYJGcBsz`): `tg-router` `step_6`; `reg-start` `step_12`; `menu` `step_1`;
+  `reg-consent-pdn` `step_4`; `reg-profile` `step_13`, `step_22`, `step_35`; `reg-consent-mkt` `step_3`;
+  `reg-api` `step_12`, `step_17`, `step_19`, `step_22`; `checkin-api` `step_6`; `manage-api` `step_24`,
+  `step_40`, `step_45`, `step_52`, `step_60`, `step_76`; `bcast-step` `step_19`, `step_20`; `bcast-run`
+  `step_10`, `step_12`, `step_32`, `step_40`; `fn-delete-person` `step_13`, `step_19` (остаётся, пока есть
+  `users`, §7). Итого 26 шагов в 11 флоу плюс шаги, читающие их вывод.
+- **2026-12-20** — тексты экранов согласий (этап 2):
+  - Тексты ID — Markdown (`**…**`, `- ` списки, две ссылки `{terms_url}`/`{privacy_url}`), бот шлёт
+    MarkdownV2. Новый эталон [`id-consent-card`](../../catalog/snippets/id-consent-card.md): экранирование
+    по эталону `markdown-v2`, ссылками становятся только условия и политика (как `md.js` страницы ID),
+    пометка черновика курсивом сверху. Офлайн-тест 63 проверки, включая все тексты из `i18n/*.json`.
+  - Ссылки на условия и политику на QA ведут туда же, куда страница ID:
+    `https://id-qa.aiqadam.org/legal.html?doc=terms|privacy&lang=<lang>` (`aiqadam-id-web` `app.js`
+    `legalUrl`). Базовый адрес — новая переменная `id_legal_url` (не секрет, на prod — свой).
+  - 23 ключа скопированы из ID в `i18n/{ru,uz,en}.json`: `age.*`, `base.*`, `module.events.*`,
+    `mailing.events.*`, `_v.*`; `err.base_required|module_required|withdraw_pending` → `id.err.*`;
+    `qa.banner` → `id.qa_banner`. Проверка совпадения — `tools/check-id-texts.py` (в pre-commit; ID
+    приватный, без его копии рядом проверка пропускается). `--sync` дописывает ключи в конец, порядок
+    файла не меняет.
+  - `<lang>` в `text_version` — язык прогона (`tg-router` `step_27`, после переключения — из
+    `bot_contacts.lang`): тот же язык, на котором `$t` показал текст.
+  - Узбекские тексты ID — на новом алфавите (ID-20), а тексты бота — на старой латинице: на экранах
+    согласий алфавит сменится. Тексты — копия ID, не правим; см. «Хвосты».
 
 ## Ревью
 
 ## Хвосты и блокеры
+
+- **Переменные `id_legal_url` и `id_texts_draft` (`true` — показывать пометку черновика) на `events-dev`** — нужны до публикации; задаёт
+  агент через MCP только с разрешения владельца (как адреса `id_url_*` в W146).
+- **Узбекский алфавит.** Тексты согласий ID на новом алфавите, остальной бот — на старом. Решается
+  вместе с ID-20 (ID), не в этом пакете.
