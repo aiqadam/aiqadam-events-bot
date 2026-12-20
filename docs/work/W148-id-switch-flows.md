@@ -174,6 +174,24 @@ Prod не трогаем (владелец, 2026-12-08).
   сбое: без ID не известно, заполнен ли профиль). Карточка `step_4` и черновик `step_6` — как в
   `reg-start` (`ob_lang` / `ob_age` / `ob_continue`, `consented`). Ссылок на `users` нет; валидация без
   ошибок.
+- **2026-12-20** — `reg-profile`, черновик `9bDw11INh8ehyUe483uIY`:
+  - `step_3`: `ob:agree` принимается только на `ob_continue`; `ob_consent`, `ob:details`,
+    `ob:understood`, `ob:decline` сняты (их согласие не было согласием ID); `set_lang` несёт `consented`
+    из черновика. `step_4`: после языка — «Дальше» или «Мне 18 лет»; `consent_namecheck` больше ничего
+    не пишет; действия `show_details`, `declined` и их тексты убраны.
+  - Финал через ID: `step_17` тело `profile-upsert` (эталон
+    [`profile-finish-body`](../../catalog/snippets/profile-finish-body.md), 26 тестов) → `step_18` цикл 0/1 с
+    `collect` → `step_20` `fn-id-call` → `step_21` гейт (эталон
+    [`profile-finish-gate`](../../catalog/snippets/profile-finish-gate.md), 30 тестов). ROUTER `step_5`
+    ветвится по `step_21.writeKind`; при любом сбое ID финал становится карточкой `id.err.unavailable`, шаг
+    и черновик сессии прежние (ветка `card` берёт поля из `step_21`). Ветки `finish*` идут только после
+    записи профиля в ID. Ввод и вывод `step_17`, `step_20`, `step_21` выключены (в них ПД).
+  - `step_22`, `step_35` пишут в `bot_contacts` только `lang` (пусто — «не трогать») вместо профиля в
+    `users`. Ветки `consent` (`step_13` запись `users.consent_pdn`, `step_14`, `step_10`) и `declined`
+    (`step_19`, `step_11`) удалены.
+  - Ссылок на `users` нет (в `step_22`/`step_35` перезаписаны и вложенные `values.table_id`/`key_columns`:
+    MCP сливает подполя и старые не удаляет); валидация без ошибок; код `step_17`, `step_21` сверен с
+    эталонами байт в байт.
 
 ## Ревью
 
