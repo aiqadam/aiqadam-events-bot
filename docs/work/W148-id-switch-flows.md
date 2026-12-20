@@ -167,6 +167,13 @@ Prod не трогаем (владелец, 2026-12-08).
   `consent_pdn`: `found` уже значит оба согласия). Иначе `step_9`: язык (`ob_lang`), «Дальше»
   (`ob:agree`, `ob_continue`) при `found:true` или «Мне 18 лет» (`ob:age:*`, `ob_age`); `step_15` кладёт в
   черновик сессии `consented`. Ссылок на `users` в черновике нет; валидация без ошибок.
+- **2026-12-20** — `menu`, черновик `oOwuSDy0vkcbFop1xirGD`: `step_1` читает `bot_contacts` (`lang`);
+  `step_15` `profile-get` (`profile_completed_at`, ввод и вывод выключены) → `step_16` `id-profile-state` →
+  `step_2` гейт (`idDown`, `needsOnboard`, `consented`, `needsLang`). ROUTER: `has_profile` и
+  `needs_onboard` требуют `idDown = false`; новая ветка `id_down` шлёт `id.err.unavailable` (закрыто при
+  сбое: без ID не известно, заполнен ли профиль). Карточка `step_4` и черновик `step_6` — как в
+  `reg-start` (`ob_lang` / `ob_age` / `ob_continue`, `consented`). Ссылок на `users` нет; валидация без
+  ошибок.
 
 ## Ревью
 
